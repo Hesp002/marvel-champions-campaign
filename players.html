@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Players · Marvel Champions Campaign</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="brand" href="index.html">Marvel Champions Campaign</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="heroes.html">Heroes</a>
+    <a href="pools.html">Card Pools</a>
+    <a href="players.html" aria-current="page">Players</a>
+    <a href="scenarios.html">Scenarios</a>
+    <a href="rules.html">Campaign Rules</a>
+    <a href="log.html">Campaign Log</a>
+  </nav>
+</div></header>
+<main>
+<main>
+  <h1>Players</h1>
+  <p class="lede">Each player's hero, card pool and deck for the campaign. A player's pool is the aspect and basic cards they've collected from packs; their deck is built from that pool. The hero's signature cards come free with the hero.</p>
+  <div class="panel draft-banner" id="draft" hidden>
+    <div class="kicker">Unsaved changes</div>
+    <p>These edits are only in this browser. Download <code>players.json</code> and put it in the repo's <code>data</code> folder so everyone sees them.</p>
+    <div class="buttons"><button class="primary" id="download">Download players.json</button><button id="discard">Discard my changes</button></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="player"></div>
+  <p class="note">Deck rules checked here: 40–50 cards including the hero's signature cards, one aspect plus basic cards, no more than each card's deck limit, and no more copies than are in the player's pool.</p>
+</main>
+<footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
+<script src="players-data.js"></script>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const ASPECTS = ["Aggression", "Justice", "Leadership", "Protection"];
+const TYPE_ORDER = ["Ally", "Event", "Resource", "Support", "Upgrade"];
+let wave, state, cur = Math.min(3, Math.max(0, (+new URLSearchParams(location.search).get("p") || 1) - 1));
+const cards = {};
+
+function changed() { saveDraft(state.players); state.isDraft = true; render(); }
+
+function render() {
+  const P = state.players.players;
+  document.getElementById("draft").hidden = !state.isDraft;
+  document.getElementById("tabs").innerHTML = P.map((p, i) =>
+    `<button role="tab" data-i="${i}" aria-pressed="${i === cur}">${esc(p.name || "Player " + (i + 1))}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { cur = +b.dataset.i; history.replaceState(null, "", "?p=" + (cur + 1)); render(); });
+
+  const p = P[cur], hero = wave.heroes.find(h => h.code === p.hero), asp = (p.aspect || "").toLowerCase();
+  const owned = Object.entries(p.pool).filter(([, n]) => n > 0).map(([code, n]) => ({ ...cards[code], n, d: p.deck[code] || 0 }))
+    .sort((a, b) => (a.pool === "basic") - (b.pool === "basic") || a.pool.localeCompare(b.pool) ||
+      TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name));
+  const sig = hero ? hero.signature : 0;
+  const deckCards = owned.reduce((s, c) => s + c.d, 0), total = sig + deckCards;
+  const problems = [];
+  if (!hero) problems.push("No hero chosen.");
+  if (!p.aspect) problems.push("No aspect chosen.");
+  if (total < 40 || total > 50) problems.push(`Deck is ${total} cards (${sig} signature + ${deckCards} from pool); it needs 40–50.`);
+  owned.forEach(c => {
+    if (c.d > c.n) problems.push(`${c.name}: ${c.d} in deck but only ${c.n} in pool.`);
+    if (c.d > (c.limit ?? 3)) problems.push(`${c.name}: deck limit is ${c.limit}.`);
+    if (c.d && c.pool !== "basic" && c.pool !== asp) problems.push(`${c.name} is ${cards[c.code].poolName}, not ${p.aspect || "the deck's aspect"}.`);
+  });
+  const poolCount = owned.reduce((s, c) => s + c.n, 0);
+
+  const options = Object.entries(wave.pools).map(([pool, list]) => `<optgroup label="${esc(pool[0].toUpperCase() + pool.slice(1))}">` +
+    [...list].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)})</option>`).join("") + "</optgroup>").join("");
+
+  document.getElementById("player").innerHTML = `
+  <section class="panel hero ${asp}">
+    <div class="log-grid">
+      <label class="field">Player name <input id="f-name" value="${esc(p.name)}"></label>
+      <label class="field">Hero <select id="f-hero"><option value=""></option>${wave.heroes.map(h =>
+        `<option value="${h.code}" ${h.code === p.hero ? "selected" : ""}>${esc(h.name)}</option>`).join("")}</select></label>
+      <label class="field">Aspect <select id="f-aspect"><option value=""></option>${ASPECTS.map(a =>
+        `<option ${a === p.aspect ? "selected" : ""}>${a}</option>`).join("")}</select></label>
+    </div>
+    ${hero ? `<p class="note">${esc(hero.alter_ego)} · ${hero.hp} HP · THW ${hero.thw} / ATK ${hero.atk} / DEF ${hero.def} · ${hero.signature} signature cards · starter aspect ${esc(hero.starter)}</p>` : ""}
+    <label class="field">Notes <textarea id="f-notes">${esc(p.notes)}</textarea></label>
+  </section>
+
+  <section class="panel">
+    <h2>Deck</h2>
+    <div class="pool-summary">
+      <div class="${asp}"><b>${total}</b><span>cards in deck</span></div>
+      <div><b>${sig}</b><span>signature cards</span></div>
+      <div><b>${deckCards}</b><span>from pool</span></div>
+      <div><b>${poolCount}</b><span>cards in pool</span></div>
+    </div>
+    ${problems.length ? `<ul class="problems">${problems.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="ok">Deck is legal.</p>`}
+  </section>
+
+  <section class="panel scroll">
+    <h2>Card pool</h2>
+    <div class="add-card">
+      <select id="add-code" aria-label="Card to add">${options}</select>
+      <input id="add-n" type="number" min="1" max="9" value="1" aria-label="Copies">
+      <button class="primary" id="add">Add to pool</button>
+    </div>
+    ${owned.length ? `<table class="pool">
+      <thead><tr><th>Card</th><th>Type</th><th class="num">Cost</th><th class="num">Res.</th><th class="num">In pool</th><th class="num">In deck</th><th class="num">Left in group pool</th></tr></thead>
+      <tbody>${owned.map(c => `<tr>
+        <td class="name"><span class="chip ${c.pool}">${esc(c.poolName)}</span> <a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a></td>
+        <td>${esc(c.type)}</td><td class="num">${c.cost ?? "–"}</td><td class="num">${esc(c.resources)}</td>
+        <td class="num"><input class="qty" type="number" min="0" max="9" data-pool="${c.code}" value="${c.n}" aria-label="${esc(c.name)} copies in pool"></td>
+        <td class="num"><input class="qty" type="number" min="0" max="3" data-deck="${c.code}" value="${c.d}" aria-label="${esc(c.name)} copies in deck"></td>
+        <td class="num">${left(c.code)}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="note">No cards yet. Add the cards this player gets from packs.</p>`}
+  </section>`;
+
+  const bind = (id, key) => document.getElementById(id).onchange = e => { p[key] = e.target.value; changed(); };
+  bind("f-name", "name"); bind("f-hero", "hero"); bind("f-aspect", "aspect"); bind("f-notes", "notes");
+  document.getElementById("add").onclick = () => {
+    const code = document.getElementById("add-code").value, n = Math.max(1, +document.getElementById("add-n").value || 1);
+    p.pool[code] = (p.pool[code] || 0) + n; changed();
+  };
+  document.querySelectorAll("input[data-pool]").forEach(i => i.onchange = () => {
+    const v = Math.max(0, +i.value || 0);
+    if (v) p.pool[i.dataset.pool] = v; else { delete p.pool[i.dataset.pool]; delete p.deck[i.dataset.pool]; }
+    changed();
+  });
+  document.querySelectorAll("input[data-deck]").forEach(i => i.onchange = () => {
+    const v = Math.max(0, +i.value || 0);
+    if (v) p.deck[i.dataset.deck] = v; else delete p.deck[i.dataset.deck];
+    changed();
+  });
+}
+
+function left(code) {
+  return cards[code].copies - state.players.players.reduce((s, p) => s + (p.pool[code] || 0), 0);
+}
+
+document.getElementById("download").onclick = () => {
+  const blob = new Blob([JSON.stringify(state.players, null, 1) + "\n"], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "players.json" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById("discard").onclick = () => {
+  if (!confirm("Throw away the changes made in this browser and go back to the saved player data?")) return;
+  clearDraft(); state.players = structuredClone(state.saved); state.isDraft = false; render();
+};
+
+Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers()]).then(([w, s]) => {
+  wave = w; state = s;
+  for (const [pool, list] of Object.entries(w.pools))
+    for (const c of list) cards[c.code] = { ...c, pool, poolName: pool[0].toUpperCase() + pool.slice(1) };
+  render();
+});
+</script>
+</body>
+</html>

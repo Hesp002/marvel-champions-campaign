@@ -13,6 +13,7 @@
  ],
  "heroes": [
   {
+   "code": "spider_man",
    "name": "Spider-Man",
    "alter_ego": "Peter Parker",
    "pack": "Core Set",
@@ -32,6 +33,7 @@
    "url": "https://marvelcdb.com/card/01001a"
   },
   {
+   "code": "captain_marvel",
    "name": "Captain Marvel",
    "alter_ego": "Carol Danvers",
    "pack": "Core Set",
@@ -51,6 +53,7 @@
    "url": "https://marvelcdb.com/card/01010a"
   },
   {
+   "code": "she_hulk",
    "name": "She-Hulk",
    "alter_ego": "Jennifer Walters",
    "pack": "Core Set",
@@ -70,6 +73,7 @@
    "url": "https://marvelcdb.com/card/01019a"
   },
   {
+   "code": "iron_man",
    "name": "Iron Man",
    "alter_ego": "Tony Stark",
    "pack": "Core Set",
@@ -89,6 +93,7 @@
    "url": "https://marvelcdb.com/card/01029a"
   },
   {
+   "code": "black_panther",
    "name": "Black Panther",
    "alter_ego": "T'Challa",
    "pack": "Core Set",
@@ -108,6 +113,7 @@
    "url": "https://marvelcdb.com/card/01040a"
   },
   {
+   "code": "captain_america",
    "name": "Captain America",
    "alter_ego": "Steve Rogers",
    "pack": "Captain America",
@@ -127,6 +133,7 @@
    "url": "https://marvelcdb.com/card/03001a"
   },
   {
+   "code": "ms_marvel",
    "name": "Ms. Marvel",
    "alter_ego": "Kamala Khan",
    "pack": "Ms. Marvel",
@@ -146,6 +153,7 @@
    "url": "https://marvelcdb.com/card/05001a"
   },
   {
+   "code": "thor",
    "name": "Thor",
    "alter_ego": "Odinson",
    "pack": "Thor",
@@ -165,6 +173,7 @@
    "url": "https://marvelcdb.com/card/06001a"
   },
   {
+   "code": "black_widow",
    "name": "Black Widow",
    "alter_ego": "Natasha Romanoff",
    "pack": "Black Widow",
@@ -184,6 +193,7 @@
    "url": "https://marvelcdb.com/card/08001a"
   },
   {
+   "code": "doctor_strange",
    "name": "Doctor Strange",
    "alter_ego": "Stephen Strange",
    "pack": "Doctor Strange",
@@ -203,6 +213,7 @@
    "url": "https://marvelcdb.com/card/09001a"
   },
   {
+   "code": "hulk",
    "name": "Hulk",
    "alter_ego": "Bruce Banner",
    "pack": "Hulk",
@@ -225,6 +236,7 @@
  "pools": {
   "aggression": [
    {
+    "code": "01050",
     "name": "Hulk",
     "type": "Ally",
     "cost": 2,
@@ -240,6 +252,7 @@
     "url": "https://marvelcdb.com/card/01050"
    },
    {
+    "code": "01051",
     "name": "Tigra",
     "type": "Ally",
     "cost": 3,
@@ -255,6 +268,7 @@
     "url": "https://marvelcdb.com/card/01051"
    },
    {
+    "code": "01052",
     "name": "Chase Them Down",
     "type": "Event",
     "cost": 0,
@@ -271,6 +285,7 @@
     "url": "https://marvelcdb.com/card/01052"
    },
    {
+    "code": "01053",
     "name": "Relentless Assault",
     "type": "Event",
     "cost": 2,
@@ -286,6 +301,7 @@
     "url": "https://marvelcdb.com/card/01053"
    },
    {
+    "code": "01054",
     "name": "Uppercut",
     "type": "Event",
     "cost": 3,
@@ -301,6 +317,7 @@
     "url": "https://marvelcdb.com/card/01054"
    },
    {
+    "code": "01055",
     "name": "The Power of Aggression",
     "type": "Resource",
     "cost": null,
@@ -318,6 +335,7 @@
     "url": "https://marvelcdb.com/card/01055"
    },
    {
+    "code": "01056",
     "name": "Tac Team",
     "type": "Support",
     "cost": 3,
@@ -333,6 +351,7 @@
     "url": "https://marvelcdb.com/card/01056"
    },
    {
+    "code": "01057",
     "name": "Combat Training",
     "type": "Upgrade",
     "cost": 2,
@@ -348,6 +367,7 @@
     "url": "https://marvelcdb.com/card/01057"
    },
    {
+    "code": "03031",
     "name": "Enraged",
     "type": "Upgrade",
     "cost": 1,
@@ -363,6 +383,7 @@
     "url": "https://marvelcdb.com/card/03031"
    },
    {
+    "code": "05030",
     "name": "Melee",
     "type": "Event",
     "cost": 3,
@@ -378,6 +399,7 @@
     "url": "https://marvelcdb.com/card/05030"
    },
    {
+    "code": "06011",
     "name": "Hercules",
     "type": "Ally",
     "cost": 6,
@@ -393,6 +415,7 @@
     "url": "https://marvelcdb.com/card/06011"
    },
    {
+    "code": "06012",
     "name": "Valkyrie",
     "type": "Ally",
     "cost": 3,
@@ -408,6 +431,7 @@
     "url": "https://marvelcdb.com/card/06012"
    },
    {
+    "code": "06014",
     "name": "Get Over Here!",
     "type": "Event",
     "cost": 0,
@@ -423,6 +447,7 @@
     "url": "https://marvelcdb.com/card/06014"
    },
    {
+    "code": "06015",
     "name": "Mean Swing",
     "type": "Event",
     "cost": 0,
@@ -438,6 +463,7 @@
     "url": "https://marvelcdb.com/card/06015"
    },
    {
+    "code": "06017",
     "name": "Hall of Heroes",
     "type": "Support",
     "cost": 2,
@@ -453,6 +479,7 @@
     "url": "https://marvelcdb.com/card/06017"
    },
    {
+    "code": "06018",
     "name": "Battle Fury",
     "type": "Upgrade",
     "cost": 1,
@@ -468,6 +495,7 @@
     "url": "https://marvelcdb.com/card/06018"
    },
    {
+    "code": "06019",
     "name": "Jarnbjorn",
     "type": "Upgrade",
     "cost": 1,
@@ -483,6 +511,7 @@
     "url": "https://marvelcdb.com/card/06019"
    },
    {
+    "code": "08030",
     "name": "Counterattack",
     "type": "Upgrade",
     "cost": 1,
@@ -498,6 +527,7 @@
     "url": "https://marvelcdb.com/card/08030"
    },
    {
+    "code": "09037",
     "name": "Skilled Strike",
     "type": "Event",
     "cost": 0,
@@ -513,6 +543,7 @@
     "url": "https://marvelcdb.com/card/09037"
    },
    {
+    "code": "10011",
     "name": "Brawn",
     "type": "Ally",
     "cost": 3,
@@ -528,6 +559,7 @@
     "url": "https://marvelcdb.com/card/10011"
    },
    {
+    "code": "10012",
     "name": "Sentry",
     "type": "Ally",
     "cost": 4,
@@ -543,6 +575,7 @@
     "url": "https://marvelcdb.com/card/10012"
    },
    {
+    "code": "10013",
     "name": "She-Hulk",
     "type": "Ally",
     "cost": 4,
@@ -558,6 +591,7 @@
     "url": "https://marvelcdb.com/card/10013"
    },
    {
+    "code": "10014",
     "name": "Drop Kick",
     "type": "Event",
     "cost": 3,
@@ -573,6 +607,7 @@
     "url": "https://marvelcdb.com/card/10014"
    },
    {
+    "code": "10015",
     "name": "Toe to Toe",
     "type": "Event",
     "cost": 1,
@@ -588,6 +623,7 @@
     "url": "https://marvelcdb.com/card/10015"
    },
    {
+    "code": "10016",
     "name": "\"You'll Pay for That!\"",
     "type": "Event",
     "cost": 1,
@@ -603,6 +639,7 @@
     "url": "https://marvelcdb.com/card/10016"
    },
    {
+    "code": "10018",
     "name": "Martial Prowess",
     "type": "Upgrade",
     "cost": 2,
@@ -620,6 +657,7 @@
   ],
   "justice": [
    {
+    "code": "01058",
     "name": "Daredevil",
     "type": "Ally",
     "cost": 4,
@@ -635,6 +673,7 @@
     "url": "https://marvelcdb.com/card/01058"
    },
    {
+    "code": "01059",
     "name": "Jessica Jones",
     "type": "Ally",
     "cost": 3,
@@ -650,6 +689,7 @@
     "url": "https://marvelcdb.com/card/01059"
    },
    {
+    "code": "01060",
     "name": "For Justice!",
     "type": "Event",
     "cost": 2,
@@ -665,6 +705,7 @@
     "url": "https://marvelcdb.com/card/01060"
    },
    {
+    "code": "01061",
     "name": "Great Responsibility",
     "type": "Event",
     "cost": 0,
@@ -680,6 +721,7 @@
     "url": "https://marvelcdb.com/card/01061"
    },
    {
+    "code": "01062",
     "name": "The Power of Justice",
     "type": "Resource",
     "cost": null,
@@ -696,6 +738,7 @@
     "url": "https://marvelcdb.com/card/01062"
    },
    {
+    "code": "01063",
     "name": "Interrogation Room",
     "type": "Support",
     "cost": 1,
@@ -712,6 +755,7 @@
     "url": "https://marvelcdb.com/card/01063"
    },
    {
+    "code": "01064",
     "name": "Surveillance Team",
     "type": "Support",
     "cost": 2,
@@ -728,6 +772,7 @@
     "url": "https://marvelcdb.com/card/01064"
    },
    {
+    "code": "01065",
     "name": "Heroic Intuition",
     "type": "Upgrade",
     "cost": 2,
@@ -743,6 +788,7 @@
     "url": "https://marvelcdb.com/card/01065"
    },
    {
+    "code": "03032",
     "name": "Followed",
     "type": "Upgrade",
     "cost": 1,
@@ -758,6 +804,7 @@
     "url": "https://marvelcdb.com/card/03032"
    },
    {
+    "code": "05031",
     "name": "Concussive Blow",
     "type": "Event",
     "cost": 3,
@@ -773,6 +820,7 @@
     "url": "https://marvelcdb.com/card/05031"
    },
    {
+    "code": "06031",
     "name": "Under Surveillance",
     "type": "Upgrade",
     "cost": 2,
@@ -788,6 +836,7 @@
     "url": "https://marvelcdb.com/card/06031"
    },
    {
+    "code": "08011",
     "name": "Agent Coulson",
     "type": "Ally",
     "cost": 3,
@@ -803,6 +852,7 @@
     "url": "https://marvelcdb.com/card/08011"
    },
    {
+    "code": "08012",
     "name": "Quake",
     "type": "Ally",
     "cost": 2,
@@ -818,6 +868,7 @@
     "url": "https://marvelcdb.com/card/08012"
    },
    {
+    "code": "08013",
     "name": "Stealth Strike",
     "type": "Event",
     "cost": 3,
@@ -833,6 +884,7 @@
     "url": "https://marvelcdb.com/card/08013"
    },
    {
+    "code": "08017",
     "name": "Counterintelligence",
     "type": "Upgrade",
     "cost": 2,
@@ -848,6 +900,7 @@
     "url": "https://marvelcdb.com/card/08017"
    },
    {
+    "code": "08018",
     "name": "Spycraft",
     "type": "Upgrade",
     "cost": 1,
@@ -863,6 +916,7 @@
     "url": "https://marvelcdb.com/card/08018"
    },
    {
+    "code": "09038",
     "name": "Foiled!",
     "type": "Event",
     "cost": 0,
@@ -878,6 +932,7 @@
     "url": "https://marvelcdb.com/card/09038"
    },
    {
+    "code": "10029",
     "name": "Beat Cop",
     "type": "Support",
     "cost": 3,
@@ -895,6 +950,7 @@
   ],
   "leadership": [
    {
+    "code": "01066",
     "name": "Hawkeye",
     "type": "Ally",
     "cost": 3,
@@ -911,6 +967,7 @@
     "url": "https://marvelcdb.com/card/01066"
    },
    {
+    "code": "01067",
     "name": "Maria Hill",
     "type": "Ally",
     "cost": 2,
@@ -926,6 +983,7 @@
     "url": "https://marvelcdb.com/card/01067"
    },
    {
+    "code": "01068",
     "name": "Vision",
     "type": "Ally",
     "cost": 4,
@@ -941,6 +999,7 @@
     "url": "https://marvelcdb.com/card/01068"
    },
    {
+    "code": "01069",
     "name": "Get Ready",
     "type": "Event",
     "cost": 0,
@@ -956,6 +1015,7 @@
     "url": "https://marvelcdb.com/card/01069"
    },
    {
+    "code": "01070",
     "name": "Lead from the Front",
     "type": "Event",
     "cost": 2,
@@ -971,6 +1031,7 @@
     "url": "https://marvelcdb.com/card/01070"
    },
    {
+    "code": "01071",
     "name": "Make the Call",
     "type": "Event",
     "cost": 0,
@@ -987,6 +1048,7 @@
     "url": "https://marvelcdb.com/card/01071"
    },
    {
+    "code": "01072",
     "name": "The Power of Leadership",
     "type": "Resource",
     "cost": null,
@@ -1003,6 +1065,7 @@
     "url": "https://marvelcdb.com/card/01072"
    },
    {
+    "code": "01073",
     "name": "The Triskelion",
     "type": "Support",
     "cost": 1,
@@ -1018,6 +1081,7 @@
     "url": "https://marvelcdb.com/card/01073"
    },
    {
+    "code": "01074",
     "name": "Inspired",
     "type": "Upgrade",
     "cost": 1,
@@ -1033,6 +1097,7 @@
     "url": "https://marvelcdb.com/card/01074"
    },
    {
+    "code": "03011",
     "name": "Falcon",
     "type": "Ally",
     "cost": 4,
@@ -1048,6 +1113,7 @@
     "url": "https://marvelcdb.com/card/03011"
    },
    {
+    "code": "03013",
     "name": "Squirrel Girl",
     "type": "Ally",
     "cost": 2,
@@ -1063,6 +1129,7 @@
     "url": "https://marvelcdb.com/card/03013"
    },
    {
+    "code": "03014",
     "name": "Wonder Man",
     "type": "Ally",
     "cost": 2,
@@ -1078,6 +1145,7 @@
     "url": "https://marvelcdb.com/card/03014"
    },
    {
+    "code": "03015",
     "name": "Avengers Assemble!",
     "type": "Event",
     "cost": 4,
@@ -1093,6 +1161,7 @@
     "url": "https://marvelcdb.com/card/03015"
    },
    {
+    "code": "03017",
     "name": "Strength In Numbers",
     "type": "Event",
     "cost": 0,
@@ -1108,6 +1177,7 @@
     "url": "https://marvelcdb.com/card/03017"
    },
    {
+    "code": "03019",
     "name": "Quinjet",
     "type": "Support",
     "cost": 1,
@@ -1123,6 +1193,7 @@
     "url": "https://marvelcdb.com/card/03019"
    },
    {
+    "code": "05032",
     "name": "Morale Boost",
     "type": "Event",
     "cost": 1,
@@ -1138,6 +1209,7 @@
     "url": "https://marvelcdb.com/card/05032"
    },
    {
+    "code": "06032",
     "name": "Teamwork",
     "type": "Event",
     "cost": 0,
@@ -1153,6 +1225,7 @@
     "url": "https://marvelcdb.com/card/06032"
    },
    {
+    "code": "08031",
     "name": "Rapid Response",
     "type": "Upgrade",
     "cost": 2,
@@ -1168,6 +1241,7 @@
     "url": "https://marvelcdb.com/card/08031"
    },
    {
+    "code": "09039",
     "name": "Iron Man",
     "type": "Ally",
     "cost": 4,
@@ -1183,6 +1257,7 @@
     "url": "https://marvelcdb.com/card/09039"
    },
    {
+    "code": "10030",
     "name": "Inspiring Presence",
     "type": "Event",
     "cost": 1,
@@ -1200,6 +1275,7 @@
   ],
   "protection": [
    {
+    "code": "01075",
     "name": "Black Widow",
     "type": "Ally",
     "cost": 3,
@@ -1215,6 +1291,7 @@
     "url": "https://marvelcdb.com/card/01075"
    },
    {
+    "code": "01076",
     "name": "Luke Cage",
     "type": "Ally",
     "cost": 4,
@@ -1230,6 +1307,7 @@
     "url": "https://marvelcdb.com/card/01076"
    },
    {
+    "code": "01077",
     "name": "Counter-Punch",
     "type": "Event",
     "cost": 0,
@@ -1245,6 +1323,7 @@
     "url": "https://marvelcdb.com/card/01077"
    },
    {
+    "code": "01078",
     "name": "Get Behind Me!",
     "type": "Event",
     "cost": 1,
@@ -1261,6 +1340,7 @@
     "url": "https://marvelcdb.com/card/01078"
    },
    {
+    "code": "01079",
     "name": "The Power of Protection",
     "type": "Resource",
     "cost": null,
@@ -1278,6 +1358,7 @@
     "url": "https://marvelcdb.com/card/01079"
    },
    {
+    "code": "01080",
     "name": "Med Team",
     "type": "Support",
     "cost": 3,
@@ -1294,6 +1375,7 @@
     "url": "https://marvelcdb.com/card/01080"
    },
    {
+    "code": "01081",
     "name": "Armored Vest",
     "type": "Upgrade",
     "cost": 1,
@@ -1309,6 +1391,7 @@
     "url": "https://marvelcdb.com/card/01081"
    },
    {
+    "code": "01082",
     "name": "Indomitable",
     "type": "Upgrade",
     "cost": 1,
@@ -1324,6 +1407,7 @@
     "url": "https://marvelcdb.com/card/01082"
    },
    {
+    "code": "03033",
     "name": "Expert Defense",
     "type": "Event",
     "cost": 0,
@@ -1339,6 +1423,7 @@
     "url": "https://marvelcdb.com/card/03033"
    },
    {
+    "code": "05012",
     "name": "Nova",
     "type": "Ally",
     "cost": 4,
@@ -1354,6 +1439,7 @@
     "url": "https://marvelcdb.com/card/05012"
    },
    {
+    "code": "05014",
     "name": "Preemptive Strike",
     "type": "Event",
     "cost": 1,
@@ -1369,6 +1455,7 @@
     "url": "https://marvelcdb.com/card/05014"
    },
    {
+    "code": "05015",
     "name": "Tackle",
     "type": "Event",
     "cost": 3,
@@ -1384,6 +1471,7 @@
     "url": "https://marvelcdb.com/card/05015"
    },
    {
+    "code": "05017",
     "name": "Energy Barrier",
     "type": "Upgrade",
     "cost": 2,
@@ -1399,6 +1487,7 @@
     "url": "https://marvelcdb.com/card/05017"
    },
    {
+    "code": "06033",
     "name": "Second Wind",
     "type": "Event",
     "cost": 3,
@@ -1414,6 +1503,7 @@
     "url": "https://marvelcdb.com/card/06033"
    },
    {
+    "code": "08032",
     "name": "Defensive Stance",
     "type": "Upgrade",
     "cost": 2,
@@ -1429,6 +1519,7 @@
     "url": "https://marvelcdb.com/card/08032"
    },
    {
+    "code": "09012",
     "name": "Brother Voodoo",
     "type": "Ally",
     "cost": 3,
@@ -1444,6 +1535,7 @@
     "url": "https://marvelcdb.com/card/09012"
    },
    {
+    "code": "09013",
     "name": "Clea",
     "type": "Ally",
     "cost": 2,
@@ -1459,6 +1551,7 @@
     "url": "https://marvelcdb.com/card/09013"
    },
    {
+    "code": "09014",
     "name": "Iron Fist",
     "type": "Ally",
     "cost": 4,
@@ -1474,6 +1567,7 @@
     "url": "https://marvelcdb.com/card/09014"
    },
    {
+    "code": "09015",
     "name": "Desperate Defense",
     "type": "Event",
     "cost": 1,
@@ -1489,6 +1583,7 @@
     "url": "https://marvelcdb.com/card/09015"
    },
    {
+    "code": "09016",
     "name": "Momentum Shift",
     "type": "Event",
     "cost": 2,
@@ -1504,6 +1599,7 @@
     "url": "https://marvelcdb.com/card/09016"
    },
    {
+    "code": "09019",
     "name": "The Night Nurse",
     "type": "Support",
     "cost": 1,
@@ -1519,6 +1615,7 @@
     "url": "https://marvelcdb.com/card/09019"
    },
    {
+    "code": "09020",
     "name": "Unflappable",
     "type": "Upgrade",
     "cost": 1,
@@ -1534,6 +1631,7 @@
     "url": "https://marvelcdb.com/card/09020"
    },
    {
+    "code": "10031",
     "name": "Electrostatic Armor",
     "type": "Upgrade",
     "cost": 1,
@@ -1551,6 +1649,7 @@
   ],
   "basic": [
    {
+    "code": "01083",
     "name": "Mockingbird",
     "type": "Ally",
     "cost": 3,
@@ -1567,6 +1666,7 @@
     "url": "https://marvelcdb.com/card/01083"
    },
    {
+    "code": "01084",
     "name": "Nick Fury",
     "type": "Ally",
     "cost": 4,
@@ -1583,6 +1683,7 @@
     "url": "https://marvelcdb.com/card/01084"
    },
    {
+    "code": "01085",
     "name": "Emergency",
     "type": "Event",
     "cost": 0,
@@ -1598,6 +1699,7 @@
     "url": "https://marvelcdb.com/card/01085"
    },
    {
+    "code": "01086",
     "name": "First Aid",
     "type": "Event",
     "cost": 1,
@@ -1613,6 +1715,7 @@
     "url": "https://marvelcdb.com/card/01086"
    },
    {
+    "code": "01087",
     "name": "Haymaker",
     "type": "Event",
     "cost": 2,
@@ -1628,6 +1731,7 @@
     "url": "https://marvelcdb.com/card/01087"
    },
    {
+    "code": "01088",
     "name": "Energy",
     "type": "Resource",
     "cost": null,
@@ -1649,6 +1753,7 @@
     "url": "https://marvelcdb.com/card/01088"
    },
    {
+    "code": "01089",
     "name": "Genius",
     "type": "Resource",
     "cost": null,
@@ -1670,6 +1775,7 @@
     "url": "https://marvelcdb.com/card/01089"
    },
    {
+    "code": "01090",
     "name": "Strength",
     "type": "Resource",
     "cost": null,
@@ -1691,6 +1797,7 @@
     "url": "https://marvelcdb.com/card/01090"
    },
    {
+    "code": "01091",
     "name": "Avengers Mansion",
     "type": "Support",
     "cost": 4,
@@ -1710,6 +1817,7 @@
     "url": "https://marvelcdb.com/card/01091"
    },
    {
+    "code": "01092",
     "name": "Helicarrier",
     "type": "Support",
     "cost": 3,
@@ -1726,6 +1834,7 @@
     "url": "https://marvelcdb.com/card/01092"
    },
    {
+    "code": "01093",
     "name": "Tenacity",
     "type": "Upgrade",
     "cost": 2,
@@ -1741,6 +1850,7 @@
     "url": "https://marvelcdb.com/card/01093"
    },
    {
+    "code": "03024",
     "name": "Avengers Tower",
     "type": "Support",
     "cost": 2,
@@ -1756,6 +1866,7 @@
     "url": "https://marvelcdb.com/card/03024"
    },
    {
+    "code": "03025",
     "name": "Honorary Avenger",
     "type": "Upgrade",
     "cost": 0,
@@ -1771,6 +1882,7 @@
     "url": "https://marvelcdb.com/card/03025"
    },
    {
+    "code": "03034",
     "name": "Enhanced Awareness",
     "type": "Upgrade",
     "cost": 2,
@@ -1786,6 +1898,7 @@
     "url": "https://marvelcdb.com/card/03034"
    },
    {
+    "code": "05018",
     "name": "Lockjaw",
     "type": "Ally",
     "cost": 4,
@@ -1801,6 +1914,7 @@
     "url": "https://marvelcdb.com/card/05018"
    },
    {
+    "code": "05023",
     "name": "Endurance",
     "type": "Upgrade",
     "cost": 1,
@@ -1816,6 +1930,7 @@
     "url": "https://marvelcdb.com/card/05023"
    },
    {
+    "code": "05024",
     "name": "Enhanced Reflexes",
     "type": "Upgrade",
     "cost": 2,
@@ -1831,6 +1946,7 @@
     "url": "https://marvelcdb.com/card/05024"
    },
    {
+    "code": "05033",
     "name": "Down Time",
     "type": "Upgrade",
     "cost": 1,
@@ -1846,6 +1962,7 @@
     "url": "https://marvelcdb.com/card/05033"
    },
    {
+    "code": "06020",
     "name": "Heimdall",
     "type": "Ally",
     "cost": 5,
@@ -1861,6 +1978,7 @@
     "url": "https://marvelcdb.com/card/06020"
    },
    {
+    "code": "06021",
     "name": "Invulnerability",
     "type": "Event",
     "cost": 3,
@@ -1876,6 +1994,7 @@
     "url": "https://marvelcdb.com/card/06021"
    },
    {
+    "code": "06034",
     "name": "Enhanced Physique",
     "type": "Upgrade",
     "cost": 2,
@@ -1891,6 +2010,7 @@
     "url": "https://marvelcdb.com/card/06034"
    },
    {
+    "code": "08023",
     "name": "Quincarrier",
     "type": "Support",
     "cost": 3,
@@ -1906,6 +2026,7 @@
     "url": "https://marvelcdb.com/card/08023"
    },
    {
+    "code": "08024",
     "name": "Target Acquired",
     "type": "Upgrade",
     "cost": 1,
@@ -1921,6 +2042,7 @@
     "url": "https://marvelcdb.com/card/08024"
    },
    {
+    "code": "08033",
     "name": "Espionage",
     "type": "Upgrade",
     "cost": 1,
@@ -1936,6 +2058,7 @@
     "url": "https://marvelcdb.com/card/08033"
    },
    {
+    "code": "09021",
     "name": "Warning",
     "type": "Event",
     "cost": 0,
@@ -1951,6 +2074,7 @@
     "url": "https://marvelcdb.com/card/09021"
    },
    {
+    "code": "09026",
     "name": "The Sorcerer Supreme",
     "type": "Upgrade",
     "cost": 2,
@@ -1966,6 +2090,7 @@
     "url": "https://marvelcdb.com/card/09026"
    },
    {
+    "code": "10019",
     "name": "To the Rescue!",
     "type": "Event",
     "cost": 2,
@@ -1981,6 +2106,7 @@
     "url": "https://marvelcdb.com/card/10019"
    },
    {
+    "code": "10032",
     "name": "Resourceful",
     "type": "Upgrade",
     "cost": 1,

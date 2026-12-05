@@ -5,6 +5,7 @@ A custom fan campaign for *Marvel Champions: The Card Game*, published with GitH
 - **index.html**: overview and campaign premise
 - **scenarios.html**: scenarios in play order, with setup and campaign effects
 - **rules.html**: campaign rules that add to the base game
+- **players.html**: one tab per player (4) with hero, aspect, card pool and deck, plus deck checks; reads `data/players.json`
 - **log.html**: a campaign log that saves in the browser, with export/import and print
 - **style.css**: shared styles (light and dark)
 
@@ -23,3 +24,7 @@ python3 tools/build-wave1.py /tmp/mcdb data/wave1.json
 ```
 
 Reprinted cards (MarvelCDB `duplicate_of_code`) are merged into one row, and their copies are added together.
+
+## Player data
+
+`data/players.json` is the shared record of each player's hero, aspect, pool and deck (card codes → copies). Edits made on the Players page are kept as a draft in that browser; use **Download players.json** and commit it over `data/players.json` to make them live for everyone. The Card Pools page's **Left** column subtracts every player's pool from the wave 1 totals.

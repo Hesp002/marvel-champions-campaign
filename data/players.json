@@ -1,0 +1,36 @@
+{
+ "players": [
+  {
+   "name": "Player 1",
+   "hero": "",
+   "aspect": "",
+   "pool": {},
+   "deck": {},
+   "notes": ""
+  },
+  {
+   "name": "Player 2",
+   "hero": "",
+   "aspect": "",
+   "pool": {},
+   "deck": {},
+   "notes": ""
+  },
+  {
+   "name": "Player 3",
+   "hero": "",
+   "aspect": "",
+   "pool": {},
+   "deck": {},
+   "notes": ""
+  },
+  {
+   "name": "Player 4",
+   "hero": "",
+   "aspect": "",
+   "pool": {},
+   "deck": {},
+   "notes": ""
+  }
+ ]
+}

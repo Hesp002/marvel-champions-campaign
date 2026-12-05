@@ -47,7 +47,7 @@ for c in cards:
     sig = [x for x in cards if x.get("card_set_code") == c["card_set_code"]
            and x["type_code"] not in ("hero", "alter_ego") and x["faction_code"] == "hero"]
     heroes.append({
-        "name": c["name"], "alter_ego": ae.get("name", ""), "pack": PACKS[c["_pack"]],
+        "code": c["card_set_code"], "name": c["name"], "alter_ego": ae.get("name", ""), "pack": PACKS[c["_pack"]],
         "starter": STARTER[c["card_set_code"]], "hp": c.get("health"),
         "thw": c.get("thwart"), "atk": c.get("attack"), "def": c.get("defense"),
         "hand": c.get("hand_size"), "ae_hand": ae.get("hand_size"), "rec": ae.get("recover"),
@@ -61,7 +61,7 @@ for c in cards:
     f = c["faction_code"]
     if f not in pools: continue
     key = c.get("duplicate_of_code") or c["code"]
-    e = pools[f].setdefault(key, {"name": c["name"], "type": c["type_name"], "cost": c.get("cost"),
+    e = pools[f].setdefault(key, {"code": key, "name": c["name"], "type": c["type_name"], "cost": c.get("cost"),
         "limit": c.get("deck_limit"), "unique": c.get("is_unique", False), "traits": c.get("traits", ""),
         "resources": resources(c), "text": clean(c.get("text")), "copies": 0, "packs": [],
         "url": f"https://marvelcdb.com/card/{key}"})

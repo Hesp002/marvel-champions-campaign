@@ -97,3 +97,13 @@ table.pool td.name a { color: var(--fg); font-weight: 600; text-decoration: none
 table.pool td.name a:hover { color: var(--accent); }
 table.pool .sub { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
 .scroll { overflow-x: auto; }
+
+/* Players page */
+.add-card { display: flex; flex-wrap: wrap; gap: 8px; }
+.add-card select { flex: 1 1 240px; }
+.add-card input { width: 70px; }
+input.qty { width: 56px; text-align: center; }
+ul.problems { color: var(--accent); }
+p.ok { color: var(--protection); font-weight: 600; }
+.draft-banner { border-color: var(--tbd-line); background: var(--tbd); }
+[hidden] { display: none !important; }

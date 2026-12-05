@@ -13,6 +13,7 @@
     <a href="index.html">Home</a>
     <a href="heroes.html">Heroes</a>
     <a href="pools.html" aria-current="page">Card Pools</a>
+    <a href="players.html">Players</a>
     <a href="scenarios.html">Scenarios</a>
     <a href="rules.html">Campaign Rules</a>
     <a href="log.html">Campaign Log</a>
@@ -20,23 +21,24 @@
 </div></header>
 <main>
   <h1>Card Pools</h1>
-  <p class="lede">Every aspect and basic card from wave 1 (Core Set, Captain America, Ms. Marvel, Thor, Black Widow, Doctor Strange and Hulk), sorted into one pool per aspect. Copies counts every physical copy across all those products, so it's the most you can put into packs. The Green Goblin and The Wrecking Crew have no player cards.</p>
+  <p class="lede">Every aspect and basic card from wave 1 (Core Set, Captain America, Ms. Marvel, Thor, Black Widow, Doctor Strange and Hulk), sorted into one pool per aspect. Copies counts every physical copy across all those products, so it's the most you can put into packs. Left is what's still unclaimed after the cards in each <a href="players.html">player's pool</a>. The Green Goblin and The Wrecking Crew have no player cards.</p>
   <div class="pool-summary" id="summary"></div>
   <div class="tabs" id="tabs"></div>
   <div class="panel scroll">
     <table class="pool">
-      <thead><tr><th>Card</th><th>Type</th><th class="num">Cost</th><th class="num">Res.</th><th class="num">Copies</th><th class="num">Deck limit</th><th>Text</th></tr></thead>
+      <thead><tr><th>Card</th><th>Type</th><th class="num">Cost</th><th class="num">Res.</th><th class="num">Copies</th><th class="num">Left</th><th class="num">Deck limit</th><th>Text</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
   <p class="note">★ = unique. Res. = resource icons: P physical, M mental, E energy, W wild. Card data from <a href="https://marvelcdb.com/">MarvelCDB</a>; card names link there.</p>
 </main>
 <footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
+<script src="players-data.js"></script>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const NAMES = { aggression: "Aggression", justice: "Justice", leadership: "Leadership", protection: "Protection", basic: "Basic" };
 const TYPE_ORDER = ["Ally", "Event", "Resource", "Support", "Upgrade"];
-let data, current = new URLSearchParams(location.search).get("pool") || "aggression";
+let data, taken = {}, current = new URLSearchParams(location.search).get("pool") || "aggression";
 function render() {
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === current));
   const cards = [...data.pools[current]].sort((a, b) =>
@@ -44,12 +46,13 @@ function render() {
   document.getElementById("rows").innerHTML = cards.map(c => `<tr>
     <td class="name"><a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a><span class="sub">${esc(c.traits)}</span><span class="sub">${esc(c.packs.join(", "))}</span></td>
     <td>${esc(c.type)}</td><td class="num">${c.cost ?? "–"}</td><td class="num">${esc(c.resources)}</td>
-    <td class="num"><b>${c.copies}</b></td><td class="num">${c.limit ?? ""}</td>
+    <td class="num">${c.copies}</td><td class="num"><b>${c.copies - (taken[c.code] || 0)}</b></td><td class="num">${c.limit ?? ""}</td>
     <td class="cardtext">${c.text}</td></tr>`).join("");
   history.replaceState(null, "", "?pool=" + current);
 }
-fetch("data/wave1.json").then(r => r.json()).then(d => {
+Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers()]).then(([d, s]) => {
   data = d;
+  for (const pl of s.players.players) for (const [code, n] of Object.entries(pl.pool)) taken[code] = (taken[code] || 0) + n;
   if (!data.pools[current]) current = "aggression";
   document.getElementById("summary").innerHTML = Object.keys(NAMES).map(p => {
     const v = d.pools[p];
