@@ -1,0 +1,241 @@
+product,kind,name,single,multi
+Core Set,villain,Rhino,0,5
+Core Set,villain,Klaw,3,8
+Core Set,villain,Ultron,13,8
+The Wrecking Crew,villain,Wrecking Crew,3,-4
+The Green Goblin,villain,Risky Business,-1,-2
+The Green Goblin,villain,Mutagen Formula,10,10
+The Rise of Red Skull,villain,Crossbones,-1,1
+The Rise of Red Skull,villain,Absorbing Man,-1,0
+The Rise of Red Skull,villain,Taskmaster,5,3
+The Rise of Red Skull,villain,Zola,9,2
+The Rise of Red Skull,villain,Red Skull,16,14
+The Once and Future Kang,villain,Kang,9,8
+The Galaxy's Most Wanted,villain,Brotherhood of Badoon,6,-1
+The Galaxy's Most Wanted,villain,Infiltrate the Museum,11,12
+The Galaxy's Most Wanted,villain,Escape the Museum,11,9
+The Galaxy's Most Wanted,villain,Nebula,18,15
+The Galaxy's Most Wanted,villain,Ronan the Accuser,25,21
+The Mad Titan's Shadow,villain,Ebony Maw,5,3
+The Mad Titan's Shadow,villain,Tower Defense,1,-3
+The Mad Titan's Shadow,villain,Thanos,10,8
+The Mad Titan's Shadow,villain,Hela,8,8
+The Mad Titan's Shadow,villain,Loki,20,18
+The Hood,villain,The Hood,6,3
+Sinister Motives,villain,Sandman,3,5
+Sinister Motives,villain,Venom,3,7
+Sinister Motives,villain,Mysterio,2,-1
+Sinister Motives,villain,The Sinister Six,4,6
+Sinister Motives,villain,Venom Goblin,19,14
+Mutant Genesis,villain,Sabretooth,9,6
+Mutant Genesis,villain,Project Wideawake,7,4
+Mutant Genesis,villain,Master Mold,6,0
+Mutant Genesis,villain,Mansion Attack,3,6
+Mutant Genesis,villain,Magneto,23,14
+MojoMania,villain,MaGog,2,4
+MojoMania,villain,Spiral,11,4
+MojoMania,villain,Mojo,10,6
+NeXt Evolution,villain,Morlock Siege,-6,-5
+NeXt Evolution,villain,On the Run,11,16
+NeXt Evolution,villain,Juggernaut,11,9
+NeXt Evolution,villain,Mister Sinister,6,-1
+NeXt Evolution,villain,Stryfe,12,12
+Age of Apocalypse,villain,Unus,2,4
+Age of Apocalypse,villain,Four Horsemen,13,11
+Age of Apocalypse,villain,Apocalypse,7,13
+Age of Apocalypse,villain,Dark Beast,12,11
+Age of Apocalypse,villain,En Sabah Nur,9,7
+Agents of S.H.I.E.L.D.,villain,Black Widow,7,15
+Agents of S.H.I.E.L.D.,villain,Batroc,4,3
+Agents of S.H.I.E.L.D.,villain,M.O.D.O.K.,5,-8
+Agents of S.H.I.E.L.D.,villain,Thunderbolts,-1,2
+Agents of S.H.I.E.L.D.,villain,Baron Zemo,17,14
+Enchantress / God of Lies,villain,Enchantress,8,8
+Enchantress / God of Lies,villain,God of Lies,4,2
+Civil War,villain,Captain America,8,3
+Civil War,villain,Captain Marvel,6,3
+Civil War,villain,Iron Man,9,11
+Civil War,villain,She-Hulk,5,7
+Civil War,villain,Spider-Woman,9,7
+Civil War,villain,Vision,10,3
+Fear No Evil,villain,Art Museum Heist,5,-1
+Fear No Evil,villain,The Getaway,18,7
+Fear No Evil,villain,Protection Racket,17,6
+Fear No Evil,villain,The Raft Breakout,3,4
+Fear No Evil,villain,Stop the Presses,6,1
+Fear No Evil,villain,Kingpin,8,22
+Core Set,modular,Bomb Scare,-2,-2
+Core Set,modular,Masters of Evil,1,1
+Core Set,modular,Under Attack,1,1
+Core Set,modular,Legions of Hydra,5,5
+Core Set,modular,Doomsday Chair,4,4
+The Green Goblin,modular,Goblin Gimmicks,-3,-3
+The Green Goblin,modular,Mess of Things,1,1
+The Green Goblin,modular,Power Drain,-2,-2
+The Green Goblin,modular,Running Interference,-1,-1
+The Green Goblin,modular,Kree Fanatic,7,7
+The Rise of Red Skull,modular,Experimental Weapons,-2,-2
+The Rise of Red Skull,modular,Hydra Assault,-2,-2
+The Rise of Red Skull,modular,Hydra Patrol,0,0
+The Rise of Red Skull,modular,Weapon Master,1,1
+The Once and Future Kang,modular,Temporal,-2,-2
+The Once and Future Kang,modular,Master of Time,1,1
+The Once and Future Kang,modular,Anachronauts,1,1
+The Galaxy's Most Wanted,modular,Band of Badoon,-1,-1
+The Galaxy's Most Wanted,modular,Menagerie Medley,1,1
+The Galaxy's Most Wanted,modular,Galactic Artifacts,0,0
+The Galaxy's Most Wanted,modular,Space Pirates,-1,-1
+The Galaxy's Most Wanted,modular,Kree Militants,-3,-3
+The Galaxy's Most Wanted,modular,Ship Command,-2,-2
+The Galaxy's Most Wanted,modular,Badoon Headhunter,-2,-2
+The Mad Titan's Shadow,modular,Black Order,0,0
+The Mad Titan's Shadow,modular,Armies of Titan,-1,-1
+The Mad Titan's Shadow,modular,Children of Thanos,1,1
+The Mad Titan's Shadow,modular,Legions of Hel,-1,-1
+The Mad Titan's Shadow,modular,Frost Giants,2,2
+The Mad Titan's Shadow,modular,Enchantress,3,3
+The Mad Titan's Shadow,modular,Infinity Gauntlet,4,4
+The Hood,modular,Beasty Boys,-2,-2
+The Hood,modular,Brothers Grimm,0,0
+The Hood,modular,Crossfire's Crew,2,2
+The Hood,modular,Mister Hyde,2,2
+The Hood,modular,Ransacked Armory,-1,-1
+The Hood,modular,Sinister Syndicate,1,1
+The Hood,modular,State of Emergency,2,2
+The Hood,modular,Streets of Mayhem,1,1
+The Hood,modular,Wrecking Crew,1,1
+Sinister Motives,modular,City in Chaos,1,1
+Sinister Motives,modular,Down to Earth,-1,-1
+Sinister Motives,modular,Goblin Gear,2,2
+Sinister Motives,modular,Guerrilla Tactics,3,3
+Sinister Motives,modular,Osborn Tech,2,2
+Sinister Motives,modular,Personal Nightmare,1,1
+Sinister Motives,modular,Sinister Assault,2,2
+Sinister Motives,modular,Symbiotic Strength,3,3
+Sinister Motives,modular,Whispers of Paranoia,2,2
+Hero Packs,modular,Armadillo,-2,-2
+Hero Packs,modular,Zzzax,0,0
+Hero Packs,modular,The Inheritors,2,2
+Hero Packs,modular,Iron Spider's Sinister Six,1,1
+Hero Packs,modular,Deathstrike,4,4
+Hero Packs,modular,Shadow King,3,3
+Hero Packs,modular,Exodus,3,3
+Hero Packs,modular,Reavers,5,5
+Hero Packs,modular,Dreadpool,2,2
+Mutant Genesis,modular,Acolytes,-1,-1
+Mutant Genesis,modular,Brotherhood,3,3
+Mutant Genesis,modular,Future Past,3,3
+Mutant Genesis,modular,Mystique,4,4
+Mutant Genesis,modular,Sentinels,3,3
+Mutant Genesis,modular,Zero Tolerance,-3,-3
+MojoMania,modular,Crime,1,1
+MojoMania,modular,Fantasy,-3,-3
+MojoMania,modular,Horror,2,2
+MojoMania,modular,Sci-Fi,3,3
+MojoMania,modular,Sitcom,3,3
+MojoMania,modular,Western,-2,-2
+MojoMania,modular,Longshot,-1,-1
+NeXt Evolution,modular,Black Tom Cassidy,5,5
+NeXt Evolution,modular,Extreme Measures,3,3
+NeXt Evolution,modular,Flight,1,1
+NeXt Evolution,modular,Military Grade,0,0
+NeXt Evolution,modular,Mutant Insurrection,1,1
+NeXt Evolution,modular,Mutant Slayers,-3,-3
+NeXt Evolution,modular,Nasty Boys,1,1
+NeXt Evolution,modular,Super Strength,1,1
+NeXt Evolution,modular,Telepathy,3,3
+NeXt Evolution,modular,Hope Summers,-4,-4
+Age of Apocalypse,modular,Infinites,3,3
+Age of Apocalypse,modular,Dystopian Nightmare,-2,-2
+Age of Apocalypse,modular,Hounds,-1,-1
+Age of Apocalypse,modular,Dark Riders,-1,-1
+Age of Apocalypse,modular,Savage Land,-3,-3
+Age of Apocalypse,modular,Genosha,0,0
+Age of Apocalypse,modular,Blue Moon,1,1
+Age of Apocalypse,modular,Celestial Tech,-4,-4
+Age of Apocalypse,modular,Clan Akkaba,4,4
+Age of Apocalypse,modular,Age of Apocalypse,-5,-5
+Hero Packs 2,modular,Sauron,4,4
+Hero Packs 2,modular,Arcade,-3,-3
+Hero Packs 2,modular,Crazy Gang,-2,-2
+Hero Packs 2,modular,Hellfire,2,2
+Agents of S.H.I.E.L.D.,modular,A.I.M. Abduction,0,0
+Agents of S.H.I.E.L.D.,modular,A.I.M. Science,-1,-1
+Agents of S.H.I.E.L.D.,modular,Batroc's Brigade,-8,-8
+Agents of S.H.I.E.L.D.,modular,Scientist Supreme,-3,-3
+Agents of S.H.I.E.L.D.,modular,Gravitational Pull,9,9
+Agents of S.H.I.E.L.D.,modular,Hard Sound,8,8
+Agents of S.H.I.E.L.D.,modular,Pale Little Spider,0,0
+Agents of S.H.I.E.L.D.,modular,Power of the Atom,1,1
+Agents of S.H.I.E.L.D.,modular,Supersonic,5,5
+Agents of S.H.I.E.L.D.,modular,The Leaper,2,2
+Agents of S.H.I.E.L.D.,modular,S.H.I.E.L.D.,4,4
+Agents of S.H.I.E.L.D.,modular,S.H.I.E.L.D. Executive Board,0,0
+Agents of S.H.I.E.L.D.,modular,Trickster Magic,-5,-5
+Expansion Packs,modular,Extreme Risk,0,0
+Expansion Packs,modular,Growing Strong,4,4
+Expansion Packs,modular,Techno,3,3
+Expansion Packs,modular,Whiteout,13,13
+Expansion Packs,modular,All Versus All,11,11
+Civil War,modular,Cape-Killer,-5,-5
+Civil War,modular,Dangerous Recruits,2,2
+Civil War,modular,Deadly Duo,4,4
+Civil War,modular,Heroes for Hire,-5,-5
+Civil War,modular,The Initiative,1,1
+Civil War,modular,Maria Hill,7,7
+Civil War,modular,Martial Law,-4,-4
+Civil War,modular,Mighty Avengers,0,0
+Civil War,modular,Paladin,4,4
+Civil War,modular,S.H.I.E.L.D. Ops,1,1
+Civil War,modular,Taskmaster,-7,-7
+Civil War,modular,Thunderbolts,-5,-5
+Civil War,modular,Atlanteans,6,6
+Civil War,modular,Cloak & Dagger,-3,-3
+Civil War,modular,Defenders,-6,-6
+Civil War,modular,Hell's Kitchen,6,6
+Civil War,modular,Moon Knight,5,5
+Civil War,modular,Namor,6,6
+Civil War,modular,New Avengers,-6,-6
+Civil War,modular,Royal Guard,-2,-2
+Civil War,modular,Scarlet Twins,16,16
+Civil War,modular,Secret Avengers,10,10
+Civil War,modular,Spider-Man,4,4
+Civil War,modular,Young Avengers,4,4
+Fear No Evil,modular,Cops,-6,-6
+Fear No Evil,modular,The Owl,-2,-2
+Fear No Evil,modular,Drive,-6,-6
+Fear No Evil,modular,Disasters,-2,-2
+Fear No Evil,modular,Tracksuit Mafia,-8,-8
+Fear No Evil,modular,Tombstone,-1,-1
+Fear No Evil Villains,modular,Bullseye,11,11
+Fear No Evil Villains,modular,Electro,6,6
+Fear No Evil Villains,modular,Hammerhead,9,9
+Fear No Evil Villains,modular,Purple Man,6,6
+Fear No Evil Villains,modular,Typhoid Mary,10,10
+Civil War Main Scheme Stage 1,modular,Cut Off Support,0,0
+Civil War Main Scheme Stage 1,modular,Enforce the Law,8,8
+Civil War Main Scheme Stage 1,modular,Homeland Security,0,0
+Civil War Main Scheme Stage 1,modular,Public Outrage,3,3
+Civil War Main Scheme Stage 1,modular,S.H.I.E.L.D. Recruits,18,18
+Civil War Main Scheme Stage 1,modular,Gathering Support,-19,-19
+Civil War Main Scheme Stage 1,modular,Going Underground,-20,-20
+Civil War Main Scheme Stage 1,modular,Open Rebellion,-36,-36
+Civil War Main Scheme Stage 1,modular,Protect Secret Identities,-20,-20
+Civil War Main Scheme Stage 1,modular,Rallying Call,-25,-25
+Civil War Main Scheme Stage 2,modular,Hunting Rebel Heroes,-5,-5
+Civil War Main Scheme Stage 2,modular,The Initiative (Main Scheme),3,3
+Civil War Main Scheme Stage 2,modular,Mighty Avengers (Main Scheme),3,3
+Civil War Main Scheme Stage 2,modular,Negative Zone Prison,0,0
+Civil War Main Scheme Stage 2,modular,No Going Back,1,1
+Civil War Main Scheme Stage 2,modular,Expose Overreach,20,20
+Civil War Main Scheme Stage 2,modular,Guerilla Warfare,9,9
+Civil War Main Scheme Stage 2,modular,Neighborhood Protectors,21,21
+Civil War Main Scheme Stage 2,modular,Secret Avengers (Main Scheme),0,0
+Civil War Main Scheme Stage 2,modular,Superhero Jailbreak,8,8
+Difficulty Options,difficulty,Expert,4,4
+Difficulty Options,difficulty,Heroic (per level),7,7
+Difficulty Options,difficulty,Skirmish Level 1,-10,-10
+Difficulty Options,difficulty,Skirmish Level 2,2,2
+Difficulty Options,difficulty,Standard II,6,6
+Difficulty Options,difficulty,Expert II (add to Expert),8,8
+Difficulty Options,difficulty,Standard III,-1,-1

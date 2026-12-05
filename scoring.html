@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoring · Marvel Champions Campaign</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="brand" href="index.html">Marvel Champions Campaign</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="heroes.html">Heroes</a>
+    <a href="pools.html">Card Pools</a>
+    <a href="players.html">Players</a>
+    <a href="scoring.html" aria-current="page">Scoring</a>
+    <a href="scenarios.html">Scenarios</a>
+    <a href="rules.html">Campaign Rules</a>
+    <a href="log.html">Campaign Log</a>
+  </nav>
+</div></header>
+<main>
+  <h1>Scoring</h1>
+  <p class="lede">After you beat a villain, add up the villain's score, each modular set you used and any difficulty options. That total sets how many hero points each player earns. The <a href="players.html">Players</a> page has a calculator that does this for you.</p>
+
+  <section class="panel">
+    <h2>Hero points per score</h2>
+    <table class="score-table">
+      <thead><tr><th>Score</th><th>Hero points each</th></tr></thead>
+      <tbody id="points"></tbody>
+    </table>
+  </section>
+
+  <section class="panel scroll">
+    <h2>Villains</h2>
+    <p class="note">Villains score differently in single player and multiplayer games.</p>
+    <table><thead><tr><th>Villain</th><th>Product</th><th class="num">Single player</th><th class="num">Multiplayer</th></tr></thead><tbody id="villains"></tbody></table>
+  </section>
+
+  <section class="panel scroll">
+    <h2>Modular sets</h2>
+    <p class="note">Add each modular set you used. Modular scores are the same for any number of players.</p>
+    <table><thead><tr><th>Modular set</th><th>Product</th><th class="num">Score</th></tr></thead><tbody id="modulars"></tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2>Difficulty options</h2>
+    <table><thead><tr><th>Option</th><th class="num">Score</th></tr></thead><tbody id="difficulty"></tbody></table>
+  </section>
+</main>
+<footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
+<script src="players-data.js"></script>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const fmt = n => (n > 0 ? "+" : "") + n;
+const range = ([lo, hi]) => lo === -Infinity ? `Less than ${hi + 1}` : hi === Infinity ? `${lo} or more` : `${lo} to ${hi}`;
+document.getElementById("points").innerHTML = SCORE_TABLE.map(r => `<tr><td>${range(r).replace(/-/g, "−")}</td><td>${r[2]}</td></tr>`).join("");
+loadScores().then(sc => {
+  const rows = (kind, f) => sc.filter(x => x.kind === kind).map(f).join("");
+  document.getElementById("villains").innerHTML = rows("villain", x => `<tr><td><b>${esc(x.name)}</b></td><td class="note">${esc(x.product)}</td><td class="num">${fmt(x.single)}</td><td class="num">${fmt(x.multi)}</td></tr>`);
+  document.getElementById("modulars").innerHTML = rows("modular", x => `<tr><td><b>${esc(x.name)}</b></td><td class="note">${esc(x.product)}</td><td class="num">${fmt(x.multi)}</td></tr>`);
+  document.getElementById("difficulty").innerHTML = rows("difficulty", x => `<tr><td><b>${esc(x.name)}</b></td><td class="num">${fmt(x.multi)}</td></tr>`);
+});
+</script>
+</body>
+</html>

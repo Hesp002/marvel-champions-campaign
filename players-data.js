@@ -17,3 +17,12 @@ const SCORE_TABLE = [  // [lowest score, highest score, points]
   [10, 13, 6], [14, 16, 7], [17, 19, 8], [20, 22, 9], [23, Infinity, 10],
 ];
 const pointsForScore = score => SCORE_TABLE.find(([lo, hi]) => score >= lo && score <= hi)[2];
+
+// Game score parts from data/scores.csv: villain (single/multiplayer), modular sets, difficulty options.
+async function loadScores() {
+  const text = await fetch("data/scores.csv", { cache: "no-cache" }).then(r => r.text());
+  return text.trim().split("\n").slice(1).map(line => {
+    const [product, kind, name, single, multi] = line.split(",");
+    return { product, kind, name, single: +single, multi: +multi };
+  });
+}

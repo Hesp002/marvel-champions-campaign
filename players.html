@@ -14,6 +14,7 @@
     <a href="heroes.html">Heroes</a>
     <a href="pools.html">Card Pools</a>
     <a href="players.html" aria-current="page">Players</a>
+    <a href="scoring.html">Scoring</a>
     <a href="scenarios.html">Scenarios</a>
     <a href="rules.html">Campaign Rules</a>
     <a href="log.html">Campaign Log</a>
@@ -29,7 +30,20 @@
   </div>
   <section class="panel">
     <h2>Award points</h2>
-    <p class="note">After beating a villain, enter the game's score. Every player gets the same hero points (<a href="rules.html#packs">score table</a>).</p>
+    <p class="note">After beating a villain, build the game's score below (or type it in). Every player gets the same hero points (<a href="scoring.html">scoring</a>).</p>
+    <div class="calc">
+      <div class="pack-shop">
+        <label class="field">Players <select id="sc-mode"><option value="multi">Multiplayer</option><option value="single">Single player</option></select></label>
+        <label class="field">Villain <select id="sc-villain"></select></label>
+      </div>
+      <div class="pack-shop">
+        <label class="field">Modular sets <select id="sc-mod"></select></label>
+        <button id="sc-add">Add modular</button>
+      </div>
+      <div class="chips" id="sc-mods"></div>
+      <div class="diffs" id="sc-diff"></div>
+      <p class="breakdown" id="sc-breakdown"></p>
+    </div>
     <div class="pack-shop">
       <label class="field">Score <input id="aw-score" type="number" step="1" value="0"></label>
       <label class="field">Villain / notes <input id="aw-note" placeholder="e.g. Rhino, Bomb Scare"></label>
@@ -242,6 +256,60 @@ function render() {
 
 
 const awScore = document.getElementById("aw-score");
+let scores = [], calcMods = [];
+const optGroups = (list, blank) => (blank ? `<option value="">${blank}</option>` : "") +
+  [...new Set(list.map(x => x.product))].map(prod => `<optgroup label="${esc(prod)}">${
+    list.filter(x => x.product === prod).map(x => `<option value="${scores.indexOf(x)}">${esc(x.name)} (${fmt(x.multi)})</option>`).join("")}</optgroup>`).join("");
+const fmt = n => (n > 0 ? "+" : "") + n;
+function initCalc() {
+  const vill = scores.filter(x => x.kind === "villain"), mods = scores.filter(x => x.kind === "modular");
+  const vsel = document.getElementById("sc-villain");
+  const fillVillains = () => {
+    const mode = document.getElementById("sc-mode").value, keep = vsel.value;
+    vsel.innerHTML = `<option value="">Choose a villain</option>` + [...new Set(vill.map(x => x.product))].map(prod => `<optgroup label="${esc(prod)}">${
+      vill.filter(x => x.product === prod).map(x => `<option value="${scores.indexOf(x)}">${esc(x.name)} (${fmt(x[mode])})</option>`).join("")}</optgroup>`).join("");
+    vsel.value = keep;
+  };
+  fillVillains();
+  document.getElementById("sc-mod").innerHTML = optGroups(mods);
+  document.getElementById("sc-diff").innerHTML = scores.filter(x => x.kind === "difficulty").map(x => x.name.startsWith("Heroic")
+    ? `<label class="diff">Heroic level <input type="number" min="0" max="9" value="0" data-diff="${scores.indexOf(x)}" data-per-level> <span class="note">(${fmt(x.multi)} each)</span></label>`
+    : `<label class="diff"><input type="checkbox" data-diff="${scores.indexOf(x)}"> ${esc(x.name)} <span class="note">(${fmt(x.multi)})</span></label>`).join("");
+  document.getElementById("sc-mode").onchange = () => { fillVillains(); calc(); };
+  vsel.onchange = calc;
+  document.querySelectorAll("[data-diff]").forEach(i => i.oninput = calc);
+  document.getElementById("sc-add").onclick = () => {
+    const i = +document.getElementById("sc-mod").value;
+    if (!calcMods.includes(i)) calcMods.push(i);
+    calc();
+  };
+}
+function calc() {
+  const mode = document.getElementById("sc-mode").value, v = document.getElementById("sc-villain").value;
+  document.getElementById("sc-mods").innerHTML = calcMods.map(i => `<span class="chip basic">${esc(scores[i].name)} ${fmt(scores[i][mode])} <button data-rm="${i}" aria-label="Remove ${esc(scores[i].name)}">×</button></span>`).join("");
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { calcMods = calcMods.filter(i => i !== +b.dataset.rm); calc(); });
+  const parts = [];
+  if (v !== "") parts.push([scores[v].name, scores[v][mode]]);
+  calcMods.forEach(i => parts.push([scores[i].name, scores[i][mode]]));
+  document.querySelectorAll("[data-diff]").forEach(inp => {
+    const x = scores[inp.dataset.diff];
+    if (inp.hasAttribute("data-per-level")) { const n = Math.max(0, +inp.value || 0); if (n) parts.push([`Heroic ${n}`, x[mode] * n]); }
+    else if (inp.checked) parts.push([x.name, x[mode]]);
+  });
+  const total = parts.reduce((s, [, n]) => s + n, 0);
+  document.getElementById("sc-breakdown").innerHTML = parts.length
+    ? parts.map(([n, s]) => `${esc(n)} <b>${fmt(s)}</b>`).join(" · ") + ` = <b>score ${total}</b>` : "";
+  if (parts.length) {
+    awScore.value = total;
+    document.getElementById("aw-note").value = parts.map(([n]) => n).join(", ") + (mode === "single" ? " (solo)" : "");
+  }
+  awPreview();
+}
+function resetCalc() {
+  calcMods = []; document.getElementById("sc-villain").value = "";
+  document.querySelectorAll("[data-diff]").forEach(i => i.type === "checkbox" ? i.checked = false : i.value = 0);
+  calc();
+}
 const awPreview = () => {
   const v = Math.round(+awScore.value);
   document.getElementById("aw-preview").textContent = awScore.value === "" || isNaN(v) ? "" : `A score of ${v} gives each player ${pointsForScore(v)} hero point${pointsForScore(v) === 1 ? "" : "s"}.`;
@@ -253,7 +321,7 @@ document.getElementById("aw-go").onclick = () => {
   if (!confirm(`Give every player ${pts} hero point${pts === 1 ? "" : "s"} for a score of ${score}?`)) return;
   state.players.players.forEach(p => p.heroPoints = (p.heroPoints || 0) + pts);
   (state.players.awards ||= []).push({ date: new Date().toISOString().slice(0, 10), score, points: pts, note });
-  document.getElementById("aw-note").value = ""; awScore.value = ""; awPreview();
+  resetCalc(); document.getElementById("aw-note").value = ""; awScore.value = ""; awPreview();
   changed();
 };
 
@@ -267,8 +335,8 @@ document.getElementById("discard").onclick = () => {
   clearDraft(); state.players = structuredClone(state.saved); state.isDraft = false; render();
 };
 
-Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers()]).then(([w, s]) => {
-  wave = w; state = s;
+Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers(), loadScores()]).then(([w, s, sc]) => {
+  wave = w; state = s; scores = sc; initCalc();
   for (const [pool, list] of Object.entries(w.pools))
     for (const c of list) cards[c.code] = { ...c, wave: 1, pool, poolName: pool[0].toUpperCase() + pool.slice(1) };
   render();
