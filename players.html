@@ -22,7 +22,7 @@
 <main>
 <main>
   <h1>Players</h1>
-  <p class="lede">Each player's hero, card pool and deck for the campaign. A player's pool is the aspect and basic cards they've collected from packs; their deck is built from that pool. The hero's signature cards come free with the hero.</p>
+  <p class="lede">Each player's hero, hero points, card pool and deck for the campaign. A player's pool is the aspect and basic cards they've collected from packs; their deck is built from that pool. The hero's signature cards come free with the hero.</p>
   <div class="panel draft-banner" id="draft" hidden>
     <div class="kicker">Unsaved changes</div>
     <p>These edits are only in this browser. Download <code>players.json</code> and put it in the repo's <code>data</code> folder so everyone sees them.</p>
@@ -94,6 +94,13 @@ function render() {
         `<option ${a === p.aspect ? "selected" : ""}>${a}</option>`).join("")}</select></label>
     </div>
     ${hero ? `<p class="note">${esc(hero.alter_ego)} · ${hero.hp} HP · THW ${hero.thw} / ATK ${hero.atk} / DEF ${hero.def} · ${hero.signature} signature cards · starter aspect ${esc(hero.starter)}</p>` : ""}
+    <div class="hero-points">
+      <span class="kicker">Hero Points</span>
+      <button id="hp-minus" aria-label="Remove a hero point">−</button>
+      <input id="f-hp" type="number" min="0" value="${p.heroPoints || 0}" aria-label="Hero points">
+      <button id="hp-plus" aria-label="Add a hero point">+</button>
+      <span class="note">Spend these to buy random packs of aspect cards for this player's pool.</span>
+    </div>
     <label class="field">Notes <textarea id="f-notes">${esc(p.notes)}</textarea></label>
   </section>
 
@@ -130,6 +137,10 @@ function render() {
   </section>`;
 
   const bind = (id, key) => document.getElementById(id).onchange = e => { p[key] = e.target.value; changed(); };
+  const setHP = v => { p.heroPoints = Math.max(0, Math.floor(+v || 0)); changed(); };
+  document.getElementById("f-hp").onchange = e => setHP(e.target.value);
+  document.getElementById("hp-minus").onclick = () => setHP((p.heroPoints || 0) - 1);
+  document.getElementById("hp-plus").onclick = () => setHP((p.heroPoints || 0) + 1);
   bind("f-name", "name"); bind("f-hero", "hero"); bind("f-aspect", "aspect"); bind("f-notes", "notes");
   document.getElementById("add").onclick = () => {
     const code = document.getElementById("add-code").value, n = Math.max(1, +document.getElementById("add-n").value || 1);

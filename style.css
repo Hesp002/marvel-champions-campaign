@@ -110,3 +110,7 @@ p.ok { color: var(--protection); font-weight: 600; }
 ul.checklist { list-style: none; padding: 0; }
 ul.checklist li.pass { color: var(--protection); }
 ul.checklist li.fail { color: var(--accent); }
+.hero-points { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hero-points .kicker { margin-right: 4px; }
+.hero-points input { width: 70px; text-align: center; font-family: var(--display); font-size: 1.3rem; font-weight: 800; padding: 2px 6px; }
+.hero-points button { width: 34px; padding: 5px 0; font-size: 1.1rem; line-height: 1; }
