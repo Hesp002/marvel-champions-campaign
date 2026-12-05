@@ -22,7 +22,7 @@
 </div></header>
 <main>
   <h1>Players</h1>
-  <p class="lede">Each player's hero, hero points, packs, card pool and deck for the campaign. A player's pool is the aspect and basic cards they've collected from packs; their deck is built from that pool. The hero's signature cards come free with the hero.</p>
+  <p class="lede">Each player's hero, hero points, packs, card pool and deck for the campaign. A player's pool is the aspect and basic cards they own (everyone starts with all of wave 1, then adds cards from packs); their deck is built from that pool. The hero's signature cards come free with the hero.</p>
   <div class="panel draft-banner" id="draft" hidden>
     <div class="kicker">Unsaved changes</div>
     <p>These edits are only in this browser. Download <code>players.json</code> and put it in the repo's <code>data</code> folder so everyone sees them.</p>
@@ -66,7 +66,8 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 
 // Each player draws from their collection (a physical set of cards). Players who share
 // a set share its copies. Copies left = copies in one set minus what everyone sharing it holds.
-const collectionOf = p => p.collection || p.name;
+// Each player has their own collection: one full set of every released card. No shared sets.
+const collectionOf = p => p.name;
 const sharers = p => state.players.players.filter(q => collectionOf(q) === collectionOf(p));
 function leftFor(p, code) {
   if (!cards[code]) return null;  // card from a later wave: no set totals yet
@@ -137,8 +138,8 @@ function render() {
     [!notW1.length, `Wave 1 cards only`, notW1.length ? notW1.map(c => c.name).join(", ") : "yes"],
   ];
 
-  const options = Object.entries(wave.pools).map(([pool, list]) => `<optgroup label="${esc(pool[0].toUpperCase() + pool.slice(1))}">` +
-    [...list].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)})</option>`).join("") + "</optgroup>").join("");
+  const options = Object.entries(wave.pools).map(([pool, list]) => `<optgroup label="${esc(cap(pool))}">` +
+    [...list].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)}, wave ${c.wave})</option>`).join("") + "</optgroup>").join("");
 
   document.getElementById("player").innerHTML = `
   <section class="panel hero ${asp}">
@@ -162,17 +163,17 @@ function render() {
 
   <section class="panel">
     <h2>Buy packs</h2>
-    <p class="note">Generic packs hold any card type. Aspect packs have 4 cards, Basic packs 5. Cards come from ${esc(sharers(p).length > 1 ? "the set " + sharers(p).map(q => q.name).join(" and ") + " share" : p.name + "'s set")}, so a pack can only contain copies that are still there.</p>
+    <p class="note">Generic packs hold any card type. Aspect packs have 4 cards, Basic packs 5. Each player has their own full set of every released card; a pack only contains copies ${esc(p.name)} doesn't own yet.</p>
     <div class="pack-shop">
       <label class="field">Pack <select id="pk-type">${PACKS.map(k => `<option value="${k.id}">${esc(k.name)} · ${k.cost} pts</option>`).join("")}</select></label>
-      <label class="field">Aspect <select id="pk-aspect">${PACK_ASPECTS.map(a => `<option value="${a}" ${a === asp ? "selected" : ""}>${cap(a)}${(wave.pools[a] || []).length ? "" : " (no cards yet)"}</option>`).join("")}</select></label>
+      <label class="field">Aspect <select id="pk-aspect">${PACK_ASPECTS.map(a => `<option value="${a}" ${a === asp ? "selected" : ""}>${a === "pool" ? "'Pool" : cap(a)}${(wave.pools[a] || []).length ? "" : " (no cards yet)"}</option>`).join("")}</select></label>
       <button class="primary" id="pk-buy">Buy pack</button>
     </div>
     <p class="note" id="pk-status"></p>
     ${lastOpened && lastOpened.player === cur ? `<div class="opened"><div class="kicker">You opened: ${esc(lastOpened.label)}</div>
       <ul>${lastOpened.cards.map(c => `<li><span class="chip ${cards[c].pool}">${esc(cards[c].type)}</span> ${esc(cards[c].name)}</li>`).join("")}</ul></div>` : ""}
     ${(p.packs || []).length ? `<details><summary>Pack history (${p.packs.length})</summary><ul class="history">${[...p.packs].reverse().map(k =>
-      `<li><b>${esc(k.label)}</b> <span class="note">${esc(k.date)} · ${k.cost} pts</span><br>${k.cards.map(c => esc(cards[c] ? cards[c].name : c)).join(", ")}</li>`).join("")}</ul></details>` : ""}
+      `<li><b>${esc(k.label)}</b> <span class="note">${esc(k.date)} · ${k.cost} pts</span><br>${k.cards.length > 12 ? `${k.cards.length} cards` : k.cards.map(c => esc(cards[c] ? cards[c].name : c)).join(", ")}</li>`).join("")}</ul></details>` : ""}
   </section>
 
   <section class="panel">
@@ -211,7 +212,7 @@ function render() {
       <button class="primary" id="add">Add to pool</button>
     </div>
     ${owned.length ? `<table class="pool">
-      <thead><tr><th>Card</th><th>Type</th><th class="num">Cost</th><th class="num">Res.</th><th class="num">In pool</th><th class="num">In deck</th><th class="num">Left in set</th></tr></thead>
+      <thead><tr><th>Card</th><th>Type</th><th class="num">Cost</th><th class="num">Res.</th><th class="num">In pool</th><th class="num">In deck</th><th class="num">Not owned</th></tr></thead>
       <tbody>${owned.map(c => `<tr>
         <td class="name"><span class="chip ${c.pool}">${esc(c.poolName)}</span> <a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a></td>
         <td>${esc(c.type)}</td><td class="num">${c.cost ?? "–"}</td><td class="num">${esc(c.resources)}</td>
@@ -301,12 +302,11 @@ document.getElementById("aw-go").onclick = () => {
   changed();
 };
 
-Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers(), loadScores(), fetch("data/scenarios.json").then(r => r.json()), fetch("data/heroes.json").then(r => r.json())]).then(([w, s, sc, sl, hs]) => {
+Promise.all([fetch("data/cards.json").then(r => r.json()), loadPlayers(), loadScores(), fetch("data/scenarios.json").then(r => r.json()), fetch("data/heroes.json").then(r => r.json())]).then(([w, s, sc, sl, hs]) => {
   wave = w; state = s; scores = sc; scenarioList = sl; initCalc();
-  const starter = Object.fromEntries(w.heroes.map(h => [h.code, h.starter]));
-  allHeroes = hs.map(h => ({ ...h, starter: starter[h.code] }));
+  allHeroes = hs;
   for (const [pool, list] of Object.entries(w.pools))
-    for (const c of list) cards[c.code] = { ...c, wave: 1, pool, poolName: pool[0].toUpperCase() + pool.slice(1) };
+    for (const c of list) cards[c.code] = { ...c, pool, poolName: pool === "pool" ? "'Pool" : cap(pool) };
   render();
 });
 </script>

@@ -22,7 +22,8 @@
 </div></header>
 <main>
   <h1>Card Pools</h1>
-  <p class="lede">Every aspect and basic card from wave 1 (Core Set, Captain America, Ms. Marvel, Thor, Black Widow, Doctor Strange and Hulk), sorted into one pool per aspect. Copies is how many are in one full set of those products. The Left columns show what's still in each group's set after the cards in their <a href="players.html">players' pools</a>; packs can only draw from what's left. The Green Goblin and The Wrecking Crew have no player cards.</p>
+  <p class="lede">Every aspect, 'Pool and basic player card released so far, by wave. Copies is how many are in one full set of every product (reprints are added together). Each player starts owning every wave 1 copy; the Not owned columns show what each player can still pull from packs.</p>
+  <div class="tabs" id="waves"></div>
   <div class="pool-summary" id="summary"></div>
   <div class="tabs" id="tabs"></div>
   <div class="panel scroll">
@@ -37,31 +38,33 @@
 <script src="players-data.js"></script>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const NAMES = { aggression: "Aggression", justice: "Justice", leadership: "Leadership", protection: "Protection", basic: "Basic" };
+const NAMES = { aggression: "Aggression", justice: "Justice", leadership: "Leadership", protection: "Protection", pool: "'Pool", basic: "Basic" };
 const TYPE_ORDER = ["Ally", "Event", "Resource", "Support", "Upgrade"];
-let data, sets = [], current = new URLSearchParams(location.search).get("pool") || "aggression";
+const q = new URLSearchParams(location.search);
+let data, sets = [], current = q.get("pool") || "aggression", wave = q.get("wave") || "all";
 function render() {
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === current));
-  const cards = [...data.pools[current]].sort((a, b) =>
+  document.querySelectorAll("#waves button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === String(wave)));
+  const cards = data.pools[current].filter(c => wave === "all" || c.wave === +wave).sort((a, b) => a.wave - b.wave ||
     TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name));
   document.getElementById("rows").innerHTML = cards.map(c => `<tr>
-    <td class="name"><a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a><span class="sub">${esc(c.traits)}</span><span class="sub">${esc(c.packs.join(", "))}</span></td>
+    <td class="name"><a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a><span class="sub">Wave ${c.wave}${c.traits ? " · " + esc(c.traits) : ""}</span><span class="sub">${esc(c.packs.join(", "))}</span></td>
     <td>${esc(c.type)}</td><td class="num">${c.cost ?? "–"}</td><td class="num">${esc(c.resources)}</td>
     <td class="num">${c.copies}</td>${sets.map(t => `<td class="num"><b>${c.copies - (t.taken[c.code] || 0)}</b></td>`).join("")}<td class="num">${c.limit ?? ""}</td>
     <td class="cardtext">${c.text}</td></tr>`).join("");
-  history.replaceState(null, "", "?pool=" + current);
+  history.replaceState(null, "", "?pool=" + current + (wave === "all" ? "" : "&wave=" + wave));
 }
-Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers()]).then(([d, s]) => {
+Promise.all([fetch("data/cards.json").then(r => r.json()), loadPlayers()]).then(([d, s]) => {
   data = d;
   const bySet = {};
   for (const pl of s.players.players) {
-    const t = bySet[pl.collection || pl.name] ||= { names: [], taken: {} };
+    const t = bySet[pl.name] ||= { names: [], taken: {} };
     t.names.push(pl.name);
     for (const [code, n] of Object.entries(pl.pool)) t.taken[code] = (t.taken[code] || 0) + n;
   }
   sets = Object.values(bySet);
   document.getElementById("head").innerHTML = `<tr><th>Card</th><th>Type</th><th class="num">Cost</th><th class="num">Res.</th><th class="num">Copies</th>${
-    sets.map(t => `<th class="num">Left: ${esc(t.names.join(" & "))}</th>`).join("")}<th class="num">Deck limit</th><th>Text</th></tr>`;
+    sets.map(t => `<th class="num">Not owned: ${esc(t.names.join(" & "))}</th>`).join("")}<th class="num">Deck limit</th><th>Text</th></tr>`;
   if (!data.pools[current]) current = "aggression";
   document.getElementById("summary").innerHTML = Object.keys(NAMES).map(p => {
     const v = d.pools[p];
@@ -69,6 +72,9 @@ Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers()]).then(
   }).join("");
   document.getElementById("tabs").innerHTML = Object.keys(NAMES).map(p => `<button data-p="${p}">${NAMES[p]}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { current = b.dataset.p; render(); });
+  const waves = [...new Set(Object.values(d.pools).flat().map(c => c.wave))].sort((a, b) => a - b);
+  document.getElementById("waves").innerHTML = [["all", "All waves"], ...waves.map(w => [String(w), `Wave ${w}`])].map(([v, l]) => `<button data-w="${v}">${l}</button>`).join("");
+  document.querySelectorAll("#waves button").forEach(b => b.onclick = () => { wave = b.dataset.w; render(); });
   render();
 });
 </script>

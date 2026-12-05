@@ -40,3 +40,13 @@ python3 tools/build-heroes.py /tmp/mcdb/packs.json /tmp/mcdb/all.json data/heroe
 ```
 
 When a new wave starts, add its first pack to `WAVE_STARTS` in the script.
+
+## All player cards
+
+`data/cards.json` (every aspect, 'Pool and basic card from every wave, used by Card Pools and the Players page) is built with:
+
+```sh
+python3 tools/build-cards.py /tmp/mcdb/packs.json /tmp/mcdb/all.json data/cards.json
+```
+
+`data/wave1.json` is still used for each player's starting pool (every wave 1 copy).
