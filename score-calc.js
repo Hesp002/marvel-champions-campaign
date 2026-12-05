@@ -81,8 +81,7 @@ function scoreCalc(el, scores, scenarios, opts = {}) {
     update();
   };
   const update = () => {
-    $("chips").innerHTML = rec.modulars.map((m, i) => { const x = mods.find(y => y.name === m);
-      return `<span class="chip basic">${_esc(m)}${x ? ` (${signed(x[rec.mode])})` : ""} <button type="button" data-rm="${i}" aria-label="Remove ${_esc(m)}">×</button></span>`; }).join("");
+    $("chips").innerHTML = rec.modulars.map((m, i) => `<span class="chip basic">${_esc(m)} <button type="button" data-rm="${i}" aria-label="Remove ${_esc(m)}">×</button></span>`).join("");
     el.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { rec.modulars.splice(+b.dataset.rm, 1); update(); });
     const r = gameScore(rec, scores, scenarios);
     $("breakdown").innerHTML = (r.parts.length ? r.parts.map(([n, s]) => `${_esc(n)} <b>${signed(s)}</b>`).join(" · ") +
