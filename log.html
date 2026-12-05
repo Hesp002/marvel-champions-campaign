@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Log · Marvel Champions Campaign</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="brand" href="index.html">Marvel Champions Campaign</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="scenarios.html">Scenarios</a>
+    <a href="rules.html">Campaign Rules</a>
+    <a href="log.html" aria-current="page">Campaign Log</a>
+  </nav>
+</div></header>
+<main>
+  <h1>Campaign Log</h1>
+  <p class="lede">Fill this in as you play. It saves in this browser automatically. Use Export to move it to another device, or Print for a paper copy.</p>
+
+  <section class="panel">
+    <div class="log-grid">
+      <label class="field">Group name <input data-k="group"></label>
+      <label class="field">Difficulty
+        <select data-k="difficulty"><option></option><option>Standard</option><option>Expert</option></select>
+      </label>
+      <label class="field">Started <input type="date" data-k="started"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Heroes</h2>
+    <table>
+      <thead><tr><th>Player</th><th>Hero</th><th>Aspect</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><input data-k="p1"></td><td><input data-k="h1"></td><td><input data-k="a1"></td><td><input data-k="n1"></td></tr>
+        <tr><td><input data-k="p2"></td><td><input data-k="h2"></td><td><input data-k="a2"></td><td><input data-k="n2"></td></tr>
+        <tr><td><input data-k="p3"></td><td><input data-k="h3"></td><td><input data-k="a3"></td><td><input data-k="n3"></td></tr>
+        <tr><td><input data-k="p4"></td><td><input data-k="h4"></td><td><input data-k="a4"></td><td><input data-k="n4"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Scenario results</h2>
+    <table>
+      <thead><tr><th>Scenario</th><th>Result</th><th>Campaign effects</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><select data-k="r1"><option></option><option>Won</option><option>Lost</option></select></td><td><input data-k="e1"></td></tr>
+        <tr><td>2</td><td><select data-k="r2"><option></option><option>Won</option><option>Lost</option></select></td><td><input data-k="e2"></td></tr>
+        <tr><td>Finale</td><td><select data-k="rf"><option></option><option>Won</option><option>Lost</option></select></td><td><input data-k="ef"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Notes</h2>
+    <textarea data-k="notes" aria-label="Notes"></textarea>
+  </section>
+
+  <div class="buttons">
+    <button class="primary" onclick="print()">Print</button>
+    <button id="export">Export</button>
+    <button id="import">Import</button>
+    <button id="reset">Clear log</button>
+  </div>
+  <p class="note">The log lives only in this browser's storage; nothing is sent anywhere.</p>
+</main>
+<footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
+<script>
+const KEY = "mc-campaign-log";
+const fields = [...document.querySelectorAll("[data-k]")];
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const fill = (d) => fields.forEach(f => { f.value = d[f.dataset.k] ?? ""; });
+const save = () => {
+  const d = {};
+  fields.forEach(f => { if (f.value) d[f.dataset.k] = f.value; });
+  localStorage.setItem(KEY, JSON.stringify(d));
+  return d;
+};
+fill(load());
+fields.forEach(f => f.addEventListener("input", save));
+
+document.getElementById("export").onclick = () => {
+  const blob = new Blob([JSON.stringify(save(), null, 2)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "campaign-log.json" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById("import").onclick = () => {
+  const inp = Object.assign(document.createElement("input"), { type: "file", accept: ".json,application/json" });
+  inp.onchange = async () => {
+    try { fill(JSON.parse(await inp.files[0].text())); save(); }
+    catch { alert("That file isn't a campaign log export."); }
+  };
+  inp.click();
+};
+document.getElementById("reset").onclick = () => {
+  if (confirm("Clear the whole campaign log in this browser?")) { localStorage.removeItem(KEY); fill({}); }
+};
+</script>
+</body>
+</html>
