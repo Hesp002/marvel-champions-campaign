@@ -1,0 +1,2000 @@
+{
+ "source": "MarvelCDB public API",
+ "packs": [
+  "Core Set",
+  "The Green Goblin",
+  "The Wrecking Crew",
+  "Captain America",
+  "Ms. Marvel",
+  "Thor",
+  "Black Widow",
+  "Doctor Strange",
+  "Hulk"
+ ],
+ "heroes": [
+  {
+   "name": "Spider-Man",
+   "alter_ego": "Peter Parker",
+   "pack": "Core Set",
+   "starter": "Justice",
+   "hp": 10,
+   "thw": 1,
+   "atk": 2,
+   "def": 3,
+   "hand": 5,
+   "ae_hand": 6,
+   "rec": 3,
+   "traits": "Avenger.",
+   "ae_traits": "Genius.",
+   "text": "Spider-Sense — <b>Interrupt</b>: When the villain initiates an attack against you, draw 1 card.",
+   "ae_text": "<p>Scientist — <b>Resource</b>: Generate a  resource. (Limit once per round.)</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/01001a"
+  },
+  {
+   "name": "Captain Marvel",
+   "alter_ego": "Carol Danvers",
+   "pack": "Core Set",
+   "starter": "Leadership",
+   "hp": 12,
+   "thw": 2,
+   "atk": 2,
+   "def": 1,
+   "hand": 5,
+   "ae_hand": 6,
+   "rec": 4,
+   "traits": "Avenger. Soldier.",
+   "ae_traits": "S.H.I.E.L.D. Soldier.",
+   "text": "Rechannel — <b>Action</b>: Spend a (energy) resource and heal 1 damage from Captain Marvel → draw 1 card. (Limit once per round.)",
+   "ae_text": "<p>Commander — <b>Action</b>: Choose a player to draw 1 card. (Limit once per round.)</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/01010a"
+  },
+  {
+   "name": "She-Hulk",
+   "alter_ego": "Jennifer Walters",
+   "pack": "Core Set",
+   "starter": "Aggression",
+   "hp": 15,
+   "thw": 1,
+   "atk": 3,
+   "def": 2,
+   "hand": 4,
+   "ae_hand": 6,
+   "rec": 5,
+   "traits": "Avenger. Gamma.",
+   "ae_traits": "Attorney. Gamma.",
+   "text": "\"Do You Even Lift?\" — <b>Response</b>: After you change to this form, deal 2 damage to an enemy.",
+   "ae_text": "<p>\"I Object!\" — <b>Interrupt</b>: When threat would be placed on a scheme, prevent 1 of that threat. (Limit once per round.)</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/01019a"
+  },
+  {
+   "name": "Iron Man",
+   "alter_ego": "Tony Stark",
+   "pack": "Core Set",
+   "starter": "Aggression",
+   "hp": 9,
+   "thw": 2,
+   "atk": 1,
+   "def": 1,
+   "hand": 1,
+   "ae_hand": 6,
+   "rec": 3,
+   "traits": "Avenger.",
+   "ae_traits": "Genius.",
+   "text": "You get +1 hand size for each Tech upgrade you control (to a maximum hand size of 7).",
+   "ae_text": "<p>Futurist — <b>Action</b>: Look at the top 3 cards of your deck. Add 1 to your hand and discard the others. (Limit once per round.)</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/01029a"
+  },
+  {
+   "name": "Black Panther",
+   "alter_ego": "T'Challa",
+   "pack": "Core Set",
+   "starter": "Protection",
+   "hp": 11,
+   "thw": 2,
+   "atk": 2,
+   "def": 2,
+   "hand": 5,
+   "ae_hand": 6,
+   "rec": 4,
+   "traits": "Avenger. Wakanda.",
+   "ae_traits": "King. Wakanda.",
+   "text": "Retaliate 1. <i>(After this character is attacked, deal 1 damage to the attacking character.)</i>",
+   "ae_text": "<p>Foresight — <b>Setup</b>: Search your deck for a <b><i>Black Panther</i></b> upgrade and add it to your hand. Shuffle your deck.</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/01040a"
+  },
+  {
+   "name": "Captain America",
+   "alter_ego": "Steve Rogers",
+   "pack": "Captain America",
+   "starter": "Leadership",
+   "hp": 11,
+   "thw": 2,
+   "atk": 2,
+   "def": 2,
+   "hand": 5,
+   "ae_hand": 6,
+   "rec": 3,
+   "traits": "Avenger. Soldier.",
+   "ae_traits": "S.H.I.E.L.D. Soldier.",
+   "text": "\"I Can Do This All Day!\" — <b>Action</b>: Discard 1 card from your hand → ready Captain America. (Limit once per round.)",
+   "ae_text": "<p>Living Legend — Reduce the cost of the first ally played each round by 1.</p><p><b>Setup</b>: Search your deck and discard pile for the Captain America's Shield upgrade and add it to your hand. Shuffle your deck.</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/03001a"
+  },
+  {
+   "name": "Ms. Marvel",
+   "alter_ego": "Kamala Khan",
+   "pack": "Ms. Marvel",
+   "starter": "Protection",
+   "hp": 10,
+   "thw": 1,
+   "atk": 1,
+   "def": 1,
+   "hand": 5,
+   "ae_hand": 6,
+   "rec": 5,
+   "traits": "Champion. Inhuman.",
+   "ae_traits": "Inhuman.",
+   "text": "\"Morphogenetics\" — <b>Response</b>: After you play an Attack, Thwart, or Defense event, exhaust Ms. Marvel → return that event to your hand.",
+   "ae_text": "<p>Teen Spirit — <b>Action</b>: Discard cards from the top of your deck until you discard a Ms. Marvel card, then add that card to your hand. (Limit once per round.)</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/05001a"
+  },
+  {
+   "name": "Thor",
+   "alter_ego": "Odinson",
+   "pack": "Thor",
+   "starter": "Aggression",
+   "hp": 14,
+   "thw": 1,
+   "atk": 2,
+   "def": 2,
+   "hand": 4,
+   "ae_hand": 5,
+   "rec": 4,
+   "traits": "Asgard. Avenger.",
+   "ae_traits": "Asgard.",
+   "text": "\"Have at thee!\" — <b>Response</b>: After you engage a minion, draw 2 cards. (Limit once per phase.)",
+   "ae_text": "<p>Worthy — <b>Action</b>: Search your deck and discard pile for the Mjolnir upgrade and add it to your hand. Shuffle your deck. (Limit once per round).</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/06001a"
+  },
+  {
+   "name": "Black Widow",
+   "alter_ego": "Natasha Romanoff",
+   "pack": "Black Widow",
+   "starter": "Justice",
+   "hp": 9,
+   "thw": 2,
+   "atk": 2,
+   "def": 2,
+   "hand": 5,
+   "ae_hand": 6,
+   "rec": 3,
+   "traits": "Avenger. Spy.",
+   "ae_traits": "S.H.I.E.L.D. Spy.",
+   "text": "\"Widowmaker\" — <b>Response</b>: After you trigger the ability of a Preparation card you control, deal 1 damage to an enemy.",
+   "ae_text": "<p>Mission Prep — <b>Response</b>: After you play a <b><i>Preparation</i></b> card, draw 1 card. (Limit once per phase.)</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/08001a"
+  },
+  {
+   "name": "Doctor Strange",
+   "alter_ego": "Stephen Strange",
+   "pack": "Doctor Strange",
+   "starter": "Protection",
+   "hp": 10,
+   "thw": 2,
+   "atk": 1,
+   "def": 2,
+   "hand": 5,
+   "ae_hand": 6,
+   "rec": 3,
+   "traits": "Avenger. Mystic.",
+   "ae_traits": "Mystic.",
+   "text": "<i>Spell Mastery</i> — <b>Action</b>: Exhaust Doctor Strange and pay the cost of the top card of the Invocation deck → resolve the \"<b>Special</b>\" ability on that card.",
+   "ae_text": "<p>Stephen Strange begins the game with an <b><i>Invocation</i></b> deck. (See insert.)</p><p><i>Natural Talent</i> — <b>Action</b>: Discard the top card of the <b><i>Invocation</i></b> deck. (Limit once per phase.)</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/09001a"
+  },
+  {
+   "name": "Hulk",
+   "alter_ego": "Bruce Banner",
+   "pack": "Hulk",
+   "starter": "Aggression",
+   "hp": 18,
+   "thw": 0,
+   "atk": 3,
+   "def": 3,
+   "hand": 4,
+   "ae_hand": 5,
+   "rec": 4,
+   "traits": "Avenger. Gamma.",
+   "ae_traits": "Genius. Scientist.",
+   "text": "\"Enraged\" — <b>Forced Interrupt</b>: When your turn ends, discard your hand.",
+   "ae_text": "<p>Experimental Research — <b>Action</b>: Draw 1 card. Choose and discard 1 card from your hand. (Limit once per round.)</p>",
+   "signature": 15,
+   "url": "https://marvelcdb.com/card/10001a"
+  }
+ ],
+ "pools": {
+  "aggression": [
+   {
+    "name": "Hulk",
+    "type": "Ally",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger. Gamma.",
+    "resources": "E",
+    "text": "<b>Forced Response</b>: After Hulk attacks, discard the top card of your deck. If that card's printed resource has:\n(physical) - Deal 2 damage to an enemy.\n(energy) - Deal 1 damage to each character.\n(mental) - Discard Hulk.\n(wild) - All of the above.",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01050"
+   },
+   {
+    "name": "Tigra",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger.",
+    "resources": "M",
+    "text": "<b>Response</b>: After Tigra attacks and defeats a minion, heal 1 damage from her.",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01051"
+   },
+   {
+    "name": "Chase Them Down",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Thwart.",
+    "resources": "M",
+    "text": "<b>Response</b> <i>(thwart)</i>: After your hero attacks and defeats an enemy, remove 2 threat from a scheme.",
+    "copies": 5,
+    "packs": [
+     "Core Set ×3",
+     "Thor ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01052"
+   },
+   {
+    "name": "Relentless Assault",
+    "type": "Event",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "E",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to a minion. If you paid for this card using a (physical) resource, this attack gains overkill. <i>(Excess damage from this attack is dealt to the villain.)</i>",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01053"
+   },
+   {
+    "name": "Uppercut",
+    "type": "Event",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "P",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 5 damage to an enemy.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01054"
+   },
+   {
+    "name": "The Power of Aggression",
+    "type": "Resource",
+    "cost": null,
+    "limit": 2,
+    "unique": false,
+    "traits": "",
+    "resources": "W",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates while paying for a Aggression <i>(red)</i> card.",
+    "copies": 6,
+    "packs": [
+     "Core Set ×2",
+     "Thor ×2",
+     "Hulk ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01055"
+   },
+   {
+    "name": "Tac Team",
+    "type": "Support",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "S.H.I.E.L.D.",
+    "resources": "E",
+    "text": "Uses (3 attack counters). <i>(Enters play with 3 counters. When those are gone, discard this card)</i>\n<b>Action</b>: Exhaust Tac Team and remove 1 attack counter from it → deal 2 damage to an enemy.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01056"
+   },
+   {
+    "name": "Combat Training",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Skill.",
+    "resources": "P",
+    "text": "Play under any player's control. Max 1 per player.\nYour hero gets +1 ATK.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01057"
+   },
+   {
+    "name": "Enraged",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "P",
+    "text": "Attach to an ally. Max 1 per ally.\nAttached ally gets +2 ATK and takes +1 consequential damage after it attacks.",
+    "copies": 3,
+    "packs": [
+     "Captain America ×3"
+    ],
+    "url": "https://marvelcdb.com/card/03031"
+   },
+   {
+    "name": "Melee",
+    "type": "Event",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "M",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy. Deal 3 damage to another enemy.",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05030"
+   },
+   {
+    "name": "Hercules",
+    "type": "Ally",
+    "cost": 6,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger. Olympus.",
+    "resources": "P",
+    "text": "Reduce the cost to play Hercules by 1 for each minion engaged with you.",
+    "copies": 1,
+    "packs": [
+     "Thor ×1"
+    ],
+    "url": "https://marvelcdb.com/card/06011"
+   },
+   {
+    "name": "Valkyrie",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "Asgard. Avenger.",
+    "resources": "E",
+    "text": "<b>Response:</b> After Valkyrie enters play, deal 2 damage to a minion (3 damage instead if you paid for this card using a (energy) resource).",
+    "copies": 1,
+    "packs": [
+     "Thor ×1"
+    ],
+    "url": "https://marvelcdb.com/card/06012"
+   },
+   {
+    "name": "Get Over Here!",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "E",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 1 damage to a minion. If you have the Aerial trait, engage that enemy.",
+    "copies": 3,
+    "packs": [
+     "Thor ×3"
+    ],
+    "url": "https://marvelcdb.com/card/06014"
+   },
+   {
+    "name": "Mean Swing",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Skill.",
+    "resources": "P",
+    "text": "<b>Hero Interrupt</b>: When your hero makes a basic attack, exhaust a Weapon upgrade on your hero → your hero gets +3 ATK for this attack.",
+    "copies": 3,
+    "packs": [
+     "Thor ×3"
+    ],
+    "url": "https://marvelcdb.com/card/06015"
+   },
+   {
+    "name": "Hall of Heroes",
+    "type": "Support",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "Asgard. Location.",
+    "resources": "M",
+    "text": "<b>Response:</b> After you defeat a minion, place 1 glory counter here.\n<b>Alter-Ego Action:</b> Exhaust Hall of Heroes and remove 3 glory counters from it → draw 3 cards.",
+    "copies": 1,
+    "packs": [
+     "Thor ×1"
+    ],
+    "url": "https://marvelcdb.com/card/06017"
+   },
+   {
+    "name": "Battle Fury",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "E",
+    "text": "Play under any player's control.\nMax 1 per player.\n<b>Response:</b> After your hero attacks and defeats a minion, deal 1 damage to your hero and discard Battle Fury → ready your hero.",
+    "copies": 3,
+    "packs": [
+     "Thor ×3"
+    ],
+    "url": "https://marvelcdb.com/card/06018"
+   },
+   {
+    "name": "Jarnbjorn",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 1,
+    "unique": true,
+    "traits": "Asgard. Weapon.",
+    "resources": "P",
+    "text": "Restricted.\n<b>Response:</b> After your hero attacks an enemy, spend a (physical) resource → deal 2 damage to an enemy.",
+    "copies": 1,
+    "packs": [
+     "Thor ×1"
+    ],
+    "url": "https://marvelcdb.com/card/06019"
+   },
+   {
+    "name": "Counterattack",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Preparation. Tactic.",
+    "resources": "P",
+    "text": "Max 1 per player.\n<b>Hero Response</b> <i>(attack)</i>: After you take damage from an enemy attack, discard Counterattack → deal an equal amount of damage to that enemy.",
+    "copies": 3,
+    "packs": [
+     "Black Widow ×3"
+    ],
+    "url": "https://marvelcdb.com/card/08030"
+   },
+   {
+    "name": "Skilled Strike",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Skill.",
+    "resources": "P",
+    "text": "<b>Interrupt</b>: When your hero makes a basic attack, it gets +2 ATK for that attack.",
+    "copies": 3,
+    "packs": [
+     "Doctor Strange ×3"
+    ],
+    "url": "https://marvelcdb.com/card/09037"
+   },
+   {
+    "name": "Brawn",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "Champion. Gamma.",
+    "resources": "M",
+    "text": "<b>Response</b>: After Brawn attacks, remove 1 threat from a scheme.",
+    "copies": 1,
+    "packs": [
+     "Hulk ×1"
+    ],
+    "url": "https://marvelcdb.com/card/10011"
+   },
+   {
+    "name": "Sentry",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger.",
+    "resources": "E",
+    "text": "<b>Forced Response</b>: After Sentry enters play under your control, deal yourself 1 encounter card.",
+    "copies": 1,
+    "packs": [
+     "Hulk ×1"
+    ],
+    "url": "https://marvelcdb.com/card/10012"
+   },
+   {
+    "name": "She-Hulk",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger. Gamma.",
+    "resources": "P",
+    "text": "★ She-Hulk gets +1 ATK for each damage token here.",
+    "copies": 1,
+    "packs": [
+     "Hulk ×1"
+    ],
+    "url": "https://marvelcdb.com/card/10013"
+   },
+   {
+    "name": "Drop Kick",
+    "type": "Event",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "P",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If you paid for this card using only (physical) resources, stun that enemy and draw 1 card.",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10014"
+   },
+   {
+    "name": "Toe to Toe",
+    "type": "Event",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "M",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Choose an enemy. That enemy attacks you. Deal 5 damage to that enemy.",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10015"
+   },
+   {
+    "name": "\"You'll Pay for That!\"",
+    "type": "Event",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Thwart.",
+    "resources": "E",
+    "text": "<b>Hero Response</b> <i>(thwart)</i>: After the villain attacks you, remove 1 threat from a scheme for each damage you took from the attack (to a maximum of 5).",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10016"
+   },
+   {
+    "name": "Martial Prowess",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Skill.",
+    "resources": "P",
+    "text": "Play under any player's control.\nMax 1 per player.\n<b>Resource</b>: Exhaust Martial Prowess → generate a (physical) resource for an Attack event.",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10018"
+   }
+  ],
+  "justice": [
+   {
+    "name": "Daredevil",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Defender.",
+    "resources": "P",
+    "text": "<b>Response</b>: After Daredevil thwarts, deal 1 damage to an enemy.",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01058"
+   },
+   {
+    "name": "Jessica Jones",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "Defender.",
+    "resources": "E",
+    "text": "Jessica Jones gets +1 THW for each side scheme in play.",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01059"
+   },
+   {
+    "name": "For Justice!",
+    "type": "Event",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Thwart.",
+    "resources": "E",
+    "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 3 threat from a scheme (4 threat instead if you paid for this card using a (mental) resource).",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01060"
+   },
+   {
+    "name": "Great Responsibility",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "M",
+    "text": "<b>Hero Interrupt</b>: When any amount of threat would be placed on a scheme, you take it as damage instead.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01061"
+   },
+   {
+    "name": "The Power of Justice",
+    "type": "Resource",
+    "cost": null,
+    "limit": 2,
+    "unique": false,
+    "traits": "",
+    "resources": "W",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates while paying for a Justice <i>(yellow)</i> card.",
+    "copies": 4,
+    "packs": [
+     "Core Set ×2",
+     "Black Widow ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01062"
+   },
+   {
+    "name": "Interrogation Room",
+    "type": "Support",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Location.",
+    "resources": "E",
+    "text": "Max 1 per player.\n<b>Response</b>: After you defeat a minion, exhaust Interrogation Room → remove 1 threat from a scheme.",
+    "copies": 5,
+    "packs": [
+     "Core Set ×3",
+     "Black Widow ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01063"
+   },
+   {
+    "name": "Surveillance Team",
+    "type": "Support",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "S.H.I.E.L.D.",
+    "resources": "M",
+    "text": "Uses (3 snoop counters). <i>(Enters play with 3 counters. When those are gone, discard this card)</i>\n<b>Action</b>: Exhaust Surveillance Team and remove 1 snoop counter from it → remove 1 threat from a scheme.",
+    "copies": 5,
+    "packs": [
+     "Core Set ×3",
+     "Black Widow ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01064"
+   },
+   {
+    "name": "Heroic Intuition",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Skill.",
+    "resources": "E",
+    "text": "Play under any player's control. Max 1 per player.\nYour hero gets +1 THW.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01065"
+   },
+   {
+    "name": "Followed",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "E",
+    "text": "Attach to a side scheme. Max 1 per scheme.\n<b>Interrupt</b>: When attached scheme is defeated, deal 4 damage to an enemy.",
+    "copies": 3,
+    "packs": [
+     "Captain America ×3"
+    ],
+    "url": "https://marvelcdb.com/card/03032"
+   },
+   {
+    "name": "Concussive Blow",
+    "type": "Event",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "P",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Confuse an enemy. If you paid for this card using a (physical) resource, deal 3 damage to that enemy.",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05031"
+   },
+   {
+    "name": "Under Surveillance",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "E",
+    "text": "Attach to the main scheme. Max 1 per scheme.\nIncrease the target threat value of attached scheme by 4.",
+    "copies": 3,
+    "packs": [
+     "Thor ×3"
+    ],
+    "url": "https://marvelcdb.com/card/06031"
+   },
+   {
+    "name": "Agent Coulson",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "S.H.I.E.L.D. Spy.",
+    "resources": "M",
+    "text": "<b>Response</b>: After Agent Coulson enters play, search your deck and discard pile for a Preparation card and add it to your hand. Shuffle your deck.",
+    "copies": 1,
+    "packs": [
+     "Black Widow ×1"
+    ],
+    "url": "https://marvelcdb.com/card/08011"
+   },
+   {
+    "name": "Quake",
+    "type": "Ally",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger. S.H.I.E.L.D.",
+    "resources": "E",
+    "text": "<b>Response</b>: After a minion schemes, exhaust Quake → deal 2 damage to that minion.",
+    "copies": 1,
+    "packs": [
+     "Black Widow ×1"
+    ],
+    "url": "https://marvelcdb.com/card/08012"
+   },
+   {
+    "name": "Stealth Strike",
+    "type": "Event",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "M",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 4 damage to an enemy. If that enemy is defeated by this attack, remove 2 threat from a scheme.",
+    "copies": 3,
+    "packs": [
+     "Black Widow ×3"
+    ],
+    "url": "https://marvelcdb.com/card/08013"
+   },
+   {
+    "name": "Counterintelligence",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Preparation. Skill.",
+    "resources": "E",
+    "text": "Max 1 per player.\n<b>Interrupt</b>: When any amount of threat would be placed on the main scheme, discard Counterintelligence → prevent 3 of that threat.",
+    "copies": 3,
+    "packs": [
+     "Black Widow ×3"
+    ],
+    "url": "https://marvelcdb.com/card/08017"
+   },
+   {
+    "name": "Spycraft",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Preparation. Skill.",
+    "resources": "P",
+    "text": "Play only if you control a Spy character.\n<b>Interrupt</b>: When you reveal an encounter card, discard Spycraft → cancel the effects of that card and discard it. Then, reveal another card from the encounter deck.",
+    "copies": 3,
+    "packs": [
+     "Black Widow ×3"
+    ],
+    "url": "https://marvelcdb.com/card/08018"
+   },
+   {
+    "name": "Foiled!",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "E",
+    "text": "<b>Interrupt</b>: When a boost card is turned faceup during a scheme activation, cancel its boost icons.",
+    "copies": 3,
+    "packs": [
+     "Doctor Strange ×3"
+    ],
+    "url": "https://marvelcdb.com/card/09038"
+   },
+   {
+    "name": "Beat Cop",
+    "type": "Support",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Persona.",
+    "resources": "P",
+    "text": "<b>Action</b>: Exhaust Beat Cop → move 1 threat from a scheme to here.\n<b>Action</b>: Exhaust and discard Beat Cop → deal 1 damage to a minion for each threat here.",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10029"
+   }
+  ],
+  "leadership": [
+   {
+    "name": "Hawkeye",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger.",
+    "resources": "E",
+    "text": "Hawkeye enters play with 4 arrow counters on him.\n<b>Response</b>: After a minion enters play, remove 1 arrow counter from Hawkeye → deal 2 damage to that minion.",
+    "copies": 2,
+    "packs": [
+     "Core Set ×1",
+     "Captain America ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01066"
+   },
+   {
+    "name": "Maria Hill",
+    "type": "Ally",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "S.H.I.E.L.D.",
+    "resources": "M",
+    "text": "<b>Response</b>: After Maria Hill enters play, each player draws 1 card.",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01067"
+   },
+   {
+    "name": "Vision",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Android. Avenger.",
+    "resources": "P",
+    "text": "<b>Action</b>: Spend a (energy) resource → choose THW or ATK. Until the end of the phase, Vision gets +2 to the chosen power. (Limit once per round.)",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01068"
+   },
+   {
+    "name": "Get Ready",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "P",
+    "text": "<b>Action</b>: Ready an ally.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01069"
+   },
+   {
+    "name": "Lead from the Front",
+    "type": "Event",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Tactic.",
+    "resources": "E",
+    "text": "<b>Hero Action</b>: Choose a player. Each character that player controls gets +1 THW and +1 ATK until the end of the phase.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01070"
+   },
+   {
+    "name": "Make the Call",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "M",
+    "text": "<b>Action</b>: Pay the printed cost of an ally in any player's discard pile → put that ally into play under your control.",
+    "copies": 5,
+    "packs": [
+     "Core Set ×3",
+     "Captain America ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01071"
+   },
+   {
+    "name": "The Power of Leadership",
+    "type": "Resource",
+    "cost": null,
+    "limit": 2,
+    "unique": false,
+    "traits": "",
+    "resources": "W",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates while paying for a Leadership <i>(blue)</i> card.",
+    "copies": 4,
+    "packs": [
+     "Core Set ×2",
+     "Captain America ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01072"
+   },
+   {
+    "name": "The Triskelion",
+    "type": "Support",
+    "cost": 1,
+    "limit": 1,
+    "unique": true,
+    "traits": "Location. S.H.I.E.L.D.",
+    "resources": "E",
+    "text": "Increase your ally limit by 1. <i>(This allows you to control more than 3 allies.)</i>",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01073"
+   },
+   {
+    "name": "Inspired",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "P",
+    "text": "Attach to an ally. Max 1 per ally.\nAttached ally gets +1 THW and +1 ATK.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01074"
+   },
+   {
+    "name": "Falcon",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Aerial. Avenger.",
+    "resources": "P",
+    "text": "<b>Response</b>: After Falcon enters play, look at the top 3 cards of the encounter deck. For each treachery looked at this way, remove 1 threat from a scheme.",
+    "copies": 1,
+    "packs": [
+     "Captain America ×1"
+    ],
+    "url": "https://marvelcdb.com/card/03011"
+   },
+   {
+    "name": "Squirrel Girl",
+    "type": "Ally",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger.",
+    "resources": "M",
+    "text": "<b>Response</b>: After Squirrel Girl enters play, deal 1 damage to each enemy.",
+    "copies": 1,
+    "packs": [
+     "Captain America ×1"
+    ],
+    "url": "https://marvelcdb.com/card/03013"
+   },
+   {
+    "name": "Wonder Man",
+    "type": "Ally",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger.",
+    "resources": "P",
+    "text": "★ As an additional cost for Wonder Man to attack, you must discard 1 card from your hand.",
+    "copies": 1,
+    "packs": [
+     "Captain America ×1"
+    ],
+    "url": "https://marvelcdb.com/card/03014"
+   },
+   {
+    "name": "Avengers Assemble!",
+    "type": "Event",
+    "cost": 4,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "E",
+    "text": "Max 1 per round.\n<b>Hero Action</b></i>: Ready each Avenger character you control. Until the end of the phase, each Avenger character in play gets +1 THW and +1 ATK.",
+    "copies": 3,
+    "packs": [
+     "Captain America ×3"
+    ],
+    "url": "https://marvelcdb.com/card/03015"
+   },
+   {
+    "name": "Strength In Numbers",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "P",
+    "text": "<b>Action</b>: Exhaust any number of allies you control → draw 1 card for each ally exhausted this way.",
+    "copies": 3,
+    "packs": [
+     "Captain America ×3"
+    ],
+    "url": "https://marvelcdb.com/card/03017"
+   },
+   {
+    "name": "Quinjet",
+    "type": "Support",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Avenger. Vehicle.",
+    "resources": "E",
+    "text": "<b>Response:</b> After your turn begins, place 1 time counter on Quinjet.\n<b>Action:</b> Put an Avenger ally from your hand into play with printed cost equal to or less than the number of time counters on Quinjet. Then, discard Quinjet.",
+    "copies": 3,
+    "packs": [
+     "Captain America ×3"
+    ],
+    "url": "https://marvelcdb.com/card/03019"
+   },
+   {
+    "name": "Morale Boost",
+    "type": "Event",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "E",
+    "text": "<b>Hero Action</b>: Choose a hero. Until the end of the round, that hero gets +1 THW, +1 ATK, and +1 DEF",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05032"
+   },
+   {
+    "name": "Teamwork",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Tactic.",
+    "resources": "E",
+    "text": "<b>Hero Interrupt</b> When you use your basic thwart power <i>(THW)</i> or basic attack power <i>(ATK)</i>, exhaust an ally you control → add that ally's matching power to your hero's power for this use.",
+    "copies": 3,
+    "packs": [
+     "Thor ×3"
+    ],
+    "url": "https://marvelcdb.com/card/06032"
+   },
+   {
+    "name": "Rapid Response",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Preparation. Tactic.",
+    "resources": "M",
+    "text": "Max 1 per player.\n<b>Hero Response</b>: After an ally you control is defeated, discard Rapid Response → put that ally into play from your discard pile and deal 1 damage to it.",
+    "copies": 3,
+    "packs": [
+     "Black Widow ×3"
+    ],
+    "url": "https://marvelcdb.com/card/08031"
+   },
+   {
+    "name": "Iron Man",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger.",
+    "resources": "W",
+    "text": "Reduce the cost to play each upgrade on Iron Man by 1.",
+    "copies": 1,
+    "packs": [
+     "Doctor Strange ×1"
+    ],
+    "url": "https://marvelcdb.com/card/09039"
+   },
+   {
+    "name": "Inspiring Presence",
+    "type": "Event",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "M",
+    "text": "Play only if your identity has the Avenger trait.\n<b>Hero Action</b>: Heal 1 damage from an ally and ready it.",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10030"
+   }
+  ],
+  "protection": [
+   {
+    "name": "Black Widow",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "S.H.I.E.L.D. Spy.",
+    "resources": "P",
+    "text": "<b>Interrupt</b>: When a card is revealed from the encounter deck, exhaust Black Widow and spend a (mental) resource → cancel the effects of that card and discard it. Then, reveal another card from the encounter deck.",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01075"
+   },
+   {
+    "name": "Luke Cage",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Defender.",
+    "resources": "E",
+    "text": "Toughness. <i>(This character enters play with a tough status card.)</i>",
+    "copies": 1,
+    "packs": [
+     "Core Set ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01076"
+   },
+   {
+    "name": "Counter-Punch",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "P",
+    "text": "<b>Response</b> <i>(attack)</i>: After your hero defends against an enemy attack, deal damage to that enemy equal to your hero's ATK.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01077"
+   },
+   {
+    "name": "Get Behind Me!",
+    "type": "Event",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "M",
+    "text": "<b>Hero Interrupt</b>: When a treachery card is revealed from the encounter deck, cancel its \"<b>When Revealed</b>\" effects. The villain attacks you instead.",
+    "copies": 5,
+    "packs": [
+     "Core Set ×3",
+     "Ms. Marvel ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01078"
+   },
+   {
+    "name": "The Power of Protection",
+    "type": "Resource",
+    "cost": null,
+    "limit": 2,
+    "unique": false,
+    "traits": "",
+    "resources": "W",
+    "text": "Max 2 per deck.\nDouble the number of resources this card generates while paying for a Protection <i>(green)</i> card.",
+    "copies": 6,
+    "packs": [
+     "Core Set ×2",
+     "Ms. Marvel ×2",
+     "Doctor Strange ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01079"
+   },
+   {
+    "name": "Med Team",
+    "type": "Support",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "S.H.I.E.L.D.",
+    "resources": "E",
+    "text": "Uses (3 medical counters). <i>(Enters play with 3 counters. When those are gone, discard this card.)</i>\n<b>Action</b>: Exhaust Med Team and remove 1 medical counter from it → heal 2 damage from a friendly character.",
+    "copies": 5,
+    "packs": [
+     "Core Set ×3",
+     "Doctor Strange ×2"
+    ],
+    "url": "https://marvelcdb.com/card/01080"
+   },
+   {
+    "name": "Armored Vest",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Armor.",
+    "resources": "M",
+    "text": "Play under any player's control. Max 1 per player.\nYour hero gets +1 DEF.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01081"
+   },
+   {
+    "name": "Indomitable",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "E",
+    "text": "<b>Response</b>: After your hero defends, discard indomitable → ready your hero.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01082"
+   },
+   {
+    "name": "Expert Defense",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Defense.",
+    "resources": "M",
+    "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When your hero defends against an attack, it gets +3 DEF for that attack.",
+    "copies": 3,
+    "packs": [
+     "Captain America ×3"
+    ],
+    "url": "https://marvelcdb.com/card/03033"
+   },
+   {
+    "name": "Nova",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Champion.",
+    "resources": "E",
+    "text": "<b>Interrupt</b>: When an enemy initiates an attack against you, spend a (energy) resource → deal 2 damage to that enemy.",
+    "copies": 1,
+    "packs": [
+     "Ms. Marvel ×1"
+    ],
+    "url": "https://marvelcdb.com/card/05012"
+   },
+   {
+    "name": "Preemptive Strike",
+    "type": "Event",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Defense.",
+    "resources": "E",
+    "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When a boost card is turned face up while the villain attacks, cancel all boost icons (boost) on that card. Then deal 1 damage to the villain for each boost icon cancelled this way.",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05014"
+   },
+   {
+    "name": "Tackle",
+    "type": "Event",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "P",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Stun an enemy. If you paid for this card using a (physical) resource, deal 3 damage to that enemy.",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05015"
+   },
+   {
+    "name": "Energy Barrier",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Item. Tech.",
+    "resources": "E",
+    "text": "Uses (3 reflection counters). <b>Interrupt:</b> When you would take any amount of damage, remove 1 reflection counter from here → prevent 1 of that damage and deal 1 damage to an enemy.",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05017"
+   },
+   {
+    "name": "Second Wind",
+    "type": "Event",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "M",
+    "text": "<b>Action</b>: Heal 4 damage from an identity (5 damage instead if you paid for this card using a (mental) resource).",
+    "copies": 3,
+    "packs": [
+     "Thor ×3"
+    ],
+    "url": "https://marvelcdb.com/card/06033"
+   },
+   {
+    "name": "Defensive Stance",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Preparation. Tactic.",
+    "resources": "E",
+    "text": "Max 1 per player.\n<b>Hero Interrupt</b>: When you would take any amount of damage, discard Defensive Stance → prevent 3 of that damage.",
+    "copies": 3,
+    "packs": [
+     "Black Widow ×3"
+    ],
+    "url": "https://marvelcdb.com/card/08032"
+   },
+   {
+    "name": "Brother Voodoo",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger. Mystic.",
+    "resources": "M",
+    "text": "<b>Response</b>: After Brother Voodoo enters play, search the top 5 cards of your deck for an event card and add it to your hand. Shuffle your deck.",
+    "copies": 1,
+    "packs": [
+     "Doctor Strange ×1"
+    ],
+    "url": "https://marvelcdb.com/card/09012"
+   },
+   {
+    "name": "Clea",
+    "type": "Ally",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "Mystic.",
+    "resources": "P",
+    "text": "<b>Interrupt</b>: When Clea is defeated, shuffle her into her owner's deck.",
+    "copies": 1,
+    "packs": [
+     "Doctor Strange ×1"
+    ],
+    "url": "https://marvelcdb.com/card/09013"
+   },
+   {
+    "name": "Iron Fist",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Defender.",
+    "resources": "P",
+    "text": "Iron Fist enters play with 2 mystic counters on him.\n<b>Interrupt</b>: When Iron Fist attacks an enemy, remove 1 mystic counter from him → stun that enemy and deal 1 damage to it.",
+    "copies": 1,
+    "packs": [
+     "Doctor Strange ×1"
+    ],
+    "url": "https://marvelcdb.com/card/09014"
+   },
+   {
+    "name": "Desperate Defense",
+    "type": "Event",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Defense.",
+    "resources": "E",
+    "text": "<b>Hero Interrupt</b> <i>(defense)</i>: When your hero defends against an attack, it gets +2 DEF for that attack. If you take no damage from that attack, ready your hero.",
+    "copies": 3,
+    "packs": [
+     "Doctor Strange ×3"
+    ],
+    "url": "https://marvelcdb.com/card/09015"
+   },
+   {
+    "name": "Momentum Shift",
+    "type": "Event",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "P",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Heal 2 damage from your hero → deal 2 damage to an enemy.",
+    "copies": 3,
+    "packs": [
+     "Doctor Strange ×3"
+    ],
+    "url": "https://marvelcdb.com/card/09016"
+   },
+   {
+    "name": "The Night Nurse",
+    "type": "Support",
+    "cost": 1,
+    "limit": 1,
+    "unique": true,
+    "traits": "Persona.",
+    "resources": "M",
+    "text": "Uses (3 medical counters).\n<b>Action</b>: Exhaust The Night Nurse and remove 1 medical counter from her → heal 1 damage from a hero and discard 1 status card from it.",
+    "copies": 1,
+    "packs": [
+     "Doctor Strange ×1"
+    ],
+    "url": "https://marvelcdb.com/card/09019"
+   },
+   {
+    "name": "Unflappable",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "M",
+    "text": "Play under any player's control. Max 1 per player.\n<b>Response</b>: After you defend against an attack and take no damage, exhaust Unflappable → draw 1 card.",
+    "copies": 3,
+    "packs": [
+     "Doctor Strange ×3"
+    ],
+    "url": "https://marvelcdb.com/card/09020"
+   },
+   {
+    "name": "Electrostatic Armor",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Armor. Tech.",
+    "resources": "E",
+    "text": "Play under any player's control. Max 1 per player.\n<b>Response</b>: After you defend against an attack, deal 1 damage to the attacking character.",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10031"
+   }
+  ],
+  "basic": [
+   {
+    "name": "Mockingbird",
+    "type": "Ally",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "S.H.I.E.L.D. Spy.",
+    "resources": "P",
+    "text": "<b>Response</b>: After Mockingbird enters play, stun an enemy.",
+    "copies": 2,
+    "packs": [
+     "Core Set ×1",
+     "Captain America ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01083"
+   },
+   {
+    "name": "Nick Fury",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "S.H.I.E.L.D. Spy.",
+    "resources": "M",
+    "text": "<b>Forced Response</b>: After Nick Fury enters play, choose one: remove 2 threat from a scheme, draw 3 cards, or deal 4 damage to an enemy. At the end of the round, if Nick Fury is still in play, discard him.",
+    "copies": 2,
+    "packs": [
+     "Core Set ×1",
+     "Black Widow ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01084"
+   },
+   {
+    "name": "Emergency",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Thwart.",
+    "resources": "E",
+    "text": "<b>Interrupt</b> <i>(thwart)</i>: When the villain schemes, reduce the amount of threat placed on the scheme by 1.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01085"
+   },
+   {
+    "name": "First Aid",
+    "type": "Event",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "M",
+    "text": "<b>Action</b>: Heal 2 damage from any character.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01086"
+   },
+   {
+    "name": "Haymaker",
+    "type": "Event",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Attack.",
+    "resources": "E",
+    "text": "<b>Hero Action</b> <i>(attack)</i>: Deal 3 damage to an enemy.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01087"
+   },
+   {
+    "name": "Energy",
+    "type": "Resource",
+    "cost": null,
+    "limit": 1,
+    "unique": false,
+    "traits": "",
+    "resources": "EE",
+    "text": "Max 1 per deck.",
+    "copies": 10,
+    "packs": [
+     "Core Set ×4",
+     "Captain America ×1",
+     "Ms. Marvel ×1",
+     "Thor ×1",
+     "Black Widow ×1",
+     "Doctor Strange ×1",
+     "Hulk ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01088"
+   },
+   {
+    "name": "Genius",
+    "type": "Resource",
+    "cost": null,
+    "limit": 1,
+    "unique": false,
+    "traits": "",
+    "resources": "MM",
+    "text": "Max 1 per deck.",
+    "copies": 10,
+    "packs": [
+     "Core Set ×4",
+     "Captain America ×1",
+     "Ms. Marvel ×1",
+     "Thor ×1",
+     "Black Widow ×1",
+     "Doctor Strange ×1",
+     "Hulk ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01089"
+   },
+   {
+    "name": "Strength",
+    "type": "Resource",
+    "cost": null,
+    "limit": 1,
+    "unique": false,
+    "traits": "",
+    "resources": "PP",
+    "text": "Max 1 per deck.",
+    "copies": 10,
+    "packs": [
+     "Core Set ×4",
+     "Captain America ×1",
+     "Ms. Marvel ×1",
+     "Thor ×1",
+     "Black Widow ×1",
+     "Doctor Strange ×1",
+     "Hulk ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01090"
+   },
+   {
+    "name": "Avengers Mansion",
+    "type": "Support",
+    "cost": 4,
+    "limit": 3,
+    "unique": false,
+    "traits": "Avenger. Location.",
+    "resources": "M",
+    "text": "Max 1 per player.\n<b>Action</b>: Exhaust Avengers Mansion → choose a player. That player draws 1 card.",
+    "copies": 8,
+    "packs": [
+     "Core Set ×4",
+     "Ms. Marvel ×1",
+     "Thor ×1",
+     "Doctor Strange ×1",
+     "Hulk ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01091"
+   },
+   {
+    "name": "Helicarrier",
+    "type": "Support",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Location. S.H.I.E.L.D.",
+    "resources": "P",
+    "text": "Max 1 per player.\n<b>Action</b>: Exhaust Helicarrier → choose a player. Reduce the resource cost of the next card that player plays this phase by 1.",
+    "copies": 5,
+    "packs": [
+     "Core Set ×4",
+     "Hulk ×1"
+    ],
+    "url": "https://marvelcdb.com/card/01092"
+   },
+   {
+    "name": "Tenacity",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "E",
+    "text": "<b>Hero Action</b>: Spend a (physical) resource and discard this card → ready your hero.",
+    "copies": 3,
+    "packs": [
+     "Core Set ×3"
+    ],
+    "url": "https://marvelcdb.com/card/01093"
+   },
+   {
+    "name": "Avengers Tower",
+    "type": "Support",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger. Location.",
+    "resources": "M",
+    "text": "If each of your allies has the Avenger trait, increase your ally limit by 1.\n<b>Action:</b> Exhaust Avengers Tower → reduce the cost of the next Avenger ally played this phase by 1.",
+    "copies": 1,
+    "packs": [
+     "Captain America ×1"
+    ],
+    "url": "https://marvelcdb.com/card/03024"
+   },
+   {
+    "name": "Honorary Avenger",
+    "type": "Upgrade",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "Title.",
+    "resources": "P",
+    "text": "Play only if your identity has the Avenger trait.\nMax 1 per character.\nAttach to a friendly character.\nAttached character gets +1 hit point and gains the Avenger trait.",
+    "copies": 3,
+    "packs": [
+     "Captain America ×3"
+    ],
+    "url": "https://marvelcdb.com/card/03025"
+   },
+   {
+    "name": "Enhanced Awareness",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "M",
+    "text": "Uses (3 mental counters).\n<b>Hero Resource</b>: Exhaust Enhanced Awareness and remove 1 mental counter from it → generate a (mental) resource.",
+    "copies": 3,
+    "packs": [
+     "Captain America ×3"
+    ],
+    "url": "https://marvelcdb.com/card/03034"
+   },
+   {
+    "name": "Lockjaw",
+    "type": "Ally",
+    "cost": 4,
+    "limit": 1,
+    "unique": true,
+    "traits": "Inhuman.",
+    "resources": "P",
+    "text": "You may play Lockjaw from your discard pile during your turn (paying his resource cost).",
+    "copies": 1,
+    "packs": [
+     "Ms. Marvel ×1"
+    ],
+    "url": "https://marvelcdb.com/card/05018"
+   },
+   {
+    "name": "Endurance",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "E",
+    "text": "Play under any player's control. Max 1 per player.\nYou get +3 hit points.",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05023"
+   },
+   {
+    "name": "Enhanced Reflexes",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "E",
+    "text": "Uses (3 energy counters). <b>Hero Resource:</b> Exhaust Enhanced Reflexes and remove 1 energy counter from it → generate a (energy) resource.",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05024"
+   },
+   {
+    "name": "Down Time",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "P",
+    "text": "Play under any player's control. Max 1 per player.\nYour alter-ego gets +2 REC.",
+    "copies": 3,
+    "packs": [
+     "Ms. Marvel ×3"
+    ],
+    "url": "https://marvelcdb.com/card/05033"
+   },
+   {
+    "name": "Heimdall",
+    "type": "Ally",
+    "cost": 5,
+    "limit": 1,
+    "unique": true,
+    "traits": "Asgard.",
+    "resources": "M",
+    "text": "<b>Response:</b> After Heimdall enters play, look at the top 3 cards of the encounter deck. Discard 1 of them and put the others back in any order.",
+    "copies": 1,
+    "packs": [
+     "Thor ×1"
+    ],
+    "url": "https://marvelcdb.com/card/06020"
+   },
+   {
+    "name": "Invulnerability",
+    "type": "Event",
+    "cost": 3,
+    "limit": 3,
+    "unique": false,
+    "traits": "Superpower.",
+    "resources": "P",
+    "text": "<b>Hero Action</b>: Give your hero a tough status card.",
+    "copies": 3,
+    "packs": [
+     "Thor ×3"
+    ],
+    "url": "https://marvelcdb.com/card/06021"
+   },
+   {
+    "name": "Enhanced Physique",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Condition.",
+    "resources": "P",
+    "text": "Uses (3 physical counters).\n<b>Hero Resource</b>: Exhaust Enhanced Physique and remove 1 physical counter from it → generate a (physical) resource.",
+    "copies": 3,
+    "packs": [
+     "Thor ×3"
+    ],
+    "url": "https://marvelcdb.com/card/06034"
+   },
+   {
+    "name": "Quincarrier",
+    "type": "Support",
+    "cost": 3,
+    "limit": 1,
+    "unique": true,
+    "traits": "Avenger. Vehicle.",
+    "resources": "M",
+    "text": "Play only if your identity has the Avenger trait.\n<b>Resource</b>: Exhaust Quincarrier → generate a (wild) resource.",
+    "copies": 1,
+    "packs": [
+     "Black Widow ×1"
+    ],
+    "url": "https://marvelcdb.com/card/08023"
+   },
+   {
+    "name": "Target Acquired",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Preparation. Skill.",
+    "resources": "P",
+    "text": "Max 1 per player.\n<b>Hero Response</b>: After a boost card is turned faceup, discard Target Acquired → cancel that card's boost ability.",
+    "copies": 3,
+    "packs": [
+     "Black Widow ×3"
+    ],
+    "url": "https://marvelcdb.com/card/08024"
+   },
+   {
+    "name": "Espionage",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Preparation. Skill.",
+    "resources": "P",
+    "text": "Play only if you control a Spy character.\n<b>Interrupt</b>: When the surge keyword on an encounter card would be resolved, discard Espionage → draw 2 cards.",
+    "copies": 3,
+    "packs": [
+     "Black Widow ×3"
+    ],
+    "url": "https://marvelcdb.com/card/08033"
+   },
+   {
+    "name": "Warning",
+    "type": "Event",
+    "cost": 0,
+    "limit": 3,
+    "unique": false,
+    "traits": "",
+    "resources": "P",
+    "text": "<b>Interrupt</b>: When a hero would take any amount of damage, reduce that amount by 1.",
+    "copies": 3,
+    "packs": [
+     "Doctor Strange ×3"
+    ],
+    "url": "https://marvelcdb.com/card/09021"
+   },
+   {
+    "name": "The Sorcerer Supreme",
+    "type": "Upgrade",
+    "cost": 2,
+    "limit": 1,
+    "unique": true,
+    "traits": "Title.",
+    "resources": "M",
+    "text": "Play only if you have the Mystic trait.\nYou get +1 hand size while in hero form.",
+    "copies": 1,
+    "packs": [
+     "Doctor Strange ×1"
+    ],
+    "url": "https://marvelcdb.com/card/09026"
+   },
+   {
+    "name": "To the Rescue!",
+    "type": "Event",
+    "cost": 2,
+    "limit": 3,
+    "unique": false,
+    "traits": "Thwart.",
+    "resources": "P",
+    "text": "<b>Hero Action</b> <i>(thwart)</i>: Remove 2 threat from a scheme.",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10019"
+   },
+   {
+    "name": "Resourceful",
+    "type": "Upgrade",
+    "cost": 1,
+    "limit": 3,
+    "unique": false,
+    "traits": "Skill.",
+    "resources": "W",
+    "text": "<b>Resource</b>: Discard Resourceful → generate a (wild) resource.",
+    "copies": 3,
+    "packs": [
+     "Hulk ×3"
+    ],
+    "url": "https://marvelcdb.com/card/10032"
+   }
+  ]
+ }
+}

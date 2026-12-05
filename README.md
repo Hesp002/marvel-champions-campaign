@@ -11,3 +11,15 @@ A custom fan campaign for *Marvel Champions: The Card Game*, published with GitH
 Plain static HTML, no build step. Placeholder text is marked with a yellow dashed box (`<span class="tbd">`).
 
 Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. This is an unofficial fan project, not affiliated with or endorsed by either.
+
+## Wave 1 data
+
+`heroes.html` and `pools.html` read `data/wave1.json`, built from the MarvelCDB public API:
+
+```sh
+mkdir -p /tmp/mcdb && for p in core gob twc cap msm thor bkw drs hlk; do
+  curl -s "https://marvelcdb.com/api/public/cards/$p.json" -o /tmp/mcdb/$p.json; done
+python3 tools/build-wave1.py /tmp/mcdb data/wave1.json
+```
+
+Reprinted cards (MarvelCDB `duplicate_of_code`) are merged into one row, and their copies are added together.

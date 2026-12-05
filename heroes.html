@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heroes · Marvel Champions Campaign</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="brand" href="index.html">Marvel Champions Campaign</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="heroes.html" aria-current="page">Heroes</a>
+    <a href="pools.html">Card Pools</a>
+    <a href="scenarios.html">Scenarios</a>
+    <a href="rules.html">Campaign Rules</a>
+    <a href="log.html">Campaign Log</a>
+  </nav>
+</div></header>
+<main>
+  <h1>Wave 1 Heroes</h1>
+  <p class="lede">The 11 heroes from the Core Set and the six wave 1 hero packs. The coloured chip is the aspect their preconstructed deck came with. Stats are from the hero side; recovery and the second hand size are from the alter-ego side.</p>
+  <div class="hero-grid" id="heroes"></div>
+  <p class="note">Card data from <a href="https://marvelcdb.com/">MarvelCDB</a>. Click a hero's name to see their cards there.</p>
+</main>
+<footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+fetch("data/wave1.json").then(r => r.json()).then(d => {
+  document.getElementById("heroes").innerHTML = d.heroes.map(h => `
+    <article class="panel hero ${h.starter.toLowerCase()}">
+      <h2><a href="${esc(h.url)}">${esc(h.name)}</a></h2>
+      <div class="ae">${esc(h.alter_ego)} · ${esc(h.pack)}</div>
+      <div><span class="chip ${h.starter.toLowerCase()}">${esc(h.starter)}</span> <span class="note">${esc(h.traits)}</span></div>
+      <div class="stats">
+        <div><b>${h.hp}</b><span>HP</span></div>
+        <div><b>${h.thw}</b><span>THW</span></div>
+        <div><b>${h.atk}</b><span>ATK</span></div>
+        <div><b>${h.def}</b><span>DEF</span></div>
+        <div><b>${h.rec}</b><span>REC</span></div>
+        <div><b>${h.hand}/${h.ae_hand}</b><span>Hand</span></div>
+        <div style="grid-column: span 2"><b>${h.signature}</b><span>Signature cards</span></div>
+      </div>
+      <div class="cardtext">${h.text}</div>
+    </article>`).join("");
+});
+</script>
+</body>
+</html>
