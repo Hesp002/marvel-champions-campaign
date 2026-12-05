@@ -74,10 +74,10 @@ function render() {
   const evr = sum(c => c.type === "Event" || (c.type === "Resource" && c.pool !== "basic"));
   const notW1 = inDeck.filter(c => c.wave !== 1);
   const start = [
-    [basicRes === 1, `Exactly 1 Genius, Energy or Strength`, basicRes],
+    [basicRes <= 1, `At most 1 Genius, Energy or Strength`, basicRes],
     [asu >= 4, `At least 4 allies, supports or upgrades`, asu],
     [evr >= 15, `At least 15 events or aspect resources`, evr],
-    [deckCards === 26, `26 cards from the pool (1 + 4 + 15 + 6 any others)`, deckCards],
+    [deckCards === 26, `26 cards from the pool`, deckCards],
     [!notW1.length, `Wave 1 cards only`, notW1.length ? notW1.map(c => c.name).join(", ") : "yes"],
   ];
 
