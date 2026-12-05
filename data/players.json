@@ -9,7 +9,75 @@
    "notes": "",
    "heroPoints": 0,
    "collection": "kyle",
-   "packs": []
+   "packs": [],
+   "heroesBought": [
+    {
+     "code": "spider_man",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "captain_marvel",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "she_hulk",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "iron_man",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "black_panther",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "captain_america",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "ms_marvel",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "thor",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "black_widow",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "doctor_strange",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "hulk",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    }
+   ]
   },
   {
    "name": "Mariah",
@@ -20,7 +88,75 @@
    "notes": "",
    "heroPoints": 0,
    "collection": "mariah-nick",
-   "packs": []
+   "packs": [],
+   "heroesBought": [
+    {
+     "code": "spider_man",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "captain_marvel",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "she_hulk",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "iron_man",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "black_panther",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "captain_america",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "ms_marvel",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "thor",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "black_widow",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "doctor_strange",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "hulk",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    }
+   ]
   },
   {
    "name": "Ben",
@@ -31,7 +167,75 @@
    "notes": "",
    "heroPoints": 0,
    "collection": "ben",
-   "packs": []
+   "packs": [],
+   "heroesBought": [
+    {
+     "code": "spider_man",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "captain_marvel",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "she_hulk",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "iron_man",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "black_panther",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "captain_america",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "ms_marvel",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "thor",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "black_widow",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "doctor_strange",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "hulk",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    }
+   ]
   },
   {
    "name": "Nick",
@@ -42,7 +246,75 @@
    "notes": "",
    "heroPoints": 0,
    "collection": "mariah-nick",
-   "packs": []
+   "packs": [],
+   "heroesBought": [
+    {
+     "code": "spider_man",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "captain_marvel",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "she_hulk",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "iron_man",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "black_panther",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "captain_america",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "ms_marvel",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "thor",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "black_widow",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "doctor_strange",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    },
+    {
+     "code": "hulk",
+     "date": "2026-12-05",
+     "cost": 0,
+     "note": "Starting hero"
+    }
+   ]
   }
  ],
  "awards": [],

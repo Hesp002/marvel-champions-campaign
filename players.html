@@ -121,7 +121,7 @@ function render() {
     if (c.d && c.pool !== "basic" && c.pool !== asp) problems.push(`${c.name} is ${c.poolName}, not ${p.aspect || "the deck's aspect"}.`);
   });
   const poolCount = owned.reduce((s, c) => s + c.n, 0);
-  const buyable = allHeroes.filter(h => h.wave > 1 && !owns(p, h.code));
+  const buyable = allHeroes.filter(h => !owns(p, h.code));
 
   // Campaign starting deck rules (see rules.html): 26 cards from the pool, wave 1 only.
   const inDeck = owned.filter(c => c.d > 0), sum = f => inDeck.filter(f).reduce((s, c) => s + c.d, 0);
@@ -144,7 +144,7 @@ function render() {
   <section class="panel hero ${asp}">
     <div class="log-grid">
       <label class="field">Player name <input id="f-name" value="${esc(p.name)}"></label>
-      <label class="field">Hero <select id="f-hero"><option value=""></option>${allHeroes.filter(h => h.wave === 1 || owns(p, h.code) || h.code === p.hero).map(h =>
+      <label class="field">Hero <select id="f-hero"><option value=""></option>${allHeroes.filter(h => owns(p, h.code) || h.code === p.hero).map(h =>
         `<option value="${h.code}" ${h.code === p.hero ? "selected" : ""}>${esc(heroLabel(h))}</option>`).join("")}</select></label>
       <label class="field">Aspect <select id="f-aspect"><option value=""></option>${ASPECTS.map(a =>
         `<option ${a === p.aspect ? "selected" : ""}>${a}</option>`).join("")}</select></label>
@@ -177,15 +177,16 @@ function render() {
 
   <section class="panel">
     <h2>Buy hero</h2>
-    <p class="note">Wave 1 heroes are free. Heroes from later waves cost ${HERO_COST} points each; once bought, ${esc(p.name)} can pick them as their hero.</p>
+    <p class="note">Heroes cost ${HERO_COST} points each. ${esc(p.name)} can only pick heroes they own as their hero.</p>
     <div class="pack-shop">
       <label class="field">Hero <select id="hb-hero">${[...new Set(buyable.map(h => h.wave))].map(w => `<optgroup label="Wave ${w}">${
         buyable.filter(h => h.wave === w).map(h => `<option value="${h.code}">${esc(heroLabel(h))} · ${esc(h.pack)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <button class="primary" id="hb-buy" ${buyable.length ? "" : "disabled"}>Buy hero · ${HERO_COST} pts</button>
     </div>
     <p class="note" id="hb-status"></p>
-    ${(p.heroesBought || []).length ? `<p>Heroes bought: ${p.heroesBought.map(b => { const h = allHeroes.find(x => x.code === b.code);
-      return `<span class="chip leadership">${esc(h ? heroLabel(h) : b.code)}</span>`; }).join(" ")}</p>` : ""}
+    ${(p.heroesBought || []).length ? `<details><summary>Heroes owned (${p.heroesBought.length})</summary><ul class="history">${p.heroesBought.map(b => { const h = allHeroes.find(x => x.code === b.code);
+      return `<li><b>${esc(h ? heroLabel(h) : b.code)}</b> <span class="note">${esc(b.note || "Bought")} · ${esc(b.date)} · ${b.cost ?? HERO_COST} pts</span></li>`; }).join("")}</ul></details>`
+      : `<p class="note">${esc(p.name)} doesn't own any heroes yet.</p>`}
   </section>
 
   <section class="panel">
@@ -236,9 +237,9 @@ function render() {
     const h = allHeroes.find(x => x.code === document.getElementById("hb-hero").value), st = document.getElementById("hb-status");
     if (!h) return;
     if ((p.heroPoints || 0) < HERO_COST) { st.textContent = `A hero costs ${HERO_COST} points; ${p.name} has ${p.heroPoints || 0}.`; return; }
-    if (!confirm(`Spend ${HERO_COST} hero points to unlock ${heroLabel(h)} for ${p.name}?`)) return;
+    if (!confirm(`Spend ${HERO_COST} hero points to buy ${heroLabel(h)} for ${p.name}?`)) return;
     p.heroPoints -= HERO_COST;
-    (p.heroesBought ||= []).push({ code: h.code, date: new Date().toISOString().slice(0, 10) });
+    (p.heroesBought ||= []).push({ code: h.code, date: new Date().toISOString().slice(0, 10), cost: HERO_COST });
     changed();
   };
   document.getElementById("pk-buy").onclick = () => {
