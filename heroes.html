@@ -31,7 +31,7 @@
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const stat = v => v ?? "–";
-fetch("data/heroes.json").then(r => r.json()).then(all => {
+Promise.all([fetch("data/heroes.json").then(r => r.json()), fetch("data/announced.json").then(r => r.json())]).then(([all, ann]) => {
   const waves = [...new Set(all.map(h => h.wave))];
   const dupe = h => all.filter(x => x.name === h.name).length > 1;
   const aspectClass = a => ({ "Aggression": "aggression", "Justice": "justice", "Leadership": "leadership", "Protection": "protection", "'Pool": "pool" })[a] || "basic";
@@ -56,18 +56,24 @@ fetch("data/heroes.json").then(r => r.json()).then(all => {
       <div class="side" data-show="hero"><div class="side-title">${esc(h.name)}</div><div class="note">${esc(h.traits)}</div><div class="cardtext">${h.text || "<i>No ability text.</i>"}</div></div>
       <div class="side" data-show="ae" hidden><div class="side-title">${esc(h.alter_ego)}</div><div class="note">${esc(h.ae_traits)}</div><div class="cardtext">${h.ae_text || "<i>No ability text.</i>"}</div></div>
     </article>`; };
-  let show = location.hash.startsWith("#wave") ? +location.hash.slice(5) : "all";
+  let show = location.hash === "#announced" ? "announced" : location.hash.startsWith("#wave") ? +location.hash.slice(5) : "all";
   const render = () => {
-    document.getElementById("waves").innerHTML = [["all", `All (${all.length})`], ...waves.map(w => [w, `Wave ${w}`])]
+    document.getElementById("waves").innerHTML = [["all", `All (${all.length})`], ...waves.map(w => [w, `Wave ${w}`]), ["announced", "Announced"]]
       .map(([v, label]) => `<button data-w="${v}" aria-pressed="${String(v) === String(show)}">${label}</button>`).join("");
     document.querySelectorAll("#waves button").forEach(b => b.onclick = () => {
-      show = b.dataset.w === "all" ? "all" : +b.dataset.w;
-      history.replaceState(null, "", show === "all" ? location.pathname : "#wave" + show); render(); });
+      show = isNaN(+b.dataset.w) ? b.dataset.w : +b.dataset.w;
+      history.replaceState(null, "", show === "all" ? location.pathname : show === "announced" ? "#announced" : "#wave" + show); render(); });
     document.getElementById("heroes").innerHTML = waves.filter(w => show === "all" || w === show).map(w => {
       const hs = all.filter(h => h.wave === w);
       return `<section class="wave-group"><h2 class="wave-title">Wave ${w} <span class="note">${hs.length} heroes · ${esc([...new Set(hs.map(h => h.pack))].join(", "))}</span></h2>
         <div class="hero-grid">${hs.map(card).join("")}</div></section>`;
-    }).join("");
+    }).join("") + (show === "all" || show === "announced" ? `<section class="wave-group"><h2 class="wave-title">Announced <span class="note">${ann.heroes.length} heroes · announced ${esc(ann.announced)} (${esc(ann.source)}). Not released yet, so no stats and they can't be bought.</span></h2>
+        <div class="hero-grid">${ann.heroes.map(h => { const c = aspectClass(h.aspect);
+          return `<article class="panel hero ${h.aspect ? c : ""} announced"><h2>${esc(h.name)}</h2>
+            <div class="ae">${esc([h.alter_ego, h.product].filter(Boolean).join(" · "))}</div>
+            <div>${h.aspect ? `<span class="chip ${c}">${esc(h.aspect)}</span>` : `<span class="note">Aspect not announced</span>`}</div>
+            <p class="note">Release: ${esc(h.release)}</p></article>`; }).join("")}</div>
+        <ul class="note">${ann.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></section>` : "");
     document.querySelectorAll(".side-switch button").forEach(b => b.onclick = () => {
       const art = b.closest("article");
       art.querySelectorAll(".side-switch button").forEach(x => x.setAttribute("aria-pressed", x === b));

@@ -1,0 +1,21 @@
+{
+ "announced": "2026-12-04",
+ "source": "FFG In-Flight Report, PAX Unplugged 2026",
+ "heroes": [
+  {"name": "Wolverine", "alter_ego": "Logan", "product": "Core Set 2.0", "release": "May 2027", "aspect": "Protection"},
+  {"name": "Black Widow", "alter_ego": "Natasha Romanoff", "product": "Core Set 2.0", "release": "May 2027", "aspect": "Leadership"},
+  {"name": "Spider-Man", "alter_ego": "Miles Morales", "product": "Core Set 2.0", "release": "May 2027", "aspect": "Aggression"},
+  {"name": "Ms. Marvel", "alter_ego": "Kamala Khan", "product": "Core Set 2.0", "release": "May 2027", "aspect": "Justice"},
+  {"name": "Captain America", "alter_ego": "", "product": "Captain America (evergreen hero pack)", "release": "Alongside Core Set 2.0", "aspect": ""},
+  {"name": "Scarlet Witch", "alter_ego": "", "product": "Scarlet Witch (evergreen hero pack)", "release": "Alongside Core Set 2.0", "aspect": ""},
+  {"name": "Thor", "alter_ego": "", "product": "Thor (evergreen hero pack)", "release": "Alongside Core Set 2.0", "aspect": ""},
+  {"name": "Storm", "alter_ego": "", "product": "Storm (evergreen hero pack)", "release": "Alongside Core Set 2.0", "aspect": ""}
+ ],
+ "scenarios": [
+  {"product": "Core Set 2.0", "release": "May 2027", "name": "Villain 1 (not yet named)", "villain": null},
+  {"product": "Core Set 2.0", "release": "May 2027", "name": "Villain 2 (not yet named)", "villain": null},
+  {"product": "Core Set 2.0", "release": "May 2027", "name": "Villain 3 (not yet named)", "villain": null},
+  {"product": "Rage of Ultron", "release": "2027", "name": "Rage of Ultron", "villain": "Ultron, merged with Hank Pym"}
+ ],
+ "notes": ["Core Set 2.0 heroes replace Spider-Man (Peter Parker), Iron Man, Captain Marvel and Black Panther from the original Core Set.", "Captain America, Scarlet Witch, Thor and Storm are new designs, sold as separate hero packs alongside Core Set 2.0.", "Rage of Ultron is a scenario pack: one scenario and six modular sets.", "A group of heroes new to the game is due in early 2028."]
+}

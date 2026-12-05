@@ -38,7 +38,7 @@
 <script src="score-calc.js"></script>
 <script>
 const esc = _esc, fmt = signed;
-Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loadPlayers()]).then(([list, sc, state]) => {
+Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loadPlayers(), fetch("data/announced.json").then(r => r.json())]).then(([list, sc, state, ann]) => {
   const score = Object.fromEntries(sc.filter(x => x.kind === "villain").map(x => [x.name, x]));
   const today = () => new Date().toISOString().slice(0, 10);
   const commit = () => { saveDraft(state.players); state.isDraft = true; render(); };
@@ -80,7 +80,13 @@ Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loa
               </td></tr>` : ""}`;
           }).join("")}</tbody></table>
       </section>`;
-    }).join("");
+    }).join("") + `<section class="panel scenario-group announced">
+      <div class="kicker">Announced ${esc(ann.announced)}</div>
+      <h2>Coming soon</h2>
+      <p class="note">Not released yet, so these can't be beaten or scored and aren't counted above.</p>
+      <table class="scenarios"><thead><tr><th>Scenario</th><th>Product</th><th>Release</th></tr></thead><tbody>${
+        ann.scenarios.map(s => `<tr><td><b>${esc(s.name)}</b>${s.villain ? `<span class="sub">${esc(s.villain)}</span>` : ""}</td><td>${esc(s.product)}</td><td class="note">${esc(s.release)}</td></tr>`).join("")}</tbody></table>
+    </section>`;
 
     document.querySelectorAll("input[data-n]").forEach(i => i.onchange = () => {
       const n = +i.dataset.n, b = state.players.beaten ||= {};
