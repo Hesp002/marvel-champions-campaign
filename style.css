@@ -114,3 +114,9 @@ ul.checklist li.fail { color: var(--accent); }
 .hero-points .kicker { margin-right: 4px; }
 .hero-points input { width: 70px; text-align: center; font-family: var(--display); font-size: 1.3rem; font-weight: 800; padding: 2px 6px; }
 .hero-points button { width: 34px; padding: 5px 0; font-size: 1.1rem; line-height: 1; }
+.pack-shop { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.pack-shop .field { flex: 1 1 200px; }
+.opened { border: 2px solid var(--accent); border-radius: 8px; padding: 10px 14px; }
+.opened ul { list-style: none; padding: 0; }
+ul.history { font-size: .9rem; }
+details summary { cursor: pointer; font-weight: 600; }

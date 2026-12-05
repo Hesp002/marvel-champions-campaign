@@ -7,7 +7,9 @@
    "pool": {},
    "deck": {},
    "notes": "",
-   "heroPoints": 0
+   "heroPoints": 0,
+   "collection": "kyle",
+   "packs": []
   },
   {
    "name": "Mariah",
@@ -16,7 +18,9 @@
    "pool": {},
    "deck": {},
    "notes": "",
-   "heroPoints": 0
+   "heroPoints": 0,
+   "collection": "mariah-nick",
+   "packs": []
   },
   {
    "name": "Ben",
@@ -25,7 +29,9 @@
    "pool": {},
    "deck": {},
    "notes": "",
-   "heroPoints": 0
+   "heroPoints": 0,
+   "collection": "ben",
+   "packs": []
   },
   {
    "name": "Nick",
@@ -34,7 +40,9 @@
    "pool": {},
    "deck": {},
    "notes": "",
-   "heroPoints": 0
+   "heroPoints": 0,
+   "collection": "mariah-nick",
+   "packs": []
   }
  ]
 }
