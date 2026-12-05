@@ -20,11 +20,38 @@ def wave_of(pack):
 
 cards = [c for c in json.load(open(CARDS)) if not c.get("duplicate_of_code")]
 cards.sort(key=lambda c: (packs[c["pack_code"]]["position"], c["position"]))
+def clean(t):
+    if not t: return ""
+    # keep only bare <b>, <i>, <p> tags so the page can show MarvelCDB formatting safely
+    t = re.sub(r"<(/?)(b|i|p)\b[^>]*>", "\x00\\1\\2\x01", t)
+    t = re.sub(r"<[^>]*>", "", t).replace("<", "&lt;").replace(">", "&gt;")
+    t = t.replace("\x00", "<").replace("\x01", ">")
+    t = re.sub(r"\[\[([^\]]+)\]\]", r"\1", t)
+    t = re.sub(r"\[(\w+)\]", lambda m: {"physical": "(physical)", "mental": "(mental)", "energy": "(energy)",
+        "wild": "(wild)", "star": "★", "per_hero": "per player"}.get(m.group(1), m.group(1)), t)
+    return t
+
 def set_aside(name, hero, ae):
     """True if the hero's or alter-ego's text sets this card aside at setup (Valkyrie's Death-Glow, Rogue's Touched)."""
     text = re.sub(r"<[^>]+>", "", (hero.get("text") or "") + "\n" + (ae.get("text") or ""))
     pat = re.escape(name).replace(r"\-", "[- ]")
     return any(re.search(pat, line, re.I) and "Setup" in line and "aside" in line for line in text.split("\n"))
+
+# Starter aspect: Core Set heroes are listed by hand; a pack with one hero comes with the aspect
+# it has the most cards of. Boxes with two heroes (and their decks) are left blank.
+CORE_STARTER = {"spider_man": "Justice", "captain_marvel": "Leadership", "she_hulk": "Aggression",
+                "iron_man": "Aggression", "black_panther": "Protection"}
+ASPECTS = ("aggression", "justice", "leadership", "protection", "pool")
+def starter(pack):
+    heroes_in_pack = {x["card_set_code"] for x in cards if x["pack_code"] == pack and x["type_code"] == "hero"}
+    if len(heroes_in_pack) != 1: return None
+    counts = {}
+    for x in json.load(open(CARDS)):  # include reprints: a pack's own copies count
+        if x["pack_code"] == pack and x["faction_code"] in ASPECTS:
+            counts[x["faction_code"]] = counts.get(x["faction_code"], 0) + x["quantity"]
+    if not counts: return None
+    best = max(counts, key=counts.get)
+    return "'Pool" if best == "pool" else best.capitalize()
 
 heroes = OrderedDict()
 for c in cards:
@@ -43,8 +70,10 @@ for c in cards:
         "hp": c.get("health"), "thw": c.get("thwart"), "atk": c.get("attack"), "def": c.get("defense"),
         "hand": c.get("hand_size"), "ae_hand": ae.get("hand_size"), "rec": ae.get("recover"),
         "traits": c.get("traits", ""), "signature": sum(x["quantity"] for x in sig),
+        "text": clean(c.get("text")), "ae_text": clean(ae.get("text")), "starter": starter(c["pack_code"]),
         "url": f"https://marvelcdb.com/card/{c['code']}",
     }
+for code, aspect in CORE_STARTER.items(): heroes[code]["starter"] = aspect
 json.dump(list(heroes.values()), open(OUT, "w"), indent=1, ensure_ascii=False)
 from collections import Counter
 print(len(heroes), "heroes;", dict(Counter(h["wave"] for h in heroes.values())))
