@@ -23,7 +23,13 @@
 <main>
   <h1>Scenarios</h1>
   <p class="lede">Every villain released so far, in release order from the Core Set to Shadowland. Scores are the villain's part of the game score for single player and multiplayer games; add modular sets and difficulty on the <a href="scoring.html">Scoring</a> page or with the calculator on the <a href="players.html">Players</a> page.</p>
+  <div class="panel draft-banner" id="draft" hidden>
+    <div class="kicker">Unsaved changes</div>
+    <p>These edits are only in this browser. Download <code>players.json</code> and put it in the repo's <code>data</code> folder so everyone sees them.</p>
+    <div class="buttons"><button class="primary" id="download">Download players.json</button><button id="discard">Discard my changes</button></div>
+  </div>
   <div class="pool-summary" id="summary"></div>
+  <p class="note">Tick a scenario when you beat it. Awarding points with a villain picked in the <a href="players.html">Players</a> page calculator ticks it for you.</p>
   <div id="list"></div>
   <p class="note">Shadowland isn't on MarvelCDB yet; its scenarios come from Fantasy Flight's announcement. Fear No Evil scenarios are fought against one villain of your choice. Add that villain's modular score when you score the game.</p>
 </main>
@@ -32,21 +38,34 @@
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const fmt = n => (n > 0 ? "+" : "") + n;
-Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores()]).then(([list, sc]) => {
+Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loadPlayers()]).then(([list, sc, state]) => {
   const score = Object.fromEntries(sc.filter(x => x.kind === "villain").map(x => [x.name, x]));
+  const render = () => {
+  const beaten = state.players.beaten || {};
+  draftBanner(state, render);
   const products = [...new Set(list.map(s => s.product))];
-  document.getElementById("summary").innerHTML = `<div><b>${list.length}</b><span>scenarios</span></div><div><b>${products.length}</b><span>products</span></div>`;
+  const done = list.filter(s => beaten[s.n]).length;
+  document.getElementById("summary").innerHTML = `<div class="protection"><b>${done} / ${list.length}</b><span>scenarios beaten</span></div><div><b>${products.length}</b><span>products</span></div>`;
   document.getElementById("list").innerHTML = products.map(prod => {
     const rows = list.filter(s => s.product === prod);
     return `<section class="panel scenario-group">
       <div class="kicker">${esc(rows[0].year)}</div>
       <h2>${esc(prod)}</h2>
-      <table class="scenarios"><thead><tr><th class="num">#</th><th>Scenario</th><th class="num">Single</th><th class="num">Multi</th></tr></thead><tbody>${
-        rows.map(s => { const x = score[s.name]; return `<tr id="s${s.n}"><td class="num note">${s.n}</td>
+      <table class="scenarios"><thead><tr><th class="num">Beaten</th><th class="num">#</th><th>Scenario</th><th class="num">Single</th><th class="num">Multi</th></tr></thead><tbody>${
+        rows.map(s => { const x = score[s.name], b = beaten[s.n]; return `<tr id="s${s.n}" class="${b ? "beaten" : ""}">
+          <td class="num"><input type="checkbox" data-n="${s.n}" ${b ? "checked" : ""} aria-label="Beaten ${esc(s.name)}">${b && b.date ? `<span class="sub">${esc(b.date)}</span>` : ""}</td>
+          <td class="num note">${s.n}</td>
           <td><b>${esc(s.name)}</b>${s.villain ? `<span class="sub">${esc(s.villain)}</span>` : ""}</td>
           <td class="num">${x ? fmt(x.single) : "–"}</td><td class="num">${x ? fmt(x.multi) : "–"}</td></tr>`; }).join("")}</tbody></table>
     </section>`;
   }).join("");
+  document.querySelectorAll("input[data-n]").forEach(i => i.onchange = () => {
+    const b = state.players.beaten ||= {};
+    if (i.checked) b[i.dataset.n] = { date: new Date().toISOString().slice(0, 10) }; else delete b[i.dataset.n];
+    saveDraft(state.players); state.isDraft = true; render();
+  });
+  };
+  render();
 });
 </script>
 </body>

@@ -26,3 +26,18 @@ async function loadScores() {
     return { product, kind, name, single: +single, multi: +multi };
   });
 }
+
+// Yellow "unsaved changes" banner shared by pages that edit players.json.
+function draftBanner(state, onDiscard) {
+  const el = document.getElementById("draft");
+  el.hidden = !state.isDraft;
+  document.getElementById("download").onclick = () => {
+    const blob = new Blob([JSON.stringify(state.players, null, 1) + "\n"], { type: "application/json" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "players.json" });
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  document.getElementById("discard").onclick = () => {
+    if (!confirm("Throw away the changes made in this browser and go back to the saved player data?")) return;
+    clearDraft(); state.players = structuredClone(state.saved); state.isDraft = false; onDiscard();
+  };
+}

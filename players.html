@@ -103,7 +103,7 @@ function changed() { saveDraft(state.players); state.isDraft = true; render(); }
 
 function render() {
   const P = state.players.players;
-  document.getElementById("draft").hidden = !state.isDraft;
+  draftBanner(state, render);
   const awards = state.players.awards || [];
   document.getElementById("aw-history").innerHTML = awards.length ? `<details><summary>Points awarded (${awards.length})</summary><ul class="history">${
     [...awards].reverse().map(a => `<li><b>+${a.points} each</b> for a score of ${a.score}${a.note ? " · " + esc(a.note) : ""} <span class="note">${esc(a.date)}</span></li>`).join("")}</ul></details>` : "";
@@ -256,7 +256,7 @@ function render() {
 
 
 const awScore = document.getElementById("aw-score");
-let scores = [], calcMods = [];
+let scores = [], calcMods = [], scenarioList = [];
 const optGroups = (list, blank) => (blank ? `<option value="">${blank}</option>` : "") +
   [...new Set(list.map(x => x.product))].map(prod => `<optgroup label="${esc(prod)}">${
     list.filter(x => x.product === prod).map(x => `<option value="${scores.indexOf(x)}">${esc(x.name)} (${fmt(x.multi)})</option>`).join("")}</optgroup>`).join("");
@@ -320,23 +320,16 @@ document.getElementById("aw-go").onclick = () => {
   const score = Math.round(+awScore.value), pts = pointsForScore(score), note = document.getElementById("aw-note").value.trim();
   if (!confirm(`Give every player ${pts} hero point${pts === 1 ? "" : "s"} for a score of ${score}?`)) return;
   state.players.players.forEach(p => p.heroPoints = (p.heroPoints || 0) + pts);
-  (state.players.awards ||= []).push({ date: new Date().toISOString().slice(0, 10), score, points: pts, note });
+  const today = new Date().toISOString().slice(0, 10), v = document.getElementById("sc-villain").value;
+  (state.players.awards ||= []).push({ date: today, score, points: pts, note });
+  const scen = v !== "" && scenarioList.find(x => x.name === scores[v].name);
+  if (scen) (state.players.beaten ||= {})[scen.n] = { date: today, score };
   resetCalc(); document.getElementById("aw-note").value = ""; awScore.value = ""; awPreview();
   changed();
 };
 
-document.getElementById("download").onclick = () => {
-  const blob = new Blob([JSON.stringify(state.players, null, 1) + "\n"], { type: "application/json" });
-  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "players.json" });
-  a.click(); URL.revokeObjectURL(a.href);
-};
-document.getElementById("discard").onclick = () => {
-  if (!confirm("Throw away the changes made in this browser and go back to the saved player data?")) return;
-  clearDraft(); state.players = structuredClone(state.saved); state.isDraft = false; render();
-};
-
-Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers(), loadScores()]).then(([w, s, sc]) => {
-  wave = w; state = s; scores = sc; initCalc();
+Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers(), loadScores(), fetch("data/scenarios.json").then(r => r.json())]).then(([w, s, sc, sl]) => {
+  wave = w; state = s; scores = sc; scenarioList = sl; initCalc();
   for (const [pool, list] of Object.entries(w.pools))
     for (const c of list) cards[c.code] = { ...c, wave: 1, pool, poolName: pool[0].toUpperCase() + pool.slice(1) };
   render();

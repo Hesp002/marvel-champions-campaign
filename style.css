@@ -131,3 +131,6 @@ table.scenarios .sub { display: block; color: var(--muted); font-size: .85rem; }
 table.scenarios td.num:first-child { width: 3em; }
 table.scenarios td.num, table.scenarios th.num { width: 5em; }
 #list { display: flex; flex-direction: column; gap: 14px; } .scenario-group h2 { margin-top: 0; }
+table.scenarios tr.beaten td { background: color-mix(in srgb, var(--protection) 10%, transparent); }
+table.scenarios tr.beaten b { text-decoration: line-through; text-decoration-color: var(--protection); }
+table.scenarios input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--protection); }
