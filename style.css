@@ -132,5 +132,10 @@ table.scenarios td.num:first-child { width: 3em; }
 table.scenarios td.num, table.scenarios th.num { width: 5em; }
 #list { display: flex; flex-direction: column; gap: 14px; } .scenario-group h2 { margin-top: 0; }
 table.scenarios tr.beaten td { background: color-mix(in srgb, var(--protection) 10%, transparent); }
-table.scenarios tr.beaten b { text-decoration: line-through; text-decoration-color: var(--protection); }
+table.scenarios tr.beaten td > b { text-decoration: line-through; text-decoration-color: var(--protection); }
 table.scenarios input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--protection); }
+table.scenarios .game { display: block; font-size: .85rem; margin-top: 2px; }
+tr.editor td { background: var(--bg); }
+tr.editor .calc { margin-bottom: 8px; background: var(--surface); }
+button.link { border: 0; background: none; color: var(--accent-2); padding: 0 0 0 6px; text-decoration: underline; font-size: .85rem; }
+.warn { color: var(--accent); }

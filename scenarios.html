@@ -29,42 +29,81 @@
     <div class="buttons"><button class="primary" id="download">Download players.json</button><button id="discard">Discard my changes</button></div>
   </div>
   <div class="pool-summary" id="summary"></div>
-  <p class="note">Tick a scenario when you beat it. Awarding points with a villain picked in the <a href="players.html">Players</a> page calculator ticks it for you.</p>
+  <p class="note">Tick a scenario when you beat it and record the sets you played with, so its score and hero points can always be worked out. Awarding points on the <a href="players.html">Players</a> page with a scenario picked does both for you.</p>
   <div id="list"></div>
   <p class="note">Shadowland isn't on MarvelCDB yet; its scenarios come from Fantasy Flight's announcement. Fear No Evil scenarios are fought against one villain of your choice. Add that villain's modular score when you score the game.</p>
 </main>
 <footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
 <script src="players-data.js"></script>
+<script src="score-calc.js"></script>
 <script>
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const fmt = n => (n > 0 ? "+" : "") + n;
+const esc = _esc, fmt = signed;
 Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loadPlayers()]).then(([list, sc, state]) => {
   const score = Object.fromEntries(sc.filter(x => x.kind === "villain").map(x => [x.name, x]));
-  const render = () => {
-  const beaten = state.players.beaten || {};
-  draftBanner(state, render);
-  const products = [...new Set(list.map(s => s.product))];
-  const done = list.filter(s => beaten[s.n]).length;
-  document.getElementById("summary").innerHTML = `<div class="protection"><b>${done} / ${list.length}</b><span>scenarios beaten</span></div><div><b>${products.length}</b><span>products</span></div>`;
-  document.getElementById("list").innerHTML = products.map(prod => {
-    const rows = list.filter(s => s.product === prod);
-    return `<section class="panel scenario-group">
-      <div class="kicker">${esc(rows[0].year)}</div>
-      <h2>${esc(prod)}</h2>
-      <table class="scenarios"><thead><tr><th class="num">Beaten</th><th class="num">#</th><th>Scenario</th><th class="num">Single</th><th class="num">Multi</th></tr></thead><tbody>${
-        rows.map(s => { const x = score[s.name], b = beaten[s.n]; return `<tr id="s${s.n}" class="${b ? "beaten" : ""}">
-          <td class="num"><input type="checkbox" data-n="${s.n}" ${b ? "checked" : ""} aria-label="Beaten ${esc(s.name)}">${b && b.date ? `<span class="sub">${esc(b.date)}</span>` : ""}</td>
-          <td class="num note">${s.n}</td>
-          <td><b>${esc(s.name)}</b>${s.villain ? `<span class="sub">${esc(s.villain)}</span>` : ""}</td>
-          <td class="num">${x ? fmt(x.single) : "–"}</td><td class="num">${x ? fmt(x.multi) : "–"}</td></tr>`; }).join("")}</tbody></table>
-    </section>`;
-  }).join("");
-  document.querySelectorAll("input[data-n]").forEach(i => i.onchange = () => {
-    const b = state.players.beaten ||= {};
-    if (i.checked) b[i.dataset.n] = { date: new Date().toISOString().slice(0, 10) }; else delete b[i.dataset.n];
-    saveDraft(state.players); state.isDraft = true; render();
-  });
-  };
+  const today = () => new Date().toISOString().slice(0, 10);
+  const commit = () => { saveDraft(state.players); state.isDraft = true; render(); };
+  let editing = null;
+
+  function render() {
+    const beaten = state.players.beaten || {};
+    draftBanner(state, render);
+    const products = [...new Set(list.map(s => s.product))];
+    const games = list.filter(s => beaten[s.n]).map(s => ({ s, rec: beaten[s.n], r: gameScore(beaten[s.n], sc, list) }));
+    const earned = games.reduce((t, g) => t + (g.r.total == null ? 0 : pointsForScore(g.r.total)), 0);
+    const unknown = games.filter(g => g.r.total == null || g.r.missing.length).length;
+    document.getElementById("summary").innerHTML = `
+      <div class="protection"><b>${games.length} / ${list.length}</b><span>scenarios beaten</span></div>
+      <div class="leadership"><b>${earned}</b><span>hero points earned per player${unknown ? ` (${unknown} game${unknown === 1 ? "" : "s"} missing a score)` : ""}</span></div>
+      <div><b>${products.length}</b><span>products</span></div>`;
+
+    document.getElementById("list").innerHTML = products.map(prod => {
+      const rows = list.filter(s => s.product === prod);
+      return `<section class="panel scenario-group">
+        <div class="kicker">${esc(rows[0].year)}</div>
+        <h2>${esc(prod)}</h2>
+        <table class="scenarios"><thead><tr><th class="num">Beaten</th><th class="num">#</th><th>Scenario</th><th class="num">Single</th><th class="num">Multi</th></tr></thead><tbody>${
+          rows.map(s => {
+            const x = score[s.name], b = beaten[s.n], r = b && gameScore(b, sc, list);
+            const game = b ? `<span class="game">${esc(describeGame(b))}${
+              r.total != null ? ` · score <b>${r.total}</b> → <b>${pointsForScore(r.total)} pts</b> each` : ""}${
+              r.missing.length ? ` <span class="warn">(no score for ${esc(r.missing.join(", "))})</span>` : ""}
+              <button type="button" class="link" data-edit="${s.n}">${b.mode ? "Edit sets" : "Add sets"}</button></span>` : "";
+            return `<tr id="s${s.n}" class="${b ? "beaten" : ""}">
+              <td class="num"><input type="checkbox" data-n="${s.n}" ${b ? "checked" : ""} aria-label="Beaten ${esc(s.name)}">${b && b.date ? `<span class="sub">${esc(b.date)}</span>` : ""}</td>
+              <td class="num note">${s.n}</td>
+              <td><b>${esc(s.name)}</b>${s.villain ? `<span class="sub">${esc(s.villain)}</span>` : ""}${game}</td>
+              <td class="num">${x ? fmt(x.single) : "–"}</td><td class="num">${x ? fmt(x.multi) : "–"}</td></tr>${
+              editing === s.n ? `<tr class="editor"><td colspan="5">
+                <div class="calc" id="editor"></div>
+                ${s.product === "Fear No Evil" && s.name !== "Kingpin" ? `<p class="note">Add the villain you fought from the Fear No Evil Villains modular sets.</p>` : ""}
+                <div class="buttons"><button type="button" class="primary" id="ed-save">Save sets</button><button type="button" id="ed-cancel">Cancel</button></div>
+              </td></tr>` : ""}`;
+          }).join("")}</tbody></table>
+      </section>`;
+    }).join("");
+
+    document.querySelectorAll("input[data-n]").forEach(i => i.onchange = () => {
+      const n = +i.dataset.n, b = state.players.beaten ||= {};
+      if (i.checked) { b[n] = { date: today(), mode: "multi", scenario: n, modulars: [], difficulty: {} }; editing = n; }
+      else {
+        if (b[n] && b[n].mode && (b[n].modulars.length || Object.keys(b[n].difficulty).length) &&
+            !confirm("Untick this scenario and forget the sets recorded for it?")) { i.checked = true; return; }
+        delete b[n]; if (editing === n) editing = null;
+      }
+      commit();
+    });
+    document.querySelectorAll("[data-edit]").forEach(btn => btn.onclick = () => { editing = +btn.dataset.edit; render(); });
+    if (editing != null && document.getElementById("editor")) {
+      const b = state.players.beaten[editing];
+      const w = scoreCalc(document.getElementById("editor"), sc, list, { fixedScenario: editing, initial: b.mode ? b : null });
+      document.getElementById("ed-save").onclick = () => {
+        state.players.beaten[editing] = { ...w.get(), date: b.date || today(), scenario: editing };
+        editing = null; commit();
+      };
+      document.getElementById("ed-cancel").onclick = () => { editing = null; render(); };
+      document.getElementById("s" + editing).scrollIntoView({ block: "nearest" });
+    }
+  }
   render();
 });
 </script>
