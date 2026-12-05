@@ -1,0 +1,478 @@
+[
+ {
+  "n": 1,
+  "product": "Core Set",
+  "year": "2019",
+  "name": "Rhino",
+  "villain": null
+ },
+ {
+  "n": 2,
+  "product": "Core Set",
+  "year": "2019",
+  "name": "Klaw",
+  "villain": null
+ },
+ {
+  "n": 3,
+  "product": "Core Set",
+  "year": "2019",
+  "name": "Ultron",
+  "villain": null
+ },
+ {
+  "n": 4,
+  "product": "The Green Goblin",
+  "year": "2019",
+  "name": "Risky Business",
+  "villain": "Norman Osborn / Green Goblin"
+ },
+ {
+  "n": 5,
+  "product": "The Green Goblin",
+  "year": "2019",
+  "name": "Mutagen Formula",
+  "villain": "Green Goblin"
+ },
+ {
+  "n": 6,
+  "product": "The Wrecking Crew",
+  "year": "2019",
+  "name": "Wrecking Crew",
+  "villain": "Wrecker, Thunderball, Piledriver and Bulldozer"
+ },
+ {
+  "n": 7,
+  "product": "The Rise of Red Skull",
+  "year": "2020",
+  "name": "Crossbones",
+  "villain": null
+ },
+ {
+  "n": 8,
+  "product": "The Rise of Red Skull",
+  "year": "2020",
+  "name": "Absorbing Man",
+  "villain": null
+ },
+ {
+  "n": 9,
+  "product": "The Rise of Red Skull",
+  "year": "2020",
+  "name": "Taskmaster",
+  "villain": null
+ },
+ {
+  "n": 10,
+  "product": "The Rise of Red Skull",
+  "year": "2020",
+  "name": "Zola",
+  "villain": null
+ },
+ {
+  "n": 11,
+  "product": "The Rise of Red Skull",
+  "year": "2020",
+  "name": "Red Skull",
+  "villain": null
+ },
+ {
+  "n": 12,
+  "product": "The Once and Future Kang",
+  "year": "2020",
+  "name": "Kang",
+  "villain": null
+ },
+ {
+  "n": 13,
+  "product": "The Galaxy's Most Wanted",
+  "year": "2021",
+  "name": "Brotherhood of Badoon",
+  "villain": "Drang"
+ },
+ {
+  "n": 14,
+  "product": "The Galaxy's Most Wanted",
+  "year": "2021",
+  "name": "Infiltrate the Museum",
+  "villain": "Collector"
+ },
+ {
+  "n": 15,
+  "product": "The Galaxy's Most Wanted",
+  "year": "2021",
+  "name": "Escape the Museum",
+  "villain": "Collector"
+ },
+ {
+  "n": 16,
+  "product": "The Galaxy's Most Wanted",
+  "year": "2021",
+  "name": "Nebula",
+  "villain": null
+ },
+ {
+  "n": 17,
+  "product": "The Galaxy's Most Wanted",
+  "year": "2021",
+  "name": "Ronan the Accuser",
+  "villain": null
+ },
+ {
+  "n": 18,
+  "product": "The Mad Titan's Shadow",
+  "year": "2021",
+  "name": "Ebony Maw",
+  "villain": null
+ },
+ {
+  "n": 19,
+  "product": "The Mad Titan's Shadow",
+  "year": "2021",
+  "name": "Tower Defense",
+  "villain": "Proxima Midnight and Corvus Glaive"
+ },
+ {
+  "n": 20,
+  "product": "The Mad Titan's Shadow",
+  "year": "2021",
+  "name": "Thanos",
+  "villain": null
+ },
+ {
+  "n": 21,
+  "product": "The Mad Titan's Shadow",
+  "year": "2021",
+  "name": "Hela",
+  "villain": null
+ },
+ {
+  "n": 22,
+  "product": "The Mad Titan's Shadow",
+  "year": "2021",
+  "name": "Loki",
+  "villain": null
+ },
+ {
+  "n": 23,
+  "product": "The Hood",
+  "year": "2021",
+  "name": "The Hood",
+  "villain": null
+ },
+ {
+  "n": 24,
+  "product": "Sinister Motives",
+  "year": "2022",
+  "name": "Sandman",
+  "villain": null
+ },
+ {
+  "n": 25,
+  "product": "Sinister Motives",
+  "year": "2022",
+  "name": "Venom",
+  "villain": null
+ },
+ {
+  "n": 26,
+  "product": "Sinister Motives",
+  "year": "2022",
+  "name": "Mysterio",
+  "villain": null
+ },
+ {
+  "n": 27,
+  "product": "Sinister Motives",
+  "year": "2022",
+  "name": "The Sinister Six",
+  "villain": "Doctor Octopus, Electro, Hobgoblin, Kraven the Hunter, Scorpion and Vulture"
+ },
+ {
+  "n": 28,
+  "product": "Sinister Motives",
+  "year": "2022",
+  "name": "Venom Goblin",
+  "villain": null
+ },
+ {
+  "n": 29,
+  "product": "Mutant Genesis",
+  "year": "2022",
+  "name": "Sabretooth",
+  "villain": null
+ },
+ {
+  "n": 30,
+  "product": "Mutant Genesis",
+  "year": "2022",
+  "name": "Project Wideawake",
+  "villain": "Sentinel"
+ },
+ {
+  "n": 31,
+  "product": "Mutant Genesis",
+  "year": "2022",
+  "name": "Master Mold",
+  "villain": null
+ },
+ {
+  "n": 32,
+  "product": "Mutant Genesis",
+  "year": "2022",
+  "name": "Mansion Attack",
+  "villain": "Avalanche, Blob, Pyro and Toad"
+ },
+ {
+  "n": 33,
+  "product": "Mutant Genesis",
+  "year": "2022",
+  "name": "Magneto",
+  "villain": null
+ },
+ {
+  "n": 34,
+  "product": "MojoMania",
+  "year": "2022",
+  "name": "MaGog",
+  "villain": null
+ },
+ {
+  "n": 35,
+  "product": "MojoMania",
+  "year": "2022",
+  "name": "Spiral",
+  "villain": null
+ },
+ {
+  "n": 36,
+  "product": "MojoMania",
+  "year": "2022",
+  "name": "Mojo",
+  "villain": null
+ },
+ {
+  "n": 37,
+  "product": "NeXt Evolution",
+  "year": "2023",
+  "name": "Morlock Siege",
+  "villain": "The Marauders"
+ },
+ {
+  "n": 38,
+  "product": "NeXt Evolution",
+  "year": "2023",
+  "name": "On the Run",
+  "villain": "The Marauders"
+ },
+ {
+  "n": 39,
+  "product": "NeXt Evolution",
+  "year": "2023",
+  "name": "Juggernaut",
+  "villain": null
+ },
+ {
+  "n": 40,
+  "product": "NeXt Evolution",
+  "year": "2023",
+  "name": "Mister Sinister",
+  "villain": null
+ },
+ {
+  "n": 41,
+  "product": "NeXt Evolution",
+  "year": "2023",
+  "name": "Stryfe",
+  "villain": null
+ },
+ {
+  "n": 42,
+  "product": "Age of Apocalypse",
+  "year": "2024",
+  "name": "Unus",
+  "villain": null
+ },
+ {
+  "n": 43,
+  "product": "Age of Apocalypse",
+  "year": "2024",
+  "name": "Four Horsemen",
+  "villain": "War, Famine, Pestilence and Death"
+ },
+ {
+  "n": 44,
+  "product": "Age of Apocalypse",
+  "year": "2024",
+  "name": "Apocalypse",
+  "villain": null
+ },
+ {
+  "n": 45,
+  "product": "Age of Apocalypse",
+  "year": "2024",
+  "name": "Dark Beast",
+  "villain": null
+ },
+ {
+  "n": 46,
+  "product": "Age of Apocalypse",
+  "year": "2024",
+  "name": "En Sabah Nur",
+  "villain": "Apocalypse"
+ },
+ {
+  "n": 47,
+  "product": "Agents of S.H.I.E.L.D.",
+  "year": "2025",
+  "name": "Black Widow",
+  "villain": null
+ },
+ {
+  "n": 48,
+  "product": "Agents of S.H.I.E.L.D.",
+  "year": "2025",
+  "name": "Batroc",
+  "villain": null
+ },
+ {
+  "n": 49,
+  "product": "Agents of S.H.I.E.L.D.",
+  "year": "2025",
+  "name": "M.O.D.O.K.",
+  "villain": null
+ },
+ {
+  "n": 50,
+  "product": "Agents of S.H.I.E.L.D.",
+  "year": "2025",
+  "name": "Thunderbolts",
+  "villain": "Citizen V"
+ },
+ {
+  "n": 51,
+  "product": "Agents of S.H.I.E.L.D.",
+  "year": "2025",
+  "name": "Baron Zemo",
+  "villain": null
+ },
+ {
+  "n": 52,
+  "product": "Trickster Takeover",
+  "year": "2025",
+  "name": "Enchantress",
+  "villain": null
+ },
+ {
+  "n": 53,
+  "product": "Trickster Takeover",
+  "year": "2025",
+  "name": "God of Lies",
+  "villain": "Loki"
+ },
+ {
+  "n": 54,
+  "product": "Civil War",
+  "year": "2025",
+  "name": "Captain America",
+  "villain": null
+ },
+ {
+  "n": 55,
+  "product": "Civil War",
+  "year": "2025",
+  "name": "Captain Marvel",
+  "villain": null
+ },
+ {
+  "n": 56,
+  "product": "Civil War",
+  "year": "2025",
+  "name": "Iron Man",
+  "villain": null
+ },
+ {
+  "n": 57,
+  "product": "Civil War",
+  "year": "2025",
+  "name": "Spider-Woman",
+  "villain": null
+ },
+ {
+  "n": 58,
+  "product": "Synthezoid Smackdown",
+  "year": "2025",
+  "name": "She-Hulk",
+  "villain": null
+ },
+ {
+  "n": 59,
+  "product": "Synthezoid Smackdown",
+  "year": "2025",
+  "name": "Vision",
+  "villain": null
+ },
+ {
+  "n": 60,
+  "product": "Fear No Evil",
+  "year": "2026",
+  "name": "Art Museum Heist",
+  "villain": "Bullseye, Electro, Hammerhead, Purple Man, Typhoid Mary or Tombstone"
+ },
+ {
+  "n": 61,
+  "product": "Fear No Evil",
+  "year": "2026",
+  "name": "The Getaway",
+  "villain": "Bullseye, Electro, Hammerhead, Purple Man, Typhoid Mary or Tombstone"
+ },
+ {
+  "n": 62,
+  "product": "Fear No Evil",
+  "year": "2026",
+  "name": "Protection Racket",
+  "villain": "Bullseye, Electro, Hammerhead, Purple Man, Typhoid Mary or Tombstone"
+ },
+ {
+  "n": 63,
+  "product": "Fear No Evil",
+  "year": "2026",
+  "name": "The Raft Breakout",
+  "villain": "Bullseye, Electro, Hammerhead, Purple Man, Typhoid Mary or Tombstone"
+ },
+ {
+  "n": 64,
+  "product": "Fear No Evil",
+  "year": "2026",
+  "name": "Stop the Presses",
+  "villain": "Bullseye, Electro, Hammerhead, Purple Man, Typhoid Mary or Tombstone"
+ },
+ {
+  "n": 65,
+  "product": "Fear No Evil",
+  "year": "2026",
+  "name": "Kingpin",
+  "villain": null
+ },
+ {
+  "n": 66,
+  "product": "Shadowland",
+  "year": "2026",
+  "name": "Shadows in the Night",
+  "villain": "One Dark Protégé: Archpriestess, Daredevil, Elektra, Gorgon, Lady Bullseye or White Tiger"
+ },
+ {
+  "n": 67,
+  "product": "Shadowland",
+  "year": "2026",
+  "name": "Shadow Labyrinth",
+  "villain": "Shifting Corridors, then a Dark Protégé"
+ },
+ {
+  "n": 68,
+  "product": "Shadowland",
+  "year": "2026",
+  "name": "Heart of Shadow",
+  "villain": "Krahllak"
+ }
+]

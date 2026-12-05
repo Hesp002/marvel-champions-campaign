@@ -22,47 +22,32 @@
 </div></header>
 <main>
   <h1>Scenarios</h1>
-  <p class="lede">Play these in order. Read each scenario's story before setup, and apply its campaign effects after the game.</p>
-
-  <!-- Copy this panel for each scenario. -->
-  <section class="panel" id="scenario-1">
-    <div class="kicker">Scenario 1</div>
-    <h2><span class="tbd">Scenario name</span></h2>
-    <p><span class="tbd">Story text read aloud before the game.</span></p>
-    <dl class="facts">
-      <dt>Villain</dt><dd><span class="tbd">TBD</span></dd>
-      <dt>Main scheme</dt><dd><span class="tbd">TBD</span></dd>
-      <dt>Modular sets</dt><dd><span class="tbd">TBD</span></dd>
-      <dt>Special setup</dt><dd><span class="tbd">TBD</span></dd>
-    </dl>
-    <h3>If you win</h3>
-    <ul><li><span class="tbd">Reward or campaign log entry</span></li></ul>
-    <h3>If you lose</h3>
-    <ul><li><span class="tbd">Consequence carried into the next scenario</span></li></ul>
-  </section>
-
-  <section class="panel" id="scenario-2">
-    <div class="kicker">Scenario 2</div>
-    <h2><span class="tbd">Scenario name</span></h2>
-    <p><span class="tbd">Story text.</span></p>
-    <dl class="facts">
-      <dt>Villain</dt><dd><span class="tbd">TBD</span></dd>
-      <dt>Main scheme</dt><dd><span class="tbd">TBD</span></dd>
-      <dt>Modular sets</dt><dd><span class="tbd">TBD</span></dd>
-      <dt>Special setup</dt><dd><span class="tbd">TBD</span></dd>
-    </dl>
-    <h3>If you win</h3>
-    <ul><li><span class="tbd">TBD</span></li></ul>
-    <h3>If you lose</h3>
-    <ul><li><span class="tbd">TBD</span></li></ul>
-  </section>
-
-  <section class="panel" id="finale">
-    <div class="kicker">Finale</div>
-    <h2><span class="tbd">Final scenario name</span></h2>
-    <p><span class="tbd">How earlier results change the final fight.</span></p>
-  </section>
+  <p class="lede">Every villain released so far, in release order from the Core Set to Shadowland. Scores are the villain's part of the game score for single player and multiplayer games; add modular sets and difficulty on the <a href="scoring.html">Scoring</a> page or with the calculator on the <a href="players.html">Players</a> page.</p>
+  <div class="pool-summary" id="summary"></div>
+  <div id="list"></div>
+  <p class="note">Shadowland isn't on MarvelCDB yet; its scenarios come from Fantasy Flight's announcement. Fear No Evil scenarios are fought against one villain of your choice. Add that villain's modular score when you score the game.</p>
 </main>
 <footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
+<script src="players-data.js"></script>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const fmt = n => (n > 0 ? "+" : "") + n;
+Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores()]).then(([list, sc]) => {
+  const score = Object.fromEntries(sc.filter(x => x.kind === "villain").map(x => [x.name, x]));
+  const products = [...new Set(list.map(s => s.product))];
+  document.getElementById("summary").innerHTML = `<div><b>${list.length}</b><span>scenarios</span></div><div><b>${products.length}</b><span>products</span></div>`;
+  document.getElementById("list").innerHTML = products.map(prod => {
+    const rows = list.filter(s => s.product === prod);
+    return `<section class="panel scenario-group">
+      <div class="kicker">${esc(rows[0].year)}</div>
+      <h2>${esc(prod)}</h2>
+      <table class="scenarios"><thead><tr><th class="num">#</th><th>Scenario</th><th class="num">Single</th><th class="num">Multi</th></tr></thead><tbody>${
+        rows.map(s => { const x = score[s.name]; return `<tr id="s${s.n}"><td class="num note">${s.n}</td>
+          <td><b>${esc(s.name)}</b>${s.villain ? `<span class="sub">${esc(s.villain)}</span>` : ""}</td>
+          <td class="num">${x ? fmt(x.single) : "–"}</td><td class="num">${x ? fmt(x.multi) : "–"}</td></tr>`; }).join("")}</tbody></table>
+    </section>`;
+  }).join("");
+});
+</script>
 </body>
 </html>

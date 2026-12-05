@@ -127,3 +127,7 @@ details summary { cursor: pointer; font-weight: 600; }
 .diffs input[type=number] { width: 52px; padding: 2px 4px; }
 .breakdown { font-size: .9rem; }
 td.num, th.num { text-align: center; white-space: nowrap; }
+table.scenarios .sub { display: block; color: var(--muted); font-size: .85rem; }
+table.scenarios td.num:first-child { width: 3em; }
+table.scenarios td.num, table.scenarios th.num { width: 5em; }
+#list { display: flex; flex-direction: column; gap: 14px; } .scenario-group h2 { margin-top: 0; }
