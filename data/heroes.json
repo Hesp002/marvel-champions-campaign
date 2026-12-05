@@ -236,7 +236,7 @@
   "signature": 15,
   "text": "\"Quick Draw\" — <b>Action</b>: Exhaust Hawkeye → ready Hawkeye's bow.",
   "ae_text": "<p>Weapon of Choice — <b>Action</b>: Spend 1 resource of any type → search your deck and discard pile for Hawkeye's Bow and add it to your hand. Shuffle your deck. (Limit once per phase).</p>",
-  "starter": null,
+  "starter": "Leadership",
   "url": "https://marvelcdb.com/card/04001a"
  },
  {
@@ -256,7 +256,7 @@
   "signature": 15,
   "text": "\"Superhuman Agility\" — <b>Interrupt</b>: When you play an aspect card, Spider-Woman gets +1 THW, +1 ATK, and +1 DEF until the end of the round. (limit once per round for each aspect.)",
   "ae_text": "<p>Double Agent — Choose two aspects instead of one during deck-building. You must include an equal number of cards from those aspects in your deck.</p><p><b>Action:</b>: Look at the top card of any deck. (Limit once per round.)</p>",
-  "starter": null,
+  "starter": "Aggression + Justice",
   "url": "https://marvelcdb.com/card/04031a"
  },
  {
@@ -356,7 +356,7 @@
   "signature": 15,
   "text": "<i>Flora Colossus</i> — <b>Forced Interrupt</b>: When Groot would take any amount of damage, remove that many growth counters from him. For each growth counter removed this way, prevent 1 of that damage.",
   "ae_text": "<p><i>Growth Spurt</i> — <b>Action</b>: Place 2 growth counters on Groot (to a maximum of 10). (Limit once per round.)</p>",
-  "starter": null,
+  "starter": "Protection",
   "url": "https://marvelcdb.com/card/16001a"
  },
  {
@@ -376,7 +376,7 @@
   "signature": 15,
   "text": "<i>\"Murdered You!\"</i> — <b>Response</b>: After you deal excess damage to an enemy, draw 1 card.",
   "ae_text": "<p><i>Tinkering</i> — <b>Action</b>: Choose and discard a <b><i>tech</i></b> upgrade you control → draw 2 cards. (Limit once per round.)</p>",
-  "starter": null,
+  "starter": "Aggression",
   "url": "https://marvelcdb.com/card/16029a"
  },
  {
@@ -476,7 +476,7 @@
   "signature": 15,
   "text": "<i>Energy Transformation</i> - <b>Forced Response:</b> After you change to this form, choose a facedown energy form upgrade → flip that card faceup to change to that energy form.",
   "ae_text": "<p><b>Setup:</b> Put all 3 energy form upgrades into play, facedown.</p><p><i>Power Down</i> - <b>Forced Response:</b> After you change to this form, turn all your energy form upgrades facedown.</p>",
-  "starter": null,
+  "starter": "Leadership",
   "url": "https://marvelcdb.com/card/21001a"
  },
  {
@@ -496,7 +496,7 @@
   "signature": 15,
   "text": "<i>Battle Mage</i> - <b>Action</b>: Discard 1 card from your hand. Limit once per phase. If that card is:\n- Aggression - Deal 2 damage to an enemy.\n- Justice - Remove 2 threat from a scheme.\n- Protection - Heal 1 damage from an ally.\n- Leadership - Give a hero +1 THW, +1 ATK and +1 DEF this round.",
   "ae_text": "<p><i>Avatar of Life</i> - During deck-building, your deck must include an equal number of cards from all 4 aspects. You cannot include more than 1 copy of any non-Adam Warlock card.</p><p><b>Action</b>: Discard a card from your hand → remove a status card from Adam Warlock.</p>",
-  "starter": null,
+  "starter": "All four",
   "url": "https://marvelcdb.com/card/21031a"
  },
  {
@@ -596,7 +596,7 @@
   "signature": 15,
   "text": "<i>Dizzying Reflexes</i> - <b>Response:</b> After you resolve an \"<b>Interrupt</b>\" or \"<b>Response</b>\" ability on an event, ready Ghost-Spider. (Limit once per phase.)",
   "ae_text": "<p><b>Action:</b> Choose to either shuffle Ticket to the Multiverse from your discard pile into your deck or ready George Stacy. (Limit once per round.)</p>",
-  "starter": null,
+  "starter": "Protection",
   "url": "https://marvelcdb.com/card/27001a"
  },
  {
@@ -616,7 +616,7 @@
   "signature": 15,
   "text": "<i>Venom Blast</i> - <b>Special</b>: Deal 2 damage to an enemy. Stun that enemy.\n<i>Spider Camouflage</i> - <b>Special</b>: Give Spider-Man a tough status card. Confuse an enemy.",
   "ae_text": "<p><b>Response</b>: After you change to this form, shuffle 1 Spider-Man card from your discard pile into your deck.</p>",
-  "starter": null,
+  "starter": "Justice",
   "url": "https://marvelcdb.com/card/27030a"
  },
  {
@@ -716,7 +716,7 @@
   "signature": 15,
   "text": "Colossus can have 1 additional tough status card.\n<i>Steel Skin</i> - <b>Response</b>: After you change to this form, give Colossus a tough status card.",
   "ae_text": "<p><b>Setup</b>: Search your deck for a copy of Organic Steel and add it to your hand.</p><p><i>Aspiring Artist</i> - <b>Response</b>: After you change to this form, shuffle a Colossus card from your discard pile into your deck.</p>",
-  "starter": null,
+  "starter": "Protection",
   "url": "https://marvelcdb.com/card/32001a"
  },
  {
@@ -736,7 +736,7 @@
   "signature": 15,
   "text": "<i>Selective Intangibility</i> - While you are in Phased mass form, Shadowcat ignores the guard and patrol keywords, and any crisis icons (crisis) in play.",
   "ae_text": "<p><b>Setup</b>: Put your mass form upgrade into play, Solid side faceup.</p><p><i>Phase Control</i> - <b>Action</b>: Flip your mass form upgrade. (Limit once per round.)</p>",
-  "starter": null,
+  "starter": "Aggression",
   "url": "https://marvelcdb.com/card/32030a"
  },
  {
@@ -876,7 +876,7 @@
   "signature": 15,
   "text": "<b>Response</b>: After Cable defeats a side scheme, ready him. (Limit once per phase.)",
   "ae_text": "<p>You may include player side schemes from any aspect in your deck.</p><p>Soldier X — <b>Setup</b>: Search your deck and discard pile for a player side scheme and put it into play. <i>(Shuffle.)</i></p>",
-  "starter": null,
+  "starter": "Leadership",
   "url": "https://marvelcdb.com/card/40001a"
  },
  {
@@ -896,7 +896,7 @@
   "signature": 15,
   "text": "When counting resources on cards discarded from the top of the deck, count each printed (wild) icon twice.\n<b>Action</b>: Choose a card in your hand. Swap that card with the top card of your deck. (Limit once per round.)",
   "ae_text": "<p><b>Action</b>: Choose a card in your hand. Swap that card with the top card of your discard pile. (Limit once per round.)</p>",
-  "starter": null,
+  "starter": "Justice",
   "url": "https://marvelcdb.com/card/40037a"
  },
  {
@@ -996,7 +996,7 @@
   "signature": 15,
   "text": "<i>Energy Absorption</i> — <b>Response</b>: After Bishop takes any amount of damage from an attack, discard an equal number of cards from the top of your deck. Add each resource card discarded this way to your hand.",
   "ae_text": "<p><i>Temporally Displaced</i> — <b>Response</b>: After you change to this form, add a <b><i>TEMPORAL</i></b> card in your discard pile to your hand.</p>",
-  "starter": null,
+  "starter": "Leadership",
   "url": "https://marvelcdb.com/card/45001a"
  },
  {
@@ -1016,7 +1016,7 @@
   "signature": 15,
   "text": "Play with the top card of your deck faceup.\nOnce per phase, you may play the top card of your deck as if it was in your hand, reducing its resource cost by 1.",
   "ae_text": "<p><b>Interrupt</b>: When you change to hero form, choose a <b><i>SPELL</i></b> in your discard pile and put it on top of your deck. (Limit once per phase.)</p>",
-  "starter": null,
+  "starter": "Aggression",
   "url": "https://marvelcdb.com/card/45030a"
  },
  {
@@ -1116,7 +1116,7 @@
   "signature": 15,
   "text": "Each ally you control gains the S.H.I.E.L.D. trait.\n<i>Reassignment</i> — <b>Action</b>: Move 1 all-purpose counter from a S.H.I.E.L.D. support to another S.H.I.E.L.D. support. (Limit once per round.)",
   "ae_text": "<p>You may include the maximum number of copies of 3 <b><i>S.H.I.E.L.D.</i></b> supports in your deck from aspects other than your chosen aspect.</p><p><b>Action</b>: Exhaust Maria Hill → search your deck for a <b><i>S.H.I.E.L.D.</i></b> support and add it to your hand.</p>",
-  "starter": null,
+  "starter": "Leadership",
   "url": "https://marvelcdb.com/card/50001a"
  },
  {
@@ -1136,7 +1136,7 @@
   "signature": 15,
   "text": "★ <i>Gather Intel</i> — <b>Response</b>: After Nick Fury makes a basic thwart, place 1 threat on your suit form upgrade.\n<i>Break Cover</i> — <b>Forced Interrupt</b>: When you attack, change to Assault suit form.",
   "ae_text": "<p><i>Suit Up</i> — <b>Setup</b>: Put your suit form upgrade into play, Assault side faceup.</p><p><i>Infiltrate</i> — <b>Action</b>: Change to Stealth suit form.</p>",
-  "starter": null,
+  "starter": "Justice",
   "url": "https://marvelcdb.com/card/50034a"
  },
  {
@@ -1236,7 +1236,7 @@
   "signature": 15,
   "text": "Each minion with a copy of Hunted attached loses guard.\n<i>On the Hunt</i> — <b>Response</b>: After the player phase begins, draw 1 card for each minion engaged with you (to a maximum of 3).",
   "ae_text": "<p><i>Undercover Work</i> — <b>Action</b>: Search your deck and discard pile for a copy of Hunted and add it to your hand. (Limit once per round.)</p>",
-  "starter": null,
+  "starter": "Aggression",
   "url": "https://marvelcdb.com/card/56001a"
  },
  {
@@ -1256,7 +1256,7 @@
   "signature": 15,
   "text": "<i>Chosen Shape</i> — <b>Forced Response</b>: After a Shapeshift upgrade enters play under your control, discard each other Shapeshift upgrade you control and ready Hulkling.",
   "ae_text": "<p>You cannot have more than 1 <b><i>Shapeshift</i></b> upgrade in play.</p><p><i>Shape-Changer</i> — <b>Action</b>: Search your deck and discard pile for a <b><i>Shapeshift</i></b> upgrade and add it to your hand. (Limit once per round.)</p>",
-  "starter": null,
+  "starter": "Protection",
   "url": "https://marvelcdb.com/card/56029a"
  },
  {
@@ -1316,7 +1316,7 @@
   "signature": 15,
   "text": "<i>Superhuman Senses</i> — <b>Action</b>: Play the top card of the Sense deck as if it were in your hand <i>(paying its cost)</i>.",
   "ae_text": "<p>Matt Murdock begins the game with a <b><i>Sense</i></b> deck. <i>(See rulebook p. 26.)</i></p><p><b>Forced Interrupt</b>: When a <b><i>Sense</i></b> upgrade would leave play, place it on the bottom of the <b><i>Sense</i></b> deck instead.</p>",
-  "starter": null,
+  "starter": "Justice",
   "url": "https://marvelcdb.com/card/60001a"
  },
  {
@@ -1336,7 +1336,7 @@
   "signature": 15,
   "text": "<i>Watch and Learn</i> — <b>Response</b>: After a player plays an aspect or basic event, tuck that event under here from that player's discard pile. Then, if there are more than 3 tucked cards here, discard all but 3 of those cards.",
   "ae_text": "<p><i>Practice Makes Perfect</i> — <b>Interrupt</b>: When you change to hero form, search your deck for an aspect or basic event and add it to your hand. <i>(Shuffle.)</i></p>",
-  "starter": null,
+  "starter": "Protection",
   "url": "https://marvelcdb.com/card/60037a"
  },
  {

@@ -41,6 +41,29 @@ def set_aside(name, hero, ae):
 # it has the most cards of. Boxes with two heroes (and their decks) are left blank.
 CORE_STARTER = {"spider_man": "Justice", "captain_marvel": "Leadership", "she_hulk": "Aggression",
                 "iron_man": "Aggression", "black_panther": "Protection"}
+# Heroes from boxes with two heroes, from the roster in ~/Work/marvel-champions (marvel-champions-roster.html).
+BOX_STARTER = {
+ "hawkeye": "Leadership",
+ "spider_woman": "Aggression + Justice",
+ "groot": "Protection",
+ "rocket": "Aggression",
+ "spectrum": "Leadership",
+ "warlock": "All four",
+ "ghost_spider": "Protection",
+ "spider_man_morales": "Justice",
+ "colossus": "Protection",
+ "shadowcat": "Aggression",
+ "cable": "Leadership",
+ "domino": "Justice",
+ "bishop": "Leadership",
+ "magik": "Aggression",
+ "maria_hill": "Leadership",
+ "nick_fury": "Justice",
+ "tigra": "Aggression",
+ "hulkling": "Protection",
+ "daredevil": "Justice",
+ "echo": "Protection"
+}
 ASPECTS = ("aggression", "justice", "leadership", "protection", "pool")
 def starter(pack):
     heroes_in_pack = {x["card_set_code"] for x in cards if x["pack_code"] == pack and x["type_code"] == "hero"}
@@ -73,7 +96,7 @@ for c in cards:
         "text": clean(c.get("text")), "ae_text": clean(ae.get("text")), "starter": starter(c["pack_code"]),
         "url": f"https://marvelcdb.com/card/{c['code']}",
     }
-for code, aspect in CORE_STARTER.items(): heroes[code]["starter"] = aspect
+for code, aspect in {**CORE_STARTER, **BOX_STARTER}.items(): heroes[code]["starter"] = aspect
 json.dump(list(heroes.values()), open(OUT, "w"), indent=1, ensure_ascii=False)
 from collections import Counter
 print(len(heroes), "heroes;", dict(Counter(h["wave"] for h in heroes.values())))
