@@ -92,7 +92,7 @@ for c in cards:
         "pack": packs[c["pack_code"]]["name"], "wave": wave_of(c["pack_code"]),
         "hp": c.get("health"), "thw": c.get("thwart"), "atk": c.get("attack"), "def": c.get("defense"),
         "hand": c.get("hand_size"), "ae_hand": ae.get("hand_size"), "rec": ae.get("recover"),
-        "traits": c.get("traits", ""), "signature": sum(x["quantity"] for x in sig),
+        "traits": c.get("traits", ""), "ae_traits": ae.get("traits", ""), "signature": sum(x["quantity"] for x in sig),
         "text": clean(c.get("text")), "ae_text": clean(ae.get("text")), "starter": starter(c["pack_code"]),
         "url": f"https://marvelcdb.com/card/{c['code']}",
     }

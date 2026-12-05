@@ -39,7 +39,7 @@ fetch("data/heroes.json").then(r => r.json()).then(all => {
     return `<article class="panel hero ${asp}">
       <h2><a href="${esc(h.url)}">${esc(h.name)}</a></h2>
       <div class="ae">${esc(h.alter_ego)} · ${esc(h.pack)}</div>
-      <div>${list.map(a => `<span class="chip ${aspectClass(a)}">${esc(a)}</span> `).join("")}<span class="note">${esc(h.traits)}</span></div>
+      <div>${list.map(a => `<span class="chip ${aspectClass(a)}">${esc(a)}</span> `).join("")}</div>
       <div class="stats">
         <div><b>${stat(h.hp)}</b><span>HP</span></div>
         <div><b>${stat(h.thw)}</b><span>THW</span></div>
@@ -49,7 +49,12 @@ fetch("data/heroes.json").then(r => r.json()).then(all => {
         <div><b>${stat(h.hand)}/${stat(h.ae_hand)}</b><span>Hand</span></div>
         <div style="grid-column: span 2"><b>${h.signature}</b><span>Signature cards</span></div>
       </div>
-      <div class="cardtext">${h.text}</div>
+      <div class="side-switch" role="group" aria-label="Card side">
+        <button type="button" data-side="hero" aria-pressed="true">Hero</button>
+        <button type="button" data-side="ae" aria-pressed="false">Alter Ego</button>
+      </div>
+      <div class="side" data-show="hero"><div class="side-title">${esc(h.name)}</div><div class="note">${esc(h.traits)}</div><div class="cardtext">${h.text || "<i>No ability text.</i>"}</div></div>
+      <div class="side" data-show="ae" hidden><div class="side-title">${esc(h.alter_ego)}</div><div class="note">${esc(h.ae_traits)}</div><div class="cardtext">${h.ae_text || "<i>No ability text.</i>"}</div></div>
     </article>`; };
   let show = location.hash.startsWith("#wave") ? +location.hash.slice(5) : "all";
   const render = () => {
@@ -63,6 +68,11 @@ fetch("data/heroes.json").then(r => r.json()).then(all => {
       return `<section class="wave-group"><h2 class="wave-title">Wave ${w} <span class="note">${hs.length} heroes · ${esc([...new Set(hs.map(h => h.pack))].join(", "))}</span></h2>
         <div class="hero-grid">${hs.map(card).join("")}</div></section>`;
     }).join("");
+    document.querySelectorAll(".side-switch button").forEach(b => b.onclick = () => {
+      const art = b.closest("article");
+      art.querySelectorAll(".side-switch button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      art.querySelectorAll(".side").forEach(d => d.hidden = d.dataset.show !== b.dataset.side);
+    });
   };
   render();
 });
