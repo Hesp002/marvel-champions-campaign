@@ -53,7 +53,7 @@ function scoreCalc(el, scores, scenarios, opts = {}) {
     </div>
     <div class="pack-shop">
       <label class="field">Modular sets <select data-c="mod">${products(mods).map(p => `<optgroup label="${_esc(p)}">${
-        mods.filter(x => x.product === p).map(x => `<option>${_esc(x.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+        mods.filter(x => x.product === p).map(x => `<option value="${_esc(x.name)}">${_esc(x.name)} (${signed(x[rec.mode])})</option>`).join("")}</optgroup>`).join("")}</select></label>
       <button type="button" data-c="add">Add modular</button>
     </div>
     <div class="chips" data-c="chips"></div>
