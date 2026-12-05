@@ -107,3 +107,6 @@ ul.problems { color: var(--accent); }
 p.ok { color: var(--protection); font-weight: 600; }
 .draft-banner { border-color: var(--tbd-line); background: var(--tbd); }
 [hidden] { display: none !important; }
+ul.checklist { list-style: none; padding: 0; }
+ul.checklist li.pass { color: var(--protection); }
+ul.checklist li.fail { color: var(--accent); }

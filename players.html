@@ -30,7 +30,7 @@
   </div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div id="player"></div>
-  <p class="note">Deck rules checked here: 40–50 cards including the hero's signature cards, one aspect plus basic cards, no more than each card's deck limit, and no more copies than are in the player's pool.</p>
+  <p class="note">Deck rules checked here: 40–50 cards including the hero's signature cards, one aspect plus basic cards, no more than each card's deck limit, and no more copies than are in the player's pool. The campaign's starting deck rules are checked separately. Pools can include cards from later waves; starting decks can't.</p>
 </main>
 <footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
 <script src="players-data.js"></script>
@@ -51,7 +51,7 @@ function render() {
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { cur = +b.dataset.i; history.replaceState(null, "", "?p=" + (cur + 1)); render(); });
 
   const p = P[cur], hero = wave.heroes.find(h => h.code === p.hero), asp = (p.aspect || "").toLowerCase();
-  const owned = Object.entries(p.pool).filter(([, n]) => n > 0).map(([code, n]) => ({ ...cards[code], n, d: p.deck[code] || 0 }))
+  const owned = Object.entries(p.pool).filter(([, n]) => n > 0).map(([code, n]) => ({ ...(cards[code] || { code, name: code, type: "", pool: "other", poolName: "Other wave", wave: 0, copies: 0, url: "https://marvelcdb.com/card/" + code }), n, d: p.deck[code] || 0 }))
     .sort((a, b) => (a.pool === "basic") - (b.pool === "basic") || a.pool.localeCompare(b.pool) ||
       TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name));
   const sig = hero ? hero.signature : 0;
@@ -63,9 +63,23 @@ function render() {
   owned.forEach(c => {
     if (c.d > c.n) problems.push(`${c.name}: ${c.d} in deck but only ${c.n} in pool.`);
     if (c.d > (c.limit ?? 3)) problems.push(`${c.name}: deck limit is ${c.limit}.`);
-    if (c.d && c.pool !== "basic" && c.pool !== asp) problems.push(`${c.name} is ${cards[c.code].poolName}, not ${p.aspect || "the deck's aspect"}.`);
+    if (c.d && c.pool !== "basic" && c.pool !== asp) problems.push(`${c.name} is ${c.poolName}, not ${p.aspect || "the deck's aspect"}.`);
   });
   const poolCount = owned.reduce((s, c) => s + c.n, 0);
+
+  // Campaign starting deck rules (see rules.html): 26 cards from the pool, wave 1 only.
+  const inDeck = owned.filter(c => c.d > 0), sum = f => inDeck.filter(f).reduce((s, c) => s + c.d, 0);
+  const basicRes = sum(c => c.pool === "basic" && c.type === "Resource");
+  const asu = sum(c => ["Ally", "Support", "Upgrade"].includes(c.type));
+  const evr = sum(c => c.type === "Event" || (c.type === "Resource" && c.pool !== "basic"));
+  const notW1 = inDeck.filter(c => c.wave !== 1);
+  const start = [
+    [basicRes === 1, `Exactly 1 Genius, Energy or Strength`, basicRes],
+    [asu >= 4, `At least 4 allies, supports or upgrades`, asu],
+    [evr >= 15, `At least 15 events or aspect resources`, evr],
+    [deckCards === 26, `26 cards from the pool (1 + 4 + 15 + 6 any others)`, deckCards],
+    [!notW1.length, `Wave 1 cards only`, notW1.length ? notW1.map(c => c.name).join(", ") : "yes"],
+  ];
 
   const options = Object.entries(wave.pools).map(([pool, list]) => `<optgroup label="${esc(pool[0].toUpperCase() + pool.slice(1))}">` +
     [...list].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)})</option>`).join("") + "</optgroup>").join("");
@@ -92,6 +106,9 @@ function render() {
       <div><b>${poolCount}</b><span>cards in pool</span></div>
     </div>
     ${problems.length ? `<ul class="problems">${problems.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="ok">Deck is legal.</p>`}
+    <h3>Starting deck rules</h3>
+    <ul class="checklist">${start.map(([ok, label, v]) => `<li class="${ok ? "pass" : "fail"}">${ok ? "✓" : "✗"} ${esc(label)} <span class="note">(${esc(v)})</span></li>`).join("")}</ul>
+    <p class="note">These only apply to the deck you start the campaign with. See <a href="rules.html#starting-deck">Campaign Rules</a>.</p>
   </section>
 
   <section class="panel scroll">
@@ -131,6 +148,7 @@ function render() {
 }
 
 function left(code) {
+  if (!cards[code]) return "–";  // card from a later wave: no group totals yet
   return cards[code].copies - state.players.players.reduce((s, p) => s + (p.pool[code] || 0), 0);
 }
 
@@ -147,7 +165,7 @@ document.getElementById("discard").onclick = () => {
 Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers()]).then(([w, s]) => {
   wave = w; state = s;
   for (const [pool, list] of Object.entries(w.pools))
-    for (const c of list) cards[c.code] = { ...c, pool, poolName: pool[0].toUpperCase() + pool.slice(1) };
+    for (const c of list) cards[c.code] = { ...c, wave: 1, pool, poolName: pool[0].toUpperCase() + pool.slice(1) };
   render();
 });
 </script>
