@@ -28,8 +28,8 @@
     <p>These edits are only in this browser. Download <code>players.json</code> and put it in the repo's <code>data</code> folder so everyone sees them.</p>
     <div class="buttons"><button class="primary" id="download">Download players.json</button><button id="discard">Discard my changes</button></div>
   </div>
-  <section class="panel">
-    <h2>Award points</h2>
+  <details class="panel collapsible" id="award-panel">
+    <summary><h2>Award points</h2><span class="note" id="aw-summary"></span></summary>
     <p class="note">After beating a scenario, pick it and the sets you used. The game is saved as beaten with its sets, and every player gets the same hero points (<a href="scoring.html">scoring</a>). You can also just type a score.</p>
     <div class="calc" id="calc"></div>
     <div class="pack-shop">
@@ -39,7 +39,7 @@
     </div>
     <p class="note" id="aw-preview"></p>
     <div id="aw-history"></div>
-  </section>
+  </details>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div id="player"></div>
   <p class="note">Deck rules checked here: 40–50 cards including the hero's signature cards, one aspect plus basic cards, no more than each card's deck limit, and no more copies than are in the player's pool. The campaign's starting deck rules are checked separately. Pools can include cards from later waves; starting decks can't.</p>
@@ -88,6 +88,7 @@ function drawPack(p, aspect, pack) {
   return out;
 }
 let lastOpened = null;
+const openSecs = new Set();  // which collapsible player sections are open (kept across re-renders, not saved)
 // Card pool filter (not saved): null = everything selected.
 const poolFilter = { aspects: null, types: null };
 // Card pool sort (not saved). Default "aspect" = aspect, then type, cost and name.
@@ -122,6 +123,7 @@ function render() {
   const P = state.players.players;
   draftBanner(state, render);
   const awards = state.players.awards || [];
+  document.getElementById("aw-summary").textContent = awards.length ? `${awards.length} award${awards.length === 1 ? "" : "s"} · ${awards.reduce((t, a) => t + a.points, 0)} points each so far` : "No points awarded yet";
   document.getElementById("aw-history").innerHTML = awards.length ? `<details><summary>Points awarded (${awards.length})</summary><ul class="history">${
     [...awards].reverse().map(a => `<li><b>+${a.points} each</b> for a score of ${a.score}${a.note ? " · " + esc(a.note) : ""} <span class="note">${esc(a.date)}</span></li>`).join("")}</ul></details>` : "";
   document.getElementById("tabs").innerHTML = P.map((p, i) =>
@@ -187,8 +189,8 @@ function render() {
     <label class="field">Notes <textarea id="f-notes">${esc(p.notes)}</textarea></label>
   </section>
 
-  <section class="panel">
-    <h2>Buy packs</h2>
+  <details class="panel collapsible" data-sec="packs" ${openSecs.has("packs") ? "open" : ""}>
+    <summary><h2>Buy packs</h2><span class="note">${p.heroPoints || 0} point${(p.heroPoints || 0) === 1 ? "" : "s"} · ${(p.packs || []).filter(k => k.cost).length} bought</span></summary>
     <p class="note">Generic packs hold any card type. Aspect packs have 4 cards, Basic packs 5. Each player has their own full set of every released card; a pack only contains copies ${esc(p.name)} doesn't own yet.</p>
     <div class="pack-shop">
       <label class="field">Pack <select id="pk-type">${PACKS.map(k => `<option value="${k.id}">${esc(k.name)} · ${k.cost} pts</option>`).join("")}</select></label>
@@ -200,10 +202,10 @@ function render() {
       <ul>${lastOpened.cards.map(c => `<li><span class="chip ${cards[c].pool}">${esc(cards[c].type)}</span> ${esc(cards[c].name)}</li>`).join("")}</ul></div>` : ""}
     ${(p.packs || []).length ? `<details><summary>Pack history (${p.packs.length})</summary><ul class="history">${[...p.packs].reverse().map(k =>
       `<li><b>${esc(k.label)}</b> <span class="note">${esc(k.date)} · ${k.cost} pts</span><br>${k.cards.length > 12 ? `${k.cards.length} cards` : k.cards.map(c => esc(cards[c] ? cards[c].name : c)).join(", ")}</li>`).join("")}</ul></details>` : ""}
-  </section>
+  </details>
 
-  <section class="panel">
-    <h2>Buy hero</h2>
+  <details class="panel collapsible" data-sec="hero" ${openSecs.has("hero") ? "open" : ""}>
+    <summary><h2>Buy hero</h2><span class="note">${(p.heroesBought || []).length} heroes owned · ${HERO_COST} points each</span></summary>
     <p class="note">Heroes cost ${HERO_COST} points each. ${esc(p.name)} can only pick heroes they own as their hero.</p>
     <div class="pack-shop">
       <label class="field">Hero <select id="hb-hero">${[...new Set(buyable.map(h => h.wave))].map(w => `<optgroup label="Wave ${w}">${
@@ -214,7 +216,7 @@ function render() {
     ${(p.heroesBought || []).length ? `<details><summary>Heroes owned (${p.heroesBought.length})</summary><ul class="history">${p.heroesBought.map(b => { const h = allHeroes.find(x => x.code === b.code);
       return `<li><b>${esc(h ? heroLabel(h) : b.code)}</b> <span class="note">${esc(b.note || "Bought")} · ${esc(b.date)} · ${b.cost ?? HERO_COST} pts</span></li>`; }).join("")}</ul></details>`
       : `<p class="note">${esc(p.name)} doesn't own any heroes yet.</p>`}
-  </section>
+  </details>
 
   <section class="panel">
     <h2>Deck</h2>
@@ -288,6 +290,7 @@ function render() {
     lastOpened = { player: cur, label, cards: got };
     changed();
   };
+  document.querySelectorAll("details[data-sec]").forEach(d => d.ontoggle = () => d.open ? openSecs.add(d.dataset.sec) : openSecs.delete(d.dataset.sec));
   const toggle = (key, value, all) => {
     const cur = poolFilter[key] || new Set(all);
     cur.has(value) ? cur.delete(value) : cur.add(value);
