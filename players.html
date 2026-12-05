@@ -27,6 +27,17 @@
     <p>These edits are only in this browser. Download <code>players.json</code> and put it in the repo's <code>data</code> folder so everyone sees them.</p>
     <div class="buttons"><button class="primary" id="download">Download players.json</button><button id="discard">Discard my changes</button></div>
   </div>
+  <section class="panel">
+    <h2>Award points</h2>
+    <p class="note">After beating a villain, enter the game's score. Every player gets the same hero points (<a href="rules.html#packs">score table</a>).</p>
+    <div class="pack-shop">
+      <label class="field">Score <input id="aw-score" type="number" step="1" value="0"></label>
+      <label class="field">Villain / notes <input id="aw-note" placeholder="e.g. Rhino, Bomb Scare"></label>
+      <button class="primary" id="aw-go">Award points</button>
+    </div>
+    <p class="note" id="aw-preview"></p>
+    <div id="aw-history"></div>
+  </section>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div id="player"></div>
   <p class="note">Deck rules checked here: 40–50 cards including the hero's signature cards, one aspect plus basic cards, no more than each card's deck limit, and no more copies than are in the player's pool. The campaign's starting deck rules are checked separately. Pools can include cards from later waves; starting decks can't.</p>
@@ -79,6 +90,9 @@ function changed() { saveDraft(state.players); state.isDraft = true; render(); }
 function render() {
   const P = state.players.players;
   document.getElementById("draft").hidden = !state.isDraft;
+  const awards = state.players.awards || [];
+  document.getElementById("aw-history").innerHTML = awards.length ? `<details><summary>Points awarded (${awards.length})</summary><ul class="history">${
+    [...awards].reverse().map(a => `<li><b>+${a.points} each</b> for a score of ${a.score}${a.note ? " · " + esc(a.note) : ""} <span class="note">${esc(a.date)}</span></li>`).join("")}</ul></details>` : "";
   document.getElementById("tabs").innerHTML = P.map((p, i) =>
     `<button role="tab" data-i="${i}" aria-pressed="${i === cur}">${esc(p.name || "Player " + (i + 1))}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { cur = +b.dataset.i; lastOpened = null; history.replaceState(null, "", "?p=" + (cur + 1)); render(); });
@@ -226,6 +240,22 @@ function render() {
   });
 }
 
+
+const awScore = document.getElementById("aw-score");
+const awPreview = () => {
+  const v = Math.round(+awScore.value);
+  document.getElementById("aw-preview").textContent = awScore.value === "" || isNaN(v) ? "" : `A score of ${v} gives each player ${pointsForScore(v)} hero point${pointsForScore(v) === 1 ? "" : "s"}.`;
+};
+awScore.oninput = awPreview; awPreview();
+document.getElementById("aw-go").onclick = () => {
+  if (awScore.value === "" || isNaN(+awScore.value)) return;
+  const score = Math.round(+awScore.value), pts = pointsForScore(score), note = document.getElementById("aw-note").value.trim();
+  if (!confirm(`Give every player ${pts} hero point${pts === 1 ? "" : "s"} for a score of ${score}?`)) return;
+  state.players.players.forEach(p => p.heroPoints = (p.heroPoints || 0) + pts);
+  (state.players.awards ||= []).push({ date: new Date().toISOString().slice(0, 10), score, points: pts, note });
+  document.getElementById("aw-note").value = ""; awScore.value = ""; awPreview();
+  changed();
+};
 
 document.getElementById("download").onclick = () => {
   const blob = new Blob([JSON.stringify(state.players, null, 1) + "\n"], { type: "application/json" });

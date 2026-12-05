@@ -10,3 +10,10 @@ async function loadPlayers() {
 }
 function saveDraft(players) { localStorage.setItem(DRAFT_KEY, JSON.stringify(players)); }
 function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
+
+// Hero points each player earns after beating a villain, by the game's score.
+const SCORE_TABLE = [  // [lowest score, highest score, points]
+  [-Infinity, -7, 0], [-6, -3, 1], [-2, 0, 2], [1, 3, 3], [4, 6, 4], [7, 9, 5],
+  [10, 13, 6], [14, 16, 7], [17, 19, 8], [20, 22, 9], [23, Infinity, 10],
+];
+const pointsForScore = score => SCORE_TABLE.find(([lo, hi]) => score >= lo && score <= hi)[2];
