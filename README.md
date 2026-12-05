@@ -28,3 +28,15 @@ Reprinted cards (MarvelCDB `duplicate_of_code`) are merged into one row, and the
 ## Player data
 
 `data/players.json` is the shared record of each player's hero, aspect, pool and deck (card codes → copies). Edits made on the Players page are kept as a draft in that browser; use **Download players.json** and commit it over `data/players.json` to make them live for everyone. The Card Pools page's **Left** column subtracts every player's pool from the wave 1 totals.
+
+## All heroes
+
+`data/heroes.json` (every hero with its wave, used by **Buy hero** on the Players page) is built from MarvelCDB too:
+
+```sh
+curl -s https://marvelcdb.com/api/public/packs/ -o /tmp/mcdb/packs.json
+curl -s "https://marvelcdb.com/api/public/cards/?encounter=1" -o /tmp/mcdb/all.json
+python3 tools/build-heroes.py /tmp/mcdb/packs.json /tmp/mcdb/all.json data/heroes.json
+```
+
+When a new wave starts, add its first pack to `WAVE_STARTS` in the script.

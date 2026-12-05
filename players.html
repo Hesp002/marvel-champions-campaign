@@ -87,6 +87,11 @@ function drawPack(p, aspect, pack) {
   return out;
 }
 let lastOpened = null;
+const HERO_COST = 5;
+let allHeroes = [];
+const owns = (p, code) => (p.heroesBought || []).some(b => b.code === code);
+// Two heroes share a name (Spider-Man, Black Panther): add the alter ego when that happens.
+const heroLabel = h => allHeroes.filter(x => x.name === h.name).length > 1 ? `${h.name} (${h.alter_ego})` : h.name;
 
 function changed() { saveDraft(state.players); state.isDraft = true; render(); }
 
@@ -100,7 +105,7 @@ function render() {
     `<button role="tab" data-i="${i}" aria-pressed="${i === cur}">${esc(p.name || "Player " + (i + 1))}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { cur = +b.dataset.i; lastOpened = null; history.replaceState(null, "", "?p=" + (cur + 1)); render(); });
 
-  const p = P[cur], hero = wave.heroes.find(h => h.code === p.hero), asp = (p.aspect || "").toLowerCase();
+  const p = P[cur], hero = allHeroes.find(h => h.code === p.hero), asp = (p.aspect || "").toLowerCase();
   const owned = Object.entries(p.pool).filter(([, n]) => n > 0).map(([code, n]) => ({ ...(cards[code] || { code, name: code, type: "", pool: "other", poolName: "Other wave", wave: 0, copies: 0, url: "https://marvelcdb.com/card/" + code }), n, d: p.deck[code] || 0 }))
     .sort((a, b) => (a.pool === "basic") - (b.pool === "basic") || a.pool.localeCompare(b.pool) ||
       TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name));
@@ -116,6 +121,7 @@ function render() {
     if (c.d && c.pool !== "basic" && c.pool !== asp) problems.push(`${c.name} is ${c.poolName}, not ${p.aspect || "the deck's aspect"}.`);
   });
   const poolCount = owned.reduce((s, c) => s + c.n, 0);
+  const buyable = allHeroes.filter(h => h.wave > 1 && !owns(p, h.code));
 
   // Campaign starting deck rules (see rules.html): 26 cards from the pool, wave 1 only.
   const inDeck = owned.filter(c => c.d > 0), sum = f => inDeck.filter(f).reduce((s, c) => s + c.d, 0);
@@ -138,18 +144,18 @@ function render() {
   <section class="panel hero ${asp}">
     <div class="log-grid">
       <label class="field">Player name <input id="f-name" value="${esc(p.name)}"></label>
-      <label class="field">Hero <select id="f-hero"><option value=""></option>${wave.heroes.map(h =>
-        `<option value="${h.code}" ${h.code === p.hero ? "selected" : ""}>${esc(h.name)}</option>`).join("")}</select></label>
+      <label class="field">Hero <select id="f-hero"><option value=""></option>${allHeroes.filter(h => h.wave === 1 || owns(p, h.code) || h.code === p.hero).map(h =>
+        `<option value="${h.code}" ${h.code === p.hero ? "selected" : ""}>${esc(heroLabel(h))}</option>`).join("")}</select></label>
       <label class="field">Aspect <select id="f-aspect"><option value=""></option>${ASPECTS.map(a =>
         `<option ${a === p.aspect ? "selected" : ""}>${a}</option>`).join("")}</select></label>
     </div>
-    ${hero ? `<p class="note">${esc(hero.alter_ego)} · ${hero.hp} HP · THW ${hero.thw} / ATK ${hero.atk} / DEF ${hero.def} · ${hero.signature} signature cards · starter aspect ${esc(hero.starter)}</p>` : ""}
+    ${hero ? `<p class="note">${esc(hero.alter_ego)} · ${hero.hp} HP · THW ${hero.thw} / ATK ${hero.atk} / DEF ${hero.def} · ${hero.signature} signature cards · ${hero.starter ? `starter aspect ${esc(hero.starter)}` : `wave ${hero.wave}, ${esc(hero.pack)}`}</p>` : ""}
     <div class="hero-points">
       <span class="kicker">Hero Points</span>
       <button id="hp-minus" aria-label="Remove a hero point">−</button>
       <input id="f-hp" type="number" min="0" value="${p.heroPoints || 0}" aria-label="Hero points">
       <button id="hp-plus" aria-label="Add a hero point">+</button>
-      <span class="note">Spend these on packs below.</span>
+      <span class="note">Spend these on packs and heroes below.</span>
     </div>
     <label class="field">Notes <textarea id="f-notes">${esc(p.notes)}</textarea></label>
   </section>
@@ -167,6 +173,19 @@ function render() {
       <ul>${lastOpened.cards.map(c => `<li><span class="chip ${cards[c].pool}">${esc(cards[c].type)}</span> ${esc(cards[c].name)}</li>`).join("")}</ul></div>` : ""}
     ${(p.packs || []).length ? `<details><summary>Pack history (${p.packs.length})</summary><ul class="history">${[...p.packs].reverse().map(k =>
       `<li><b>${esc(k.label)}</b> <span class="note">${esc(k.date)} · ${k.cost} pts</span><br>${k.cards.map(c => esc(cards[c] ? cards[c].name : c)).join(", ")}</li>`).join("")}</ul></details>` : ""}
+  </section>
+
+  <section class="panel">
+    <h2>Buy hero</h2>
+    <p class="note">Wave 1 heroes are free. Heroes from later waves cost ${HERO_COST} points each; once bought, ${esc(p.name)} can pick them as their hero.</p>
+    <div class="pack-shop">
+      <label class="field">Hero <select id="hb-hero">${[...new Set(buyable.map(h => h.wave))].map(w => `<optgroup label="Wave ${w}">${
+        buyable.filter(h => h.wave === w).map(h => `<option value="${h.code}">${esc(heroLabel(h))} · ${esc(h.pack)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+      <button class="primary" id="hb-buy" ${buyable.length ? "" : "disabled"}>Buy hero · ${HERO_COST} pts</button>
+    </div>
+    <p class="note" id="hb-status"></p>
+    ${(p.heroesBought || []).length ? `<p>Heroes bought: ${p.heroesBought.map(b => { const h = allHeroes.find(x => x.code === b.code);
+      return `<span class="chip leadership">${esc(h ? heroLabel(h) : b.code)}</span>`; }).join(" ")}</p>` : ""}
   </section>
 
   <section class="panel">
@@ -213,6 +232,15 @@ function render() {
     status.textContent = `${n} matching card${n === 1 ? "" : "s"} left in the set. You have ${p.heroPoints || 0} points.`;
   };
   document.getElementById("pk-type").onchange = showStock; document.getElementById("pk-aspect").onchange = showStock; showStock();
+  document.getElementById("hb-buy").onclick = () => {
+    const h = allHeroes.find(x => x.code === document.getElementById("hb-hero").value), st = document.getElementById("hb-status");
+    if (!h) return;
+    if ((p.heroPoints || 0) < HERO_COST) { st.textContent = `A hero costs ${HERO_COST} points; ${p.name} has ${p.heroPoints || 0}.`; return; }
+    if (!confirm(`Spend ${HERO_COST} hero points to unlock ${heroLabel(h)} for ${p.name}?`)) return;
+    p.heroPoints -= HERO_COST;
+    (p.heroesBought ||= []).push({ code: h.code, date: new Date().toISOString().slice(0, 10) });
+    changed();
+  };
   document.getElementById("pk-buy").onclick = () => {
     const pack = PACKS.find(k => k.id === document.getElementById("pk-type").value), a = document.getElementById("pk-aspect").value;
     const label = `${cap(a)} ${pack.name} pack`, have = packStock(p, a, pack).reduce((s, c) => s + c.left, 0);
@@ -272,8 +300,10 @@ document.getElementById("aw-go").onclick = () => {
   changed();
 };
 
-Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers(), loadScores(), fetch("data/scenarios.json").then(r => r.json())]).then(([w, s, sc, sl]) => {
+Promise.all([fetch("data/wave1.json").then(r => r.json()), loadPlayers(), loadScores(), fetch("data/scenarios.json").then(r => r.json()), fetch("data/heroes.json").then(r => r.json())]).then(([w, s, sc, sl, hs]) => {
   wave = w; state = s; scores = sc; scenarioList = sl; initCalc();
+  const starter = Object.fromEntries(w.heroes.map(h => [h.code, h.starter]));
+  allHeroes = hs.map(h => ({ ...h, starter: starter[h.code] }));
   for (const [pool, list] of Object.entries(w.pools))
     for (const c of list) cards[c.code] = { ...c, wave: 1, pool, poolName: pool[0].toUpperCase() + pool.slice(1) };
   render();
