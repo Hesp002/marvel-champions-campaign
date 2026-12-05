@@ -5,7 +5,7 @@ Usage: build-heroes.py <packs.json> <all-cards.json> <output json>
   packs.json:     https://marvelcdb.com/api/public/packs/
   all-cards.json: https://marvelcdb.com/api/public/cards/?encounter=1
 """
-import json, sys
+import json, re, sys
 from collections import OrderedDict
 
 PACKS, CARDS, OUT = sys.argv[1:4]
@@ -20,12 +20,23 @@ def wave_of(pack):
 
 cards = [c for c in json.load(open(CARDS)) if not c.get("duplicate_of_code")]
 cards.sort(key=lambda c: (packs[c["pack_code"]]["position"], c["position"]))
+def set_aside(name, hero, ae):
+    """True if the hero's or alter-ego's text sets this card aside at setup (Valkyrie's Death-Glow, Rogue's Touched)."""
+    text = re.sub(r"<[^>]+>", "", (hero.get("text") or "") + "\n" + (ae.get("text") or ""))
+    pat = re.escape(name).replace(r"\-", "[- ]")
+    return any(re.search(pat, line, re.I) and "Setup" in line and "aside" in line for line in text.split("\n"))
+
 heroes = OrderedDict()
 for c in cards:
     if c["type_code"] != "hero" or c["card_set_code"] in heroes: continue
     ae = c.get("linked_card") or {}
+    # Signature cards that count toward deck size: the hero's own set, minus the hero card,
+    # obligation/nemesis (encounter cards), cards that start in play (permanent) and card backs (hidden).
+    # Faction can be an aspect (Spider-Woman's events), so it isn't used to filter.
     sig = [x for x in cards if x.get("card_set_code") == c["card_set_code"]
-           and x["type_code"] not in ("hero", "alter_ego") and x["faction_code"] == "hero"]
+           and x["type_code"] not in ("hero", "alter_ego", "obligation")
+           and x["faction_code"] != "encounter" and not x.get("permanent") and not x.get("hidden")
+           and not set_aside(x["name"], c, ae)]
     heroes[c["card_set_code"]] = {
         "code": c["card_set_code"], "name": c["name"], "alter_ego": ae.get("name", ""),
         "pack": packs[c["pack_code"]]["name"], "wave": wave_of(c["pack_code"]),
