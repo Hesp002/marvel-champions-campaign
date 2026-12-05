@@ -152,3 +152,14 @@ button.link { border: 0; background: none; color: var(--accent-2); padding: 0 0 
 .side-title { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.05rem; }
 .hero.announced { border-style: dashed; } .scenario-group.announced { border-style: dashed; }
 .pool-summary div.pool { border-left-color: #c0399b; }
+.filters { display: flex; flex-direction: column; gap: 8px; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filter-row .kicker { width: 5.5em; }
+.fchip { padding: 3px 10px; border-radius: 99px; font-size: .82rem; opacity: .45; }
+.fchip[aria-pressed="true"] { opacity: 1; background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.fchip.aggression[aria-pressed="true"] { background: var(--aggression); border-color: var(--aggression); color: #fff; }
+.fchip.justice[aria-pressed="true"] { background: var(--justice); border-color: var(--justice); color: #1a1d26; }
+.fchip.leadership[aria-pressed="true"] { background: var(--leadership); border-color: var(--leadership); color: #fff; }
+.fchip.protection[aria-pressed="true"] { background: var(--protection); border-color: var(--protection); color: #fff; }
+.fchip.pool[aria-pressed="true"] { background: #c0399b; border-color: #c0399b; color: #fff; }
+.fchip.basic[aria-pressed="true"] { background: var(--basic); border-color: var(--basic); color: #fff; }

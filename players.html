@@ -88,6 +88,9 @@ function drawPack(p, aspect, pack) {
   return out;
 }
 let lastOpened = null;
+// Card pool filter (not saved): null = everything selected.
+const poolFilter = { aspects: null, types: null };
+const aspectName = a => ({ pool: "'Pool", other: "Other wave" })[a] || cap(a);
 const HERO_COST = 5;
 let allHeroes = [];
 const owns = (p, code) => (p.heroesBought || []).some(b => b.code === code);
@@ -123,6 +126,10 @@ function render() {
   });
   const poolCount = owned.reduce((s, c) => s + c.n, 0);
   const buyable = allHeroes.filter(h => !owns(p, h.code));
+  const poolAspects = ["aggression", "justice", "leadership", "protection", "pool", "basic", "other"].filter(a => owned.some(c => c.pool === a));
+  const poolTypes = TYPE_ORDER.concat([...new Set(owned.map(c => c.type))].filter(t => !TYPE_ORDER.includes(t)).sort()).filter(t => owned.some(c => c.type === t));
+  const pf = poolFilter;
+  const shown = owned.filter(c => (!pf.aspects || pf.aspects.has(c.pool)) && (!pf.types || pf.types.has(c.type)));
 
   // Campaign starting deck rules (see rules.html): 26 cards from the pool, wave 1 only.
   const inDeck = owned.filter(c => c.d > 0), sum = f => inDeck.filter(f).reduce((s, c) => s + c.d, 0);
@@ -211,9 +218,14 @@ function render() {
       <input id="add-n" type="number" min="1" max="9" value="1" aria-label="Copies">
       <button class="primary" id="add">Add to pool</button>
     </div>
-    ${owned.length ? `<table class="pool">
+    ${owned.length ? `<div class="filters">
+      <div class="filter-row"><span class="kicker">Aspect</span>${poolAspects.map(a => `<button type="button" class="fchip ${a}" data-fa="${a}" aria-pressed="${!pf.aspects || pf.aspects.has(a)}">${esc(aspectName(a))}</button>`).join("")}<button type="button" class="link" data-fa-all>All</button></div>
+      <div class="filter-row"><span class="kicker">Type</span>${poolTypes.map(t => `<button type="button" class="fchip" data-ft="${esc(t)}" aria-pressed="${!pf.types || pf.types.has(t)}">${esc(t)}</button>`).join("")}<button type="button" class="link" data-ft-all>All</button></div>
+      <p class="note">Showing ${shown.length} of ${owned.length} cards (${shown.reduce((s, c) => s + c.n, 0)} of ${poolCount} copies).</p>
+    </div>
+    <table class="pool">
       <thead><tr><th>Card</th><th>Type</th><th class="num">Cost</th><th class="num">Res.</th><th class="num">In pool</th><th class="num">In deck</th><th class="num">Not owned</th></tr></thead>
-      <tbody>${owned.map(c => `<tr>
+      <tbody>${shown.map(c => `<tr>
         <td class="name"><span class="chip ${c.pool}">${esc(c.poolName)}</span> <a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a></td>
         <td>${esc(c.type)}</td><td class="num">${c.cost ?? "–"}</td><td class="num">${esc(c.resources)}</td>
         <td class="num"><input class="qty" type="number" min="0" max="9" data-pool="${c.code}" value="${c.n}" aria-label="${esc(c.name)} copies in pool"></td>
@@ -256,6 +268,16 @@ function render() {
     lastOpened = { player: cur, label, cards: got };
     changed();
   };
+  const toggle = (key, value, all) => {
+    const cur = poolFilter[key] || new Set(all);
+    cur.has(value) ? cur.delete(value) : cur.add(value);
+    poolFilter[key] = cur.size === all.length ? null : cur;
+    render();
+  };
+  document.querySelectorAll("[data-fa]").forEach(b => b.onclick = () => toggle("aspects", b.dataset.fa, poolAspects));
+  document.querySelectorAll("[data-ft]").forEach(b => b.onclick = () => toggle("types", b.dataset.ft, poolTypes));
+  document.querySelectorAll("[data-fa-all]").forEach(b => b.onclick = () => { poolFilter.aspects = null; render(); });
+  document.querySelectorAll("[data-ft-all]").forEach(b => b.onclick = () => { poolFilter.types = null; render(); });
   bind("f-name", "name"); bind("f-hero", "hero"); bind("f-aspect", "aspect"); bind("f-notes", "notes");
   document.getElementById("add").onclick = () => {
     const code = document.getElementById("add-code").value, n = Math.max(1, +document.getElementById("add-n").value || 1);
