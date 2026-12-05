@@ -90,6 +90,25 @@ function drawPack(p, aspect, pack) {
 let lastOpened = null;
 // Card pool filter (not saved): null = everything selected.
 const poolFilter = { aspects: null, types: null };
+// Card pool sort (not saved). Default "aspect" = aspect, then type, cost and name.
+const poolSort = { key: "aspect", dir: 1 };
+const SORTS = [["aspect", "Aspect"], ["name", "Card"], ["type", "Type"], ["wave", "Wave", 1], ["cost", "Cost", 1], ["res", "Res.", 1],
+  ["n", "In pool", 1], ["d", "In deck", 1], ["left", "Not owned", 1]];
+const ASPECT_ORDER = ["aggression", "justice", "leadership", "protection", "pool", "basic", "other"];
+function sortPool(list, p) {
+  const byDefault = (a, b) => ASPECT_ORDER.indexOf(a.pool) - ASPECT_ORDER.indexOf(b.pool) ||
+    TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name);
+  const val = {
+    aspect: c => ASPECT_ORDER.indexOf(c.pool), name: c => c.name.replace(/^\W+/, "").toLowerCase(), type: c => c.type,
+    wave: c => c.wave ?? 0, cost: c => c.cost ?? -1, res: c => (c.resources || "").length,
+    n: c => c.n, d: c => c.d, left: c => leftFor(p, c.code) ?? -1,
+  }[poolSort.key];
+  return [...list].sort((a, b) => {
+    const x = val(a), y = val(b);
+    const cmp = typeof x === "string" ? x.localeCompare(y) : x - y;
+    return poolSort.dir * cmp || byDefault(a, b);
+  });
+}
 const aspectName = a => ({ pool: "'Pool", other: "Other wave" })[a] || cap(a);
 const HERO_COST = 5;
 let allHeroes = [];
@@ -224,10 +243,11 @@ function render() {
       <p class="note">Showing ${shown.length} of ${owned.length} cards (${shown.reduce((s, c) => s + c.n, 0)} of ${poolCount} copies).</p>
     </div>
     <table class="pool">
-      <thead><tr><th>Card</th><th>Type</th><th class="num">Cost</th><th class="num">Res.</th><th class="num">In pool</th><th class="num">In deck</th><th class="num">Not owned</th></tr></thead>
-      <tbody>${shown.map(c => `<tr>
-        <td class="name"><span class="chip ${c.pool}">${esc(c.poolName)}</span> <a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a></td>
-        <td>${esc(c.type)}</td><td class="num">${c.cost ?? "–"}</td><td class="num">${esc(c.resources)}</td>
+      <thead><tr>${SORTS.map(([key, label, num]) => `<th class="${num ? "num " : ""}sortable" data-sort="${key}" aria-sort="${poolSort.key === key ? (poolSort.dir > 0 ? "ascending" : "descending") : "none"}">${label}${poolSort.key === key ? (poolSort.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>
+      <tbody>${sortPool(shown, p).map(c => `<tr>
+        <td><span class="chip ${c.pool}">${esc(c.poolName)}</span></td>
+        <td class="name"><a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a></td>
+        <td>${esc(c.type)}</td><td class="num">${c.wave || "–"}</td><td class="num">${c.cost ?? "–"}</td><td class="num">${esc(c.resources)}</td>
         <td class="num"><input class="qty" type="number" min="0" max="9" data-pool="${c.code}" value="${c.n}" aria-label="${esc(c.name)} copies in pool"></td>
         <td class="num"><input class="qty" type="number" min="0" max="3" data-deck="${c.code}" value="${c.d}" aria-label="${esc(c.name)} copies in deck"></td>
         <td class="num">${leftFor(p, c.code) ?? "–"}</td></tr>`).join("")}</tbody></table>`
@@ -276,6 +296,11 @@ function render() {
   };
   document.querySelectorAll("[data-fa]").forEach(b => b.onclick = () => toggle("aspects", b.dataset.fa, poolAspects));
   document.querySelectorAll("[data-ft]").forEach(b => b.onclick = () => toggle("types", b.dataset.ft, poolTypes));
+  document.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => {
+    const k = th.dataset.sort;
+    if (poolSort.key === k) poolSort.dir *= -1; else { poolSort.key = k; poolSort.dir = ["n", "d", "left"].includes(k) ? -1 : 1; }
+    render();
+  });
   document.querySelectorAll("[data-fa-all]").forEach(b => b.onclick = () => { poolFilter.aspects = null; render(); });
   document.querySelectorAll("[data-ft-all]").forEach(b => b.onclick = () => { poolFilter.types = null; render(); });
   bind("f-name", "name"); bind("f-hero", "hero"); bind("f-aspect", "aspect"); bind("f-notes", "notes");

@@ -163,3 +163,6 @@ button.link { border: 0; background: none; color: var(--accent-2); padding: 0 0 
 .fchip.protection[aria-pressed="true"] { background: var(--protection); border-color: var(--protection); color: #fff; }
 .fchip.pool[aria-pressed="true"] { background: #c0399b; border-color: #c0399b; color: #fff; }
 .fchip.basic[aria-pressed="true"] { background: var(--basic); border-color: var(--basic); color: #fff; }
+th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+th.sortable:hover { color: var(--accent); }
+th.sortable[aria-sort="ascending"], th.sortable[aria-sort="descending"] { color: var(--fg); }
