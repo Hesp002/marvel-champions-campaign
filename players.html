@@ -198,7 +198,7 @@ function render() {
   const pf = poolFilter;
   const shown = owned.filter(c => (!pf.aspects || pf.aspects.has(c.pool)) && (!pf.types || pf.types.has(c.type)));
 
-  // Campaign starting deck rules (see rules.html): 25 or 26 cards from the pool, wave 1 only.
+  // Campaign starting deck rules (see rules.html): 40–50 cards, wave 1 only.
   // They apply until the player has hero points; after that, normal deck building plus 1 campaign card.
   const hasPoints = (state.players.awards || []).length > 0 || (p.heroPoints || 0) > 0 ||
     (p.packs || []).some(k => k.cost > 0) || (p.heroesBought || []).some(b => b.cost > 0);
@@ -210,7 +210,7 @@ function render() {
     [limitedInDeck <= 3, `At most 3 Limited cards (Genius, Energy, Strength in any mix)`, limitedInDeck],
     [asu >= 4, `At least 4 allies, supports or upgrades`, asu],
     [evr >= 15, `At least 15 events or aspect resources`, evr],
-    [deckCards === 25 || deckCards === 26, `25 or 26 cards from the pool`, deckCards],
+    [total >= 40 && total <= 50, `40–50 cards, signature cards included`, total],
     [!notW1.length, `Wave 1 cards only`, notW1.length ? notW1.map(c => c.name).join(", ") : "yes"],
   ];
   const offAspect = inDeck.filter(c => isOffAspect(c) && !(offRule && offRule.ok(c)));
