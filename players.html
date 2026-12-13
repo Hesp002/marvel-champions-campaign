@@ -87,6 +87,28 @@ function drawPack(p, aspect, pack) {
   }
   return out;
 }
+// Trades: 3 copies earned from bought packs (or earlier trades) of one aspect and card type → 1 card of that
+// aspect and type the player picks. Starting pool copies (wave 1) can't be traded.
+const TRADE_IN = 3;
+function earnedCopies(p) {  // code → copies of it that came from bought packs or trades, capped by what's still in the pool
+  const e = {};
+  (p.packs || []).filter(k => k.cost > 0).forEach(k => k.cards.forEach(c => e[c] = (e[c] || 0) + 1));
+  (p.trades || []).forEach(t => { t.gave.forEach(c => e[c] = (e[c] || 0) - 1); e[t.got] = (e[t.got] || 0) + 1; });
+  for (const c in e) e[c] = Math.max(0, Math.min(e[c], p.pool[c] || 0));
+  return e;
+}
+const tradeKey = c => c.pool + "|" + c.type;
+const tradeLabel = key => { const [a, t] = key.split("|"); return `${aspectName(a)} ${t}`; };
+function tradeGroups(p) {  // key → [{code, n}] of tradeable copies
+  const g = {};
+  for (const [code, n] of Object.entries(earnedCopies(p))) {
+    const c = cards[code];
+    if (!n || !c || c.pool === "campaign") continue;
+    (g[tradeKey(c)] ||= []).push({ code, n });
+  }
+  return g;
+}
+const tradeSel = { player: -1, key: "", picks: {}, target: "" };  // trade form state (not saved)
 let lastOpened = null;
 const openSecs = new Set();  // which collapsible player sections are open (kept across re-renders, not saved)
 // Card pool filter (not saved): null = everything selected.
@@ -267,6 +289,31 @@ function render() {
       `<li><b>${esc(k.label)}</b> <span class="note">${esc(k.date)} · ${k.cost} pts</span><br>${k.cards.length > 12 ? `${k.cards.length} cards` : k.cards.map(c => esc(cards[c] ? cards[c].name : c)).join(", ")}</li>`).join("")}</ul></details>` : ""}
   </details>
 
+  ${(() => {
+    const groups = tradeGroups(p), keys = Object.keys(groups).filter(k => groups[k].reduce((s, x) => s + x.n, 0) >= TRADE_IN)
+      .sort((a, b) => ASPECT_ORDER.indexOf(a.split("|")[0]) - ASPECT_ORDER.indexOf(b.split("|")[0]) || a.localeCompare(b));
+    if (tradeSel.player !== cur || !keys.includes(tradeSel.key)) Object.assign(tradeSel, { player: cur, key: keys[0] || "", picks: {}, target: "" });
+    const key = tradeSel.key, [ta, tt] = key ? key.split("|") : ["", ""];
+    const list = key ? groups[key].map(x => ({ ...cards[x.code], n: x.n })).sort((a, b) => (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name)) : [];
+    const picked = Object.values(tradeSel.picks).reduce((s, n) => s + n, 0);
+    const targets = key ? (wave.pools[ta] || []).filter(c => c.type === tt && !isLinked(c) && leftFor(p, c.code) > 0).sort((a, b) => a.name.localeCompare(b.name)) : [];
+    const totalEarned = Object.values(groups).flat().reduce((s, x) => s + x.n, 0);
+    return `<details class="panel collapsible" data-sec="trade" ${openSecs.has("trade") ? "open" : ""}>
+    <summary><h2>Trade cards</h2><span class="note">${totalEarned} tradeable cop${totalEarned === 1 ? "y" : "ies"} · ${(p.trades || []).length} trade${(p.trades || []).length === 1 ? "" : "s"}</span></summary>
+    <p class="note">Trade in ${TRADE_IN} cards of the same aspect and type for 1 card of that aspect and type that you choose, such as 3 Leadership allies for any 1 Leadership ally. Only cards from bought packs and earlier trades can be traded, not the starting wave 1 pool. You can only choose a copy ${esc(p.name)} doesn't own yet, and never a Linked card.</p>
+    ${keys.length ? `<div class="pack-shop">
+      <label class="field">Trade in <select id="tr-group">${keys.map(k => `<option value="${esc(k)}" ${k === key ? "selected" : ""}>${esc(tradeLabel(k))} (${groups[k].reduce((s, x) => s + x.n, 0)} tradeable)</option>`).join("")}</select></label>
+      <label class="field">Get <select id="tr-target"><option value="">Choose a card</option>${targets.map(c => `<option value="${c.code}" ${c.code === tradeSel.target ? "selected" : ""}>${esc(c.name)}${c.cost != null ? ` (cost ${c.cost})` : ""} · wave ${c.wave}</option>`).join("")}</select></label>
+      <button class="primary" id="tr-go" ${picked === TRADE_IN && tradeSel.target ? "" : "disabled"}>Trade ${TRADE_IN} for 1</button>
+    </div>
+    <p class="note">Choose ${TRADE_IN} copies to give up (${picked} of ${TRADE_IN} chosen):</p>
+    <ul class="history">${list.map(c => `<li><input class="qty" type="number" min="0" max="${Math.min(c.n, TRADE_IN)}" data-trade="${c.code}" value="${tradeSel.picks[c.code] || 0}" aria-label="${esc(c.name)} copies to trade"> ${esc(c.name)} <span class="note">${c.n} tradeable${(p.deck[c.code] || 0) ? ` · ${p.deck[c.code]} in deck` : ""}</span></li>`).join("")}</ul>
+    ${targets.length ? "" : `<p class="note">${esc(p.name)} already owns every ${esc(tradeLabel(key))} card.</p>`}`
+    : `<p class="note">${esc(p.name)} needs ${TRADE_IN} tradeable cards of the same aspect and type to make a trade.</p>`}
+    ${(p.trades || []).length ? `<details><summary>Trade history (${p.trades.length})</summary><ul class="history">${[...p.trades].reverse().map(t =>
+      `<li><b>${esc(cards[t.got] ? cards[t.got].name : t.got)}</b> <span class="note">${esc(t.date)} · ${esc(tradeLabel(t.key))}</span><br>for ${t.gave.map(c => esc(cards[c] ? cards[c].name : c)).join(", ")}</li>`).join("")}</ul></details>` : ""}
+  </details>`; })()}
+
   <details class="panel collapsible" data-sec="hero" ${openSecs.has("hero") ? "open" : ""}>
     <summary><h2>Buy hero</h2><span class="note">${(p.heroesBought || []).length} heroes owned · ${HERO_COST} points each</span></summary>
     <p class="note">Heroes cost ${HERO_COST} points each. ${esc(p.name)} can only pick heroes they own as their hero.</p>
@@ -359,6 +406,32 @@ function render() {
     lastOpened = { player: cur, label, cards: got };
     changed();
   };
+  const trGroup = document.getElementById("tr-group");
+  if (trGroup) {
+    trGroup.onchange = () => { Object.assign(tradeSel, { key: trGroup.value, picks: {}, target: "" }); render(); };
+    document.getElementById("tr-target").onchange = e => { tradeSel.target = e.target.value; render(); };
+    document.querySelectorAll("input[data-trade]").forEach(i => i.onchange = () => {
+      const others = Object.entries(tradeSel.picks).filter(([c]) => c !== i.dataset.trade).reduce((s, [, n]) => s + n, 0);
+      const v = Math.max(0, Math.min(+i.max, TRADE_IN - others, Math.floor(+i.value || 0)));
+      if (v) tradeSel.picks[i.dataset.trade] = v; else delete tradeSel.picks[i.dataset.trade];
+      render();
+    });
+    document.getElementById("tr-go").onclick = () => {
+      const gave = Object.entries(tradeSel.picks).flatMap(([c, n]) => Array(n).fill(c)), got = tradeSel.target;
+      if (gave.length !== TRADE_IN || !got) return;
+      const names = gave.map(c => cards[c].name).join(", ");
+      const deckHit = [...new Set(gave)].filter(c => (p.deck[c] || 0) > (p.pool[c] || 0) - gave.filter(x => x === c).length);
+      if (!confirm(`Trade ${names} for ${cards[got].name}?${deckHit.length ? `\n\nThis also takes ${deckHit.map(c => cards[c].name).join(", ")} out of ${p.name}'s deck where the pool no longer has enough copies.` : ""}`)) return;
+      gave.forEach(c => {
+        if (--p.pool[c] <= 0) delete p.pool[c];
+        if ((p.deck[c] || 0) > (p.pool[c] || 0)) { if (p.pool[c]) p.deck[c] = p.pool[c]; else delete p.deck[c]; }
+      });
+      p.pool[got] = (p.pool[got] || 0) + 1;
+      (p.trades ||= []).push({ date: new Date().toISOString().slice(0, 10), key: tradeSel.key, gave, got });
+      Object.assign(tradeSel, { picks: {}, target: "" });
+      changed();
+    };
+  }
   document.querySelectorAll("details[data-sec]").forEach(d => d.ontoggle = () => d.open ? openSecs.add(d.dataset.sec) : openSecs.delete(d.dataset.sec));
   const toggle = (key, value, all) => {
     const cur = poolFilter[key] || new Set(all);
