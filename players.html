@@ -74,7 +74,7 @@ function leftFor(p, code) {
   return cards[code].copies - sharers(p).reduce((s, q) => s + (q.pool[code] || 0), 0);
 }
 function packStock(p, aspect, pack) {
-  return (wave.pools[aspect] || []).filter(c => !pack.types || pack.types.includes(c.type))
+  return (wave.pools[aspect] || []).filter(c => !LINKED_CARDS.has(c.code) && (!pack.types || pack.types.includes(c.type)))
     .map(c => ({ code: c.code, left: leftFor(p, c.code) })).filter(c => c.left > 0);
 }
 function drawPack(p, aspect, pack) {
@@ -95,7 +95,7 @@ const poolFilter = { aspects: null, types: null };
 const poolSort = { key: "aspect", dir: 1 };
 const SORTS = [["aspect", "Aspect"], ["name", "Card"], ["type", "Type"], ["wave", "Wave", 1], ["cost", "Cost", 1], ["res", "Res.", 1],
   ["n", "In pool", 1], ["d", "In deck", 1], ["left", "Not owned", 1]];
-const ASPECT_ORDER = ["aggression", "justice", "leadership", "protection", "pool", "basic", "other"];
+const ASPECT_ORDER = ["aggression", "justice", "leadership", "protection", "pool", "basic", "campaign", "other"];
 function sortPool(list, p) {
   const byDefault = (a, b) => ASPECT_ORDER.indexOf(a.pool) - ASPECT_ORDER.indexOf(b.pool) ||
     TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name);
@@ -112,6 +112,7 @@ function sortPool(list, p) {
 }
 const aspectName = a => ({ pool: "'Pool", other: "Other wave" })[a] || cap(a);
 const HERO_COST = 5;
+let campaignCards = [];  // campaign box reward cards (data/campaign.json): added to pools by hand, at most 1 per deck
 let allHeroes = [];
 const owns = (p, code) => (p.heroesBought || []).some(b => b.code === code);
 // Two heroes share a name (Spider-Man, Black Panther): add the alter ego when that happens.
@@ -143,11 +144,13 @@ function render() {
   owned.forEach(c => {
     if (c.d > c.n) problems.push(`${c.name}: ${c.d} in deck but only ${c.n} in pool.`);
     if (c.d > (c.limit ?? 3)) problems.push(`${c.name}: deck limit is ${c.limit}.`);
-    if (c.d && c.pool !== "basic" && c.pool !== asp) problems.push(`${c.name} is ${c.poolName}, not ${p.aspect || "the deck's aspect"}.`);
+    if (c.d && !["basic", "campaign"].includes(c.pool) && c.pool !== asp) problems.push(`${c.name} is ${c.poolName}, not ${p.aspect || "the deck's aspect"}.`);
   });
+  const campaignInDeck = owned.filter(c => c.pool === "campaign").reduce((s, c) => s + c.d, 0);
+  if (campaignInDeck > 1) problems.push(`Deck has ${campaignInDeck} campaign cards; it can have at most 1.`);
   const poolCount = owned.reduce((s, c) => s + c.n, 0);
   const buyable = allHeroes.filter(h => !owns(p, h.code));
-  const poolAspects = ["aggression", "justice", "leadership", "protection", "pool", "basic", "other"].filter(a => owned.some(c => c.pool === a));
+  const poolAspects = ASPECT_ORDER.filter(a => owned.some(c => c.pool === a));
   const poolTypes = TYPE_ORDER.concat([...new Set(owned.map(c => c.type))].filter(t => !TYPE_ORDER.includes(t)).sort()).filter(t => owned.some(c => c.type === t));
   const pf = poolFilter;
   const shown = owned.filter(c => (!pf.aspects || pf.aspects.has(c.pool)) && (!pf.types || pf.types.has(c.type)));
@@ -167,7 +170,9 @@ function render() {
   ];
 
   const options = Object.entries(wave.pools).map(([pool, list]) => `<optgroup label="${esc(cap(pool))}">` +
-    [...list].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)}, wave ${c.wave})</option>`).join("") + "</optgroup>").join("");
+    [...list].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)}, wave ${c.wave})</option>`).join("") + "</optgroup>").join("") +
+    [...new Set(campaignCards.map(c => c.box))].map(box => `<optgroup label="Campaign rewards: ${esc(box)}">` +
+      campaignCards.filter(c => c.box === box).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)}${/campaign$/i.test(c.set) ? "" : ", " + esc(c.set)})</option>`).join("") + "</optgroup>").join("");
 
   document.getElementById("player").innerHTML = `
   <section class="panel hero ${asp}">
@@ -191,7 +196,7 @@ function render() {
 
   <details class="panel collapsible" data-sec="packs" ${openSecs.has("packs") ? "open" : ""}>
     <summary><h2>Buy packs</h2><span class="note">${p.heroPoints || 0} point${(p.heroPoints || 0) === 1 ? "" : "s"} · ${(p.packs || []).filter(k => k.cost).length} bought</span></summary>
-    <p class="note">Generic packs hold any card type. Aspect packs have 4 cards, Basic packs 5. Each player has their own full set of every released card; a pack only contains copies ${esc(p.name)} doesn't own yet.</p>
+    <p class="note">Generic packs hold any card type. Aspect packs have 4 cards, Basic packs 5. Linked cards (player side schemes that use set-aside cards, and those cards) never come in packs. Each player has their own full set of every released card; a pack only contains copies ${esc(p.name)} doesn't own yet.</p>
     <div class="pack-shop">
       <label class="field">Pack <select id="pk-type">${PACKS.map(k => `<option value="${k.id}">${esc(k.name)} · ${k.cost} pts</option>`).join("")}</select></label>
       <label class="field">Aspect <select id="pk-aspect">${PACK_ASPECTS.map(a => `<option value="${a}" ${a === asp ? "selected" : ""}>${a === "pool" ? "'Pool" : cap(a)}${(wave.pools[a] || []).length ? "" : " (no cards yet)"}</option>`).join("")}</select></label>
@@ -229,7 +234,7 @@ function render() {
     ${problems.length ? `<ul class="problems">${problems.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="ok">Deck is legal.</p>`}
     <h3>Starting deck rules</h3>
     <ul class="checklist">${start.map(([ok, label, v]) => `<li class="${ok ? "pass" : "fail"}">${ok ? "✓" : "✗"} ${esc(label)} <span class="note">(${esc(v)})</span></li>`).join("")}</ul>
-    <p class="note">These only apply to the deck you start the campaign with. See <a href="rules.html#starting-deck">Campaign Rules</a>.</p>
+    <p class="note">Any deck can also hold at most 1 campaign reward card (${campaignInDeck} now). These starting rules only apply to the deck you start the campaign with. See <a href="rules.html#starting-deck">Campaign Rules</a>.</p>
   </section>
 
   <section class="panel scroll">
@@ -352,11 +357,13 @@ document.getElementById("aw-go").onclick = () => {
   changed();
 };
 
-Promise.all([fetch("data/cards.json").then(r => r.json()), loadPlayers(), loadScores(), fetch("data/scenarios.json").then(r => r.json()), fetch("data/heroes.json").then(r => r.json())]).then(([w, s, sc, sl, hs]) => {
+Promise.all([fetch("data/cards.json").then(r => r.json()), loadPlayers(), loadScores(), fetch("data/scenarios.json").then(r => r.json()), fetch("data/heroes.json").then(r => r.json()), fetch("data/campaign.json").then(r => r.json())]).then(([w, s, sc, sl, hs, cc]) => {
   wave = w; state = s; scores = sc; scenarioList = sl; initCalc();
   allHeroes = hs;
   for (const [pool, list] of Object.entries(w.pools))
     for (const c of list) cards[c.code] = { ...c, pool, poolName: pool === "pool" ? "'Pool" : cap(pool) };
+  campaignCards = cc.cards;
+  for (const c of campaignCards) cards[c.code] = { ...c, pool: "campaign", poolName: "Campaign" };
   render();
 });
 </script>

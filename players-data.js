@@ -11,6 +11,13 @@ async function loadPlayers() {
 function saveDraft(players) { localStorage.setItem(DRAFT_KEY, JSON.stringify(players)); }
 function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
 
+// Linked cards: player side schemes that use set-aside cards, and those set-aside cards. Never drawn from packs.
+const LINKED_CARDS = new Set([
+  "63034", "63035", "63036", "63037",           // Double-Cross + Backstab, Misdirect, Sabotage (Justice, Elektra)
+  "49020", "49033", "49034", "49035", "49036",  // New Recruits + Surge, Anole, Bling!, Indra (Leadership/Basic, Magneto)
+  "43021", "43034", "43035", "43036", "43037",  // Specialized Training + 4 Specialist upgrades (Basic, X-23)
+]);
+
 // Hero points each player earns after beating a villain, by the game's score.
 const SCORE_TABLE = [  // [lowest score, highest score, points]
   [-Infinity, -3, 1], [-2, 0, 2], [1, 3, 3], [4, 6, 4], [7, 9, 5],

@@ -49,4 +49,10 @@ When a new wave starts, add its first pack to `WAVE_STARTS` in the script.
 python3 tools/build-cards.py /tmp/mcdb/packs.json /tmp/mcdb/all.json data/cards.json
 ```
 
+`data/campaign.json` (campaign box reward cards such as Shawarma and Pouches, added to pools by hand on the Players page) is built from the same files:
+
+```sh
+python3 tools/build-campaign.py /tmp/mcdb/packs.json /tmp/mcdb/all.json data/campaign.json
+```
+
 `data/wave1.json` is still used for each player's starting pool (every wave 1 copy).
