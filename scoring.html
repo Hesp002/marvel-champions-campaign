@@ -54,7 +54,7 @@
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const fmt = n => (n > 0 ? "+" : "") + n;
-const range = ([lo, hi]) => lo === -Infinity ? `Less than ${hi + 1}` : hi === Infinity ? `${lo} or more` : `${lo} to ${hi}`;
+const range = ([lo, hi]) => lo === -Infinity ? `${hi} or less` : hi === Infinity ? `${lo} or more` : `${lo} to ${hi}`;
 document.getElementById("points").innerHTML = SCORE_TABLE.map(r => `<tr><td>${range(r).replace(/-/g, "−")}</td><td>${r[2]}</td></tr>`).join("");
 loadScores().then(sc => {
   const rows = (kind, f) => sc.filter(x => x.kind === kind).map(f).join("");
