@@ -112,6 +112,23 @@ function sortPool(list, p) {
 }
 const aspectName = a => ({ pool: "'Pool", other: "Other wave" })[a] || cap(a);
 const HERO_COST = 5;
+// Heroes with their own deck building rules (from their alter-ego cards):
+// Spider-Woman: two aspects, equal numbers of cards from each.
+// Adam Warlock: all four aspects, equal numbers from each, at most 1 copy of any card.
+const TWO_ASPECTS = new Set(["spider_woman"]), ALL_ASPECTS = new Set(["warlock"]), ONE_COPY = new Set(["warlock"]);
+// Heroes who may take some cards from outside their aspect(s). limit = most copies (Gamora)
+// or most different card names (Maria Hill) taken that way.
+const OFF_ASPECT = {
+  gam: { label: "attack or thwart events", ok: c => c.type === "Event" && /\((attack|thwart)\)/i.test(c.text || ""), limit: 6, by: "copies" },
+  cyclops: { label: "X-Men allies", ok: c => c.type === "Ally" && /\bX-Men\b/i.test(c.traits || "") },
+  cable: { label: "player side schemes", ok: c => c.type === "Player Side Scheme" },
+  maria_hill: { label: "S.H.I.E.L.D. supports", ok: c => c.type === "Support" && /S\.H\.I\.E\.L\.D\./.test(c.traits || ""), limit: 3, by: "names" },
+  wonder_man: { label: "events with an energy resource", ok: c => c.type === "Event" && (c.resources || "").includes("E") },
+};
+function deckAspects(p) {
+  if (ALL_ASPECTS.has(p.hero)) return ASPECTS.map(a => a.toLowerCase());
+  return [p.aspect, TWO_ASPECTS.has(p.hero) ? p.aspect2 : null].filter(Boolean).map(a => a.toLowerCase());
+}
 let campaignCards = [];  // campaign box reward cards (data/campaign.json): added to pools by hand, at most 1 per deck
 let allHeroes = [];
 const owns = (p, code) => (p.heroesBought || []).some(b => b.code === code);
@@ -139,12 +156,23 @@ function render() {
   const deckCards = owned.reduce((s, c) => s + c.d, 0), total = sig + deckCards;
   const problems = [];
   if (!hero) problems.push("No hero chosen.");
-  if (!p.aspect) problems.push("No aspect chosen.");
+  const aspects = deckAspects(p), aspectLabel = aspects.length ? aspects.map(aspectName).join(" + ") : "the deck's aspect";
+  const needAspects = ALL_ASPECTS.has(p.hero) ? 4 : TWO_ASPECTS.has(p.hero) ? 2 : 1;
+  const isOffAspect = c => !["basic", "campaign"].includes(c.pool) && !aspects.includes(c.pool), offRule = OFF_ASPECT[p.hero];
+  const offTaken = offRule ? owned.filter(c => c.d && isOffAspect(c) && offRule.ok(c)) : [];
+  const offCount = offRule && offRule.by === "names" ? new Set(offTaken.map(c => c.name)).size : offTaken.reduce((s, c) => s + c.d, 0);
+  if (offRule && offRule.limit && offCount > offRule.limit)
+    problems.push(`${hero.name} can take at most ${offRule.limit} ${offRule.by === "names" ? "different " : ""}${offRule.label} from other aspects; the deck has ${offCount}.`);
+  if (!ALL_ASPECTS.has(p.hero)) {
+    if (!p.aspect) problems.push("No aspect chosen.");
+    if (TWO_ASPECTS.has(p.hero) && (!p.aspect2 || p.aspect2 === p.aspect)) problems.push(`${hero.name} needs a second, different aspect.`);
+  }
   if (total < 40 || total > 50) problems.push(`Deck is ${total} cards (${sig} signature + ${deckCards} from pool); it needs 40–50.`);
   owned.forEach(c => {
     if (c.d > c.n) problems.push(`${c.name}: ${c.d} in deck but only ${c.n} in pool.`);
     if (c.d > (deckLimit(c) ?? 3)) problems.push(`${c.name}: deck limit is ${deckLimit(c) ?? 3}.`);
-    if (c.d && !["basic", "campaign"].includes(c.pool) && c.pool !== asp) problems.push(`${c.name} is ${c.poolName}, not ${p.aspect || "the deck's aspect"}.`);
+    if (c.d && isOffAspect(c) && !(offRule && offRule.ok(c))) problems.push(`${c.name} is ${c.poolName}, not ${aspectLabel}.`);
+    if (ONE_COPY.has(p.hero) && c.d > 1) problems.push(`${c.name}: ${hero.name} can have only 1 copy of each card.`);
   });
   const campaignInDeck = owned.filter(c => c.pool === "campaign").reduce((s, c) => s + c.d, 0);
   if (campaignInDeck > 1) problems.push(`Deck has ${campaignInDeck} campaign cards; it can have at most 1.`);
@@ -172,14 +200,28 @@ function render() {
     [deckCards === 25 || deckCards === 26, `25 or 26 cards from the pool`, deckCards],
     [!notW1.length, `Wave 1 cards only`, notW1.length ? notW1.map(c => c.name).join(", ") : "yes"],
   ];
-  const offAspect = inDeck.filter(c => !["basic", "campaign"].includes(c.pool) && c.pool !== asp);
+  const offAspect = inDeck.filter(c => isOffAspect(c) && !(offRule && offRule.ok(c)));
+  // Hero deck building rules: equal numbers from each aspect, 1 copy per card.
+  const perAspect = aspects.map(a => [a, sum(c => c.pool === a)]);
+  const heroRules = [];
+  if (needAspects > 1) heroRules.push([aspects.length === needAspects && new Set(perAspect.map(([, n]) => n)).size === 1,
+    `${hero.name}: equal number of cards from ${needAspects === 4 ? "all 4 aspects" : "both aspects"}`,
+    perAspect.length ? perAspect.map(([a, n]) => `${aspectName(a)} ${n}`).join(", ") : "no aspects"]);
+  if (ONE_COPY.has(p.hero)) { const extra = inDeck.filter(c => c.d > 1);
+    heroRules.push([!extra.length, `${hero.name}: at most 1 copy of each card`, extra.length ? extra.map(c => c.name).join(", ") : "yes"]); }
+  if (offRule) heroRules.push([!offRule.limit || offCount <= offRule.limit,
+    `${hero.name}: ${offRule.label} from any aspect${offRule.limit ? ` (at most ${offRule.limit}${offRule.by === "names" ? " different cards" : ""})` : ""}`,
+    offTaken.length ? offTaken.map(c => `${c.d}× ${c.name}`).join(", ") : "none taken"]);
+  start.push(...heroRules);
   const overLimit = inDeck.filter(c => c.d > (deckLimit(c) ?? 3));
   const normal = [
     [total >= 40 && total <= 50, `40–50 cards, signature cards included`, total],
-    [!!p.aspect && !offAspect.length, `One aspect plus basic cards`, offAspect.length ? offAspect.map(c => c.name).join(", ") : (p.aspect || "no aspect")],
+    [aspects.length === needAspects && !offAspect.length, needAspects === 1 ? `One aspect plus basic cards` : `${needAspects === 4 ? "All 4" : "2"} aspects plus basic cards`,
+      offAspect.length ? offAspect.map(c => c.name).join(", ") : (aspects.length ? aspects.map(aspectName).join(" + ") : "no aspect")],
     [!overLimit.length, `No more copies of a card than its deck limit`, overLimit.length ? overLimit.map(c => c.name).join(", ") : "yes"],
     [limitedInDeck <= 3, `At most 3 Limited cards (Genius, Energy, Strength in any mix)`, limitedInDeck],
     [campaignInDeck <= 1, `At most 1 campaign reward card`, campaignInDeck],
+    ...heroRules,
   ];
 
   const options = [...new Set(campaignCards.map(c => c.box))].map(box => `<optgroup label="Campaign rewards: ${esc(box)}">` +
@@ -193,8 +235,11 @@ function render() {
       <label class="field">Player name <input id="f-name" value="${esc(p.name)}"></label>
       <label class="field">Hero <select id="f-hero"><option value=""></option>${allHeroes.filter(h => owns(p, h.code) || h.code === p.hero).map(h =>
         `<option value="${h.code}" ${h.code === p.hero ? "selected" : ""}>${esc(heroLabel(h))}</option>`).join("")}</select></label>
-      <label class="field">Aspect <select id="f-aspect"><option value=""></option>${ASPECTS.map(a =>
-        `<option ${a === p.aspect ? "selected" : ""}>${a}</option>`).join("")}</select></label>
+      ${ALL_ASPECTS.has(p.hero) ? `<label class="field">Aspect <select disabled><option>All four</option></select></label>` :
+      `<label class="field">Aspect <select id="f-aspect"><option value=""></option>${ASPECTS.map(a =>
+        `<option ${a === p.aspect ? "selected" : ""}>${a}</option>`).join("")}</select></label>`}
+      ${TWO_ASPECTS.has(p.hero) ? `<label class="field">Second aspect <select id="f-aspect2"><option value=""></option>${ASPECTS.map(a =>
+        `<option ${a === p.aspect2 ? "selected" : ""}>${a}</option>`).join("")}</select></label>` : ""}
     </div>
     ${hero ? `<p class="note">${esc(hero.alter_ego)} · ${hero.hp} HP · THW ${hero.thw} / ATK ${hero.atk} / DEF ${hero.def} · ${hero.signature} signature cards · ${hero.starter ? `starter aspect ${esc(hero.starter)}` : `wave ${hero.wave}, ${esc(hero.pack)}`}</p>` : ""}
     <div class="hero-points">
@@ -332,7 +377,9 @@ function render() {
   });
   document.querySelectorAll("[data-fa-all]").forEach(b => b.onclick = () => { poolFilter.aspects = null; render(); });
   document.querySelectorAll("[data-ft-all]").forEach(b => b.onclick = () => { poolFilter.types = null; render(); });
-  bind("f-name", "name"); bind("f-hero", "hero"); bind("f-aspect", "aspect"); bind("f-notes", "notes");
+  bind("f-name", "name"); bind("f-hero", "hero"); bind("f-notes", "notes");
+  if (document.getElementById("f-aspect")) bind("f-aspect", "aspect");
+  if (document.getElementById("f-aspect2")) bind("f-aspect2", "aspect2");
   document.getElementById("add").onclick = () => {
     const code = document.getElementById("add-code").value, n = Math.max(1, +document.getElementById("add-n").value || 1);
     p.pool[code] = (p.pool[code] || 0) + n; changed();
