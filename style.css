@@ -176,3 +176,11 @@ details.collapsible > summary h2::before { content: "▸ "; color: var(--muted);
 details.collapsible[open] > summary h2::before { content: "▾ "; }
 details.collapsible:not([open]) { padding-top: 14px; padding-bottom: 14px; }
 details.collapsible[open] > summary { margin-bottom: 6px; }
+/* Dropdown with checkboxes (multi-aspect heroes) */
+details.multi { position: relative; font-weight: 400; color: var(--fg); }
+details.multi > summary { list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 6px; padding: 6px 28px 6px 8px; background: var(--bg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+details.multi > summary::-webkit-details-marker { display: none; }
+details.multi > summary::after { content: "▾"; position: absolute; right: 10px; top: 7px; color: var(--muted); }
+details.multi .multi-menu { position: absolute; z-index: 10; left: 0; right: 0; margin-top: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 4px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+details.multi .multi-menu label { display: flex; gap: 8px; align-items: center; padding: 4px 8px; cursor: pointer; }
+details.multi .multi-menu label:has(input:disabled) { opacity: .5; cursor: default; }
