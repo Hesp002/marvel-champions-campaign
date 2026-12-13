@@ -49,7 +49,7 @@
 <script src="score-calc.js"></script>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const ASPECTS = ["Aggression", "Justice", "Leadership", "Protection"];
+const ASPECTS = ["Aggression", "Justice", "Leadership", "Protection", "Pool"];  // stored names; "Pool" shows as 'Pool
 const TYPE_ORDER = ["Ally", "Event", "Resource", "Support", "Upgrade"];
 let wave, state, cur = Math.min(3, Math.max(0, (+new URLSearchParams(location.search).get("p") || 1) - 1));
 const cards = {};
@@ -114,7 +114,8 @@ const aspectName = a => ({ pool: "'Pool", other: "Other wave" })[a] || cap(a);
 const HERO_COST = 5;
 // Heroes with their own deck building rules (from their alter-ego cards):
 // Spider-Woman: two aspects, equal numbers of cards from each.
-// Adam Warlock: all four aspects, equal numbers from each, at most 1 copy of any card.
+// Adam Warlock: 4 of the 5 aspects ('Pool counts as one; p.warlockSkip = the one left out, default 'Pool),
+// equal numbers from each, at most 1 copy of any card.
 const TWO_ASPECTS = new Set(["spider_woman"]), ALL_ASPECTS = new Set(["warlock"]), ONE_COPY = new Set(["warlock"]);
 // Heroes who may take some cards from outside their aspect(s). limit = most copies (Gamora)
 // or most different card names (Maria Hill) taken that way.
@@ -126,7 +127,7 @@ const OFF_ASPECT = {
   wonder_man: { label: "events with an energy resource", ok: c => c.type === "Event" && (c.resources || "").includes("E") },
 };
 function deckAspects(p) {
-  if (ALL_ASPECTS.has(p.hero)) return ASPECTS.map(a => a.toLowerCase());
+  if (ALL_ASPECTS.has(p.hero)) return ASPECTS.filter(a => a !== (p.warlockSkip || "Pool")).map(a => a.toLowerCase());
   return [p.aspect, TWO_ASPECTS.has(p.hero) ? p.aspect2 : null].filter(Boolean).map(a => a.toLowerCase());
 }
 let campaignCards = [];  // campaign box reward cards (data/campaign.json): added to pools by hand, at most 1 per deck
@@ -205,7 +206,7 @@ function render() {
   const perAspect = aspects.map(a => [a, sum(c => c.pool === a)]);
   const heroRules = [];
   if (needAspects > 1) heroRules.push([aspects.length === needAspects && new Set(perAspect.map(([, n]) => n)).size === 1,
-    `${hero.name}: equal number of cards from ${needAspects === 4 ? "all 4 aspects" : "both aspects"}`,
+    `${hero.name}: equal number of cards from ${needAspects === 4 ? "his 4 aspects" : "both aspects"}`,
     perAspect.length ? perAspect.map(([a, n]) => `${aspectName(a)} ${n}`).join(", ") : "no aspects"]);
   if (ONE_COPY.has(p.hero)) { const extra = inDeck.filter(c => c.d > 1);
     heroRules.push([!extra.length, `${hero.name}: at most 1 copy of each card`, extra.length ? extra.map(c => c.name).join(", ") : "yes"]); }
@@ -216,7 +217,7 @@ function render() {
   const overLimit = inDeck.filter(c => c.d > (deckLimit(c) ?? 3));
   const normal = [
     [total >= 40 && total <= 50, `40–50 cards, signature cards included`, total],
-    [aspects.length === needAspects && !offAspect.length, needAspects === 1 ? `One aspect plus basic cards` : `${needAspects === 4 ? "All 4" : "2"} aspects plus basic cards`,
+    [aspects.length === needAspects && !offAspect.length, needAspects === 1 ? `One aspect plus basic cards` : `${needAspects} aspects plus basic cards`,
       offAspect.length ? offAspect.map(c => c.name).join(", ") : (aspects.length ? aspects.map(aspectName).join(" + ") : "no aspect")],
     [!overLimit.length, `No more copies of a card than its deck limit`, overLimit.length ? overLimit.map(c => c.name).join(", ") : "yes"],
     [limitedInDeck <= 3, `At most 3 Limited cards (Genius, Energy, Strength in any mix)`, limitedInDeck],
@@ -235,11 +236,12 @@ function render() {
       <label class="field">Player name <input id="f-name" value="${esc(p.name)}"></label>
       <label class="field">Hero <select id="f-hero"><option value=""></option>${allHeroes.filter(h => owns(p, h.code) || h.code === p.hero).map(h =>
         `<option value="${h.code}" ${h.code === p.hero ? "selected" : ""}>${esc(heroLabel(h))}</option>`).join("")}</select></label>
-      ${ALL_ASPECTS.has(p.hero) ? `<label class="field">Aspect <select disabled><option>All four</option></select></label>` :
+      ${ALL_ASPECTS.has(p.hero) ? `<label class="field">Aspects: all but <select id="f-skip">${ASPECTS.map(a =>
+        `<option value="${a}" ${a === (p.warlockSkip || "Pool") ? "selected" : ""}>${esc(aspectName(a.toLowerCase()))}</option>`).join("")}</select></label>` :
       `<label class="field">Aspect <select id="f-aspect"><option value=""></option>${ASPECTS.map(a =>
-        `<option ${a === p.aspect ? "selected" : ""}>${a}</option>`).join("")}</select></label>`}
+        `<option value="${a}" ${a === p.aspect ? "selected" : ""}>${esc(aspectName(a.toLowerCase()))}</option>`).join("")}</select></label>`}
       ${TWO_ASPECTS.has(p.hero) ? `<label class="field">Second aspect <select id="f-aspect2"><option value=""></option>${ASPECTS.map(a =>
-        `<option ${a === p.aspect2 ? "selected" : ""}>${a}</option>`).join("")}</select></label>` : ""}
+        `<option value="${a}" ${a === p.aspect2 ? "selected" : ""}>${esc(aspectName(a.toLowerCase()))}</option>`).join("")}</select></label>` : ""}
     </div>
     ${hero ? `<p class="note">${esc(hero.alter_ego)} · ${hero.hp} HP · THW ${hero.thw} / ATK ${hero.atk} / DEF ${hero.def} · ${hero.signature} signature cards · ${hero.starter ? `starter aspect ${esc(hero.starter)}` : `wave ${hero.wave}, ${esc(hero.pack)}`}</p>` : ""}
     <div class="hero-points">
@@ -380,6 +382,7 @@ function render() {
   bind("f-name", "name"); bind("f-hero", "hero"); bind("f-notes", "notes");
   if (document.getElementById("f-aspect")) bind("f-aspect", "aspect");
   if (document.getElementById("f-aspect2")) bind("f-aspect2", "aspect2");
+  if (document.getElementById("f-skip")) bind("f-skip", "warlockSkip");
   document.getElementById("add").onclick = () => {
     const code = document.getElementById("add-code").value, n = Math.max(1, +document.getElementById("add-n").value || 1);
     p.pool[code] = (p.pool[code] || 0) + n; changed();
