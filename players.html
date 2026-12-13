@@ -98,6 +98,7 @@ function earnedCopies(p) {  // code → copies of it that came from bought packs
   return e;
 }
 const tradeKey = c => c.pool + "|" + c.type;
+const cardLink = code => { const c = cards[code]; return c ? `<a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a>` : esc(code); };
 const tradeLabel = key => { const [a, t] = key.split("|"); return `${aspectName(a)} ${t}`; };
 function tradeGroups(p) {  // key → [{code, n}] of tradeable copies
   const g = {};
@@ -306,12 +307,13 @@ function render() {
       <label class="field">Get <select id="tr-target"><option value="">Choose a card</option>${targets.map(c => `<option value="${c.code}" ${c.code === tradeSel.target ? "selected" : ""}>${esc(c.name)}${c.cost != null ? ` (cost ${c.cost})` : ""} · wave ${c.wave}</option>`).join("")}</select></label>
       <button class="primary" id="tr-go" ${picked === TRADE_IN && tradeSel.target ? "" : "disabled"}>Trade ${TRADE_IN} for 1</button>
     </div>
+    ${tradeSel.target ? `<p class="note">You get: ${cardLink(tradeSel.target)} <span class="chip ${ta}">${esc(tradeLabel(key))}</span></p>` : ""}
     <p class="note">Choose ${TRADE_IN} copies to give up (${picked} of ${TRADE_IN} chosen):</p>
-    <ul class="history">${list.map(c => `<li><input class="qty" type="number" min="0" max="${Math.min(c.n, TRADE_IN)}" data-trade="${c.code}" value="${tradeSel.picks[c.code] || 0}" aria-label="${esc(c.name)} copies to trade"> ${esc(c.name)} <span class="note">${c.n} tradeable${(p.deck[c.code] || 0) ? ` · ${p.deck[c.code]} in deck` : ""}</span></li>`).join("")}</ul>
+    <ul class="history">${list.map(c => `<li><input class="qty" type="number" min="0" max="${Math.min(c.n, TRADE_IN)}" data-trade="${c.code}" value="${tradeSel.picks[c.code] || 0}" aria-label="${esc(c.name)} copies to trade"> ${cardLink(c.code)}${c.cost != null ? ` <span class="note">cost ${c.cost}</span>` : ""} <span class="note">· ${c.n} tradeable${(p.deck[c.code] || 0) ? ` · ${p.deck[c.code]} in deck` : ""}</span></li>`).join("")}</ul>
     ${targets.length ? "" : `<p class="note">${esc(p.name)} already owns every ${esc(tradeLabel(key))} card.</p>`}`
     : `<p class="note">${esc(p.name)} needs ${TRADE_IN} tradeable cards of the same aspect and type to make a trade.</p>`}
     ${(p.trades || []).length ? `<details><summary>Trade history (${p.trades.length})</summary><ul class="history">${[...p.trades].reverse().map(t =>
-      `<li><b>${esc(cards[t.got] ? cards[t.got].name : t.got)}</b> <span class="note">${esc(t.date)} · ${esc(tradeLabel(t.key))}</span><br>for ${t.gave.map(c => esc(cards[c] ? cards[c].name : c)).join(", ")}</li>`).join("")}</ul></details>` : ""}
+      `<li><b>${cardLink(t.got)}</b> <span class="note">${esc(t.date)} · ${esc(tradeLabel(t.key))}</span><br>for ${t.gave.map(cardLink).join(", ")}</li>`).join("")}</ul></details>` : ""}
   </details>`; })()}
 
   <details class="panel collapsible" data-sec="hero" ${openSecs.has("hero") ? "open" : ""}>
