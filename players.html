@@ -42,7 +42,7 @@
   </details>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div id="player"></div>
-  <p class="note">Deck rules checked here: 40–50 cards including the hero's signature cards, one aspect plus basic cards, no more than each card's deck limit, and no more copies than are in the player's pool. The campaign's starting deck rules are checked separately. Pools can include cards from later waves; starting decks can't.</p>
+  <p class="note">Deck rules checked here: 40–50 cards including the hero's signature cards, one aspect plus basic cards, no more than each card's deck limit, and no more copies than are in the player's pool. At most 3 Limited cards and 1 campaign reward card.</p>
 </main>
 <footer class="site">Unofficial fan project. Marvel Champions is a trademark of Fantasy Flight Games, and Marvel characters are owned by Marvel. Not affiliated with or endorsed by either.</footer>
 <script src="players-data.js"></script>
@@ -198,21 +198,7 @@ function render() {
   const pf = poolFilter;
   const shown = owned.filter(c => (!pf.aspects || pf.aspects.has(c.pool)) && (!pf.types || pf.types.has(c.type)));
 
-  // Campaign starting deck rules (see rules.html): 40–50 cards, wave 1 only.
-  // They apply until the player has hero points; after that, normal deck building plus 1 campaign card.
-  const hasPoints = (state.players.awards || []).length > 0 || (p.heroPoints || 0) > 0 ||
-    (p.packs || []).some(k => k.cost > 0) || (p.heroesBought || []).some(b => b.cost > 0);
   const inDeck = owned.filter(c => c.d > 0), sum = f => inDeck.filter(f).reduce((s, c) => s + c.d, 0);
-  const asu = sum(c => ["Ally", "Support", "Upgrade"].includes(c.type));
-  const evr = sum(c => c.type === "Event" || (c.type === "Resource" && c.pool !== "basic"));
-  const notW1 = inDeck.filter(c => c.wave !== 1);
-  const start = [
-    [limitedInDeck <= 3, `At most 3 Limited cards (Genius, Energy, Strength in any mix)`, limitedInDeck],
-    [asu >= 4, `At least 4 allies, supports or upgrades`, asu],
-    [evr >= 15, `At least 15 events or aspect resources`, evr],
-    [total >= 40 && total <= 50, `40–50 cards, signature cards included`, total],
-    [!notW1.length, `Wave 1 cards only`, notW1.length ? notW1.map(c => c.name).join(", ") : "yes"],
-  ];
   const offAspect = inDeck.filter(c => isOffAspect(c) && !(offRule && offRule.ok(c)));
   // Hero deck building rules: equal numbers from each aspect, 1 copy per card.
   const perAspect = aspects.map(a => [a, sum(c => c.pool === a)]);
@@ -225,7 +211,6 @@ function render() {
   if (offRule) heroRules.push([!offRule.limit || offCount <= offRule.limit,
     `${hero.name}: ${offRule.label} from any aspect${offRule.limit ? ` (at most ${offRule.limit}${offRule.by === "names" ? " different cards" : ""})` : ""}`,
     offTaken.length ? offTaken.map(c => `${c.d}× ${c.name}`).join(", ") : "none taken"]);
-  start.push(...heroRules);
   const overLimit = inDeck.filter(c => c.d > (deckLimit(c) ?? 3));
   const normal = [
     [total >= 40 && total <= 50, `40–50 cards, signature cards included`, total],
@@ -311,11 +296,9 @@ function render() {
         return `<h4>${esc(t)} (${cs.reduce((n, c) => n + c.d, 0)})</h4><ul class="history">${cs.map(c =>
           `<li>${c.d}× <a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a> <span class="chip ${c.pool}">${esc(c.poolName)}</span>${c.cost != null ? ` <span class="note">cost ${c.cost}</span>` : ""}</li>`).join("")}</ul>`;
       }).join("")}</details>` : ""}
-    <h3>${hasPoints ? "Deck building rules" : "Starting deck rules"}</h3>
-    <ul class="checklist">${(hasPoints ? normal : start).map(([ok, label, v]) => `<li class="${ok ? "pass" : "fail"}">${ok ? "✓" : "✗"} ${esc(label)} <span class="note">(${esc(v)})</span></li>`).join("")}</ul>
-    <p class="note">${hasPoints
-      ? `Hero points have been earned, so the starting deck rules no longer apply: normal deck building rules, plus at most 1 campaign reward card. See <a href="rules.html#deck-building">Campaign Rules</a>.`
-      : `These apply until hero points are earned; after that, normal deck building rules plus at most 1 campaign reward card. See <a href="rules.html#starting-deck">Campaign Rules</a>.`}</p>
+    <h3>Deck building rules</h3>
+    <ul class="checklist">${normal.map(([ok, label, v]) => `<li class="${ok ? "pass" : "fail"}">${ok ? "✓" : "✗"} ${esc(label)} <span class="note">(${esc(v)})</span></li>`).join("")}</ul>
+    <p class="note">Normal deck building rules, plus at most 1 campaign reward card. See <a href="rules.html#deck-building">Campaign Rules</a>.</p>
   </section>
 
   <section class="panel scroll">
