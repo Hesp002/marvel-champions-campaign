@@ -74,7 +74,7 @@ function leftFor(p, code) {
   return cards[code].copies - sharers(p).reduce((s, q) => s + (q.pool[code] || 0), 0);
 }
 function packStock(p, aspect, pack) {
-  return (wave.pools[aspect] || []).filter(c => !LINKED_CARDS.has(c.code) && (!pack.types || pack.types.includes(c.type)))
+  return (wave.pools[aspect] || []).filter(c => !isLinked(c) && (!pack.types || pack.types.includes(c.type)))
     .map(c => ({ code: c.code, left: leftFor(p, c.code) })).filter(c => c.left > 0);
 }
 function drawPack(p, aspect, pack) {
@@ -196,7 +196,7 @@ function render() {
 
   <details class="panel collapsible" data-sec="packs" ${openSecs.has("packs") ? "open" : ""}>
     <summary><h2>Buy packs</h2><span class="note">${p.heroPoints || 0} point${(p.heroPoints || 0) === 1 ? "" : "s"} · ${(p.packs || []).filter(k => k.cost).length} bought</span></summary>
-    <p class="note">Generic packs hold any card type. Aspect packs have 4 cards, Basic packs 5. Linked cards (player side schemes that use set-aside cards, and those cards) never come in packs. Each player has their own full set of every released card; a pack only contains copies ${esc(p.name)} doesn't own yet.</p>
+    <p class="note">Generic packs hold any card type. Aspect packs have 4 cards, Basic packs 5. Linked cards (set-aside cards fetched by another card, such as Captain America's Shield) never come in packs. Each player has their own full set of every released card; a pack only contains copies ${esc(p.name)} doesn't own yet.</p>
     <div class="pack-shop">
       <label class="field">Pack <select id="pk-type">${PACKS.map(k => `<option value="${k.id}">${esc(k.name)} · ${k.cost} pts</option>`).join("")}</select></label>
       <label class="field">Aspect <select id="pk-aspect">${PACK_ASPECTS.map(a => `<option value="${a}" ${a === asp ? "selected" : ""}>${a === "pool" ? "'Pool" : cap(a)}${(wave.pools[a] || []).length ? "" : " (no cards yet)"}</option>`).join("")}</select></label>

@@ -56,7 +56,7 @@ function render() {
   const cards = data.pools[current].filter(c => wave === "all" || c.wave === +wave).sort((a, b) => a.wave - b.wave ||
     TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name));
   document.getElementById("rows").innerHTML = cards.map(c => `<tr>
-    <td class="name"><a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a><span class="sub">Wave ${c.wave}${c.traits ? " · " + esc(c.traits) : ""}${LINKED_CARDS.has(c.code) ? " · <b>Linked: not in packs</b>" : ""}</span><span class="sub">${esc(c.packs.join(", "))}</span></td>
+    <td class="name"><a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a><span class="sub">Wave ${c.wave}${c.traits ? " · " + esc(c.traits) : ""}${isLinked(c) ? " · <b>Linked: not in packs</b>" : ""}</span><span class="sub">${esc(c.packs.join(", "))}</span></td>
     <td>${esc(c.type)}</td><td class="num">${c.cost ?? "–"}</td><td class="num">${esc(c.resources)}</td>
     <td class="num">${c.copies}</td>${sets.map(t => `<td class="num"><b>${c.copies - (t.taken[c.code] || 0)}</b></td>`).join("")}<td class="num">${c.limit ?? ""}</td>
     <td class="cardtext">${c.text}</td></tr>`).join("");
