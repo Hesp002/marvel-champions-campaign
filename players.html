@@ -54,11 +54,11 @@ const TYPE_ORDER = ["Ally", "Event", "Resource", "Support", "Upgrade"];
 let wave, state, cur = Math.min(3, Math.max(0, (+new URLSearchParams(location.search).get("p") || 1) - 1));
 const cards = {};
 const PACKS = [
-  { id: "generic", name: "Generic", cost: 3, types: null },
-  { id: "ally", name: "Ally", cost: 6, types: ["Ally"] },
-  { id: "event", name: "Event", cost: 6, types: ["Event"] },
-  { id: "resource", name: "Resource / Player Side Scheme", cost: 8, types: ["Resource", "Player Side Scheme"] },
-  { id: "support", name: "Support / Upgrade", cost: 6, types: ["Support", "Upgrade"] },
+  { id: "generic", name: "Generic", cost: 1, types: null },
+  { id: "event", name: "Event", cost: 2, types: ["Event"] },
+  { id: "support", name: "Support / Upgrade", cost: 3, types: ["Support", "Upgrade"] },
+  { id: "ally", name: "Ally", cost: 4, types: ["Ally"] },
+  { id: "resource", name: "Resource / Player Side Scheme", cost: 4, types: ["Resource", "Player Side Scheme"] },
 ];
 const PACK_ASPECTS = ["aggression", "justice", "leadership", "protection", "pool", "basic"];
 const packSize = aspect => aspect === "basic" ? 5 : 4;
