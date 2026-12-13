@@ -181,7 +181,7 @@ function render() {
   const awards = state.players.awards || [];
   document.getElementById("aw-summary").textContent = awards.length ? `${awards.length} award${awards.length === 1 ? "" : "s"} · ${awards.reduce((t, a) => t + a.points, 0)} points each so far` : "No points awarded yet";
   document.getElementById("aw-history").innerHTML = awards.length ? `<details><summary>Points awarded (${awards.length})</summary><ul class="history">${
-    [...awards].reverse().map(a => `<li><b>+${a.points} each</b> for a score of ${a.score}${a.note ? " · " + esc(a.note) : ""} <span class="note">${esc(a.date)}</span></li>`).join("")}</ul></details>` : "";
+    [...awards].reverse().map(a => `<li><b>+${a.points} each</b> ${a.box ? `campaign box bonus for beating every ${esc(a.box)} scenario` : `for a score of ${a.score}${a.note ? " · " + esc(a.note) : ""}`} <span class="note">${esc(a.date)}</span></li>`).join("")}</ul></details>` : "";
   document.getElementById("tabs").innerHTML = P.map((p, i) =>
     `<button role="tab" data-i="${i}" aria-pressed="${i === cur}">${esc(p.name || "Player " + (i + 1))}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { cur = +b.dataset.i; lastOpened = null; history.replaceState(null, "", "?p=" + (cur + 1)); render(); });
@@ -507,6 +507,8 @@ document.getElementById("aw-go").onclick = () => {
   const today = new Date().toISOString().slice(0, 10), rec = calcWidget.get();
   (state.players.awards ||= []).push({ date: today, score, points: pts, note, ...(rec.scenario ? { scenario: rec.scenario } : {}) });
   if (rec.scenario) (state.players.beaten ||= {})[rec.scenario] = { date: today, ...rec };
+  const boxes = grantBoxBonuses(state.players, scenarioList);
+  if (boxes.length) alert(`Campaign box beaten: ${boxes.join(", ")}! Every player gets ${BOX_BONUS * boxes.length} more hero points.`);
   calcWidget.reset(); document.getElementById("aw-note").value = ""; awScore.value = ""; awPreview();
   changed();
 };

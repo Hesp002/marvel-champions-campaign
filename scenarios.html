@@ -29,7 +29,7 @@
     <div class="buttons"><button class="primary" id="download">Download players.json</button><button id="discard">Discard my changes</button></div>
   </div>
   <div class="pool-summary" id="summary"></div>
-  <p class="note">Tick a scenario when you beat it and record the sets you played with, so its score and hero points can always be worked out. Awarding points on the <a href="players.html">Players</a> page with a scenario picked does both for you.</p>
+  <p class="note">Tick a scenario when you beat it and record the sets you played with, so its score and hero points can always be worked out. Beating every scenario in a campaign box gives each player 5 extra hero points, added automatically when the last one is ticked. Awarding points on the <a href="players.html">Players</a> page with a scenario picked does both for you.</p>
   <div id="list"></div>
   <p class="note">Shadowland isn't on MarvelCDB yet; its scenarios come from Fantasy Flight's announcement. Fear No Evil scenarios are fought against one villain of your choice. Add that villain's modular score when you score the game.</p>
 </main>
@@ -49,11 +49,14 @@ Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loa
     draftBanner(state, render);
     const products = [...new Set(list.map(s => s.product))];
     const games = list.filter(s => beaten[s.n]).map(s => ({ s, rec: beaten[s.n], r: gameScore(beaten[s.n], sc, list) }));
-    const earned = games.reduce((t, g) => t + (g.r.total == null ? 0 : pointsForScore(g.r.total)), 0);
+    const boxes = boxProgress(state.players, list), boxOf = Object.fromEntries(boxes.map(b => [b.box, b]));
+    const earned = games.reduce((t, g) => t + (g.r.total == null ? 0 : pointsForScore(g.r.total)), 0) +
+      boxes.filter(b => b.awarded).reduce((t, b) => t + b.awarded.points, 0);
     const unknown = games.filter(g => g.r.total == null || g.r.missing.length).length;
     document.getElementById("summary").innerHTML = `
       <div class="protection"><b>${games.length} / ${list.length}</b><span>scenarios beaten</span></div>
       <div class="leadership"><b>${earned}</b><span>hero points earned per player${unknown ? ` (${unknown} game${unknown === 1 ? "" : "s"} missing a score)` : ""}</span></div>
+      <div class="justice"><b>${boxes.filter(b => b.beaten === b.total).length} / ${boxes.length}</b><span>campaign boxes beaten (+${BOX_BONUS} points each)</span></div>
       <div><b>${products.length}</b><span>products</span></div>`;
 
     document.getElementById("list").innerHTML = products.map(prod => {
@@ -61,6 +64,7 @@ Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loa
       return `<section class="panel scenario-group">
         <div class="kicker">${esc(rows[0].year)}</div>
         <h2>${esc(prod)}</h2>
+        ${boxOf[prod] ? (b => `<p class="note box-bonus">Campaign box: ${b.beaten} of ${b.total} beaten. ${b.awarded ? `<b>+${b.awarded.points} hero points each awarded</b> (${esc(b.awarded.date)}).` : `Beat them all for <b>+${BOX_BONUS} hero points</b> each.`}</p>`)(boxOf[prod]) : ""}
         <table class="scenarios"><thead><tr><th class="num">Beaten</th><th class="num">#</th><th>Scenario</th><th class="num">Single</th><th class="num">Multi</th></tr></thead><tbody>${
           rows.map(s => {
             const x = score[s.name], b = beaten[s.n], r = b && gameScore(b, sc, list);
@@ -96,6 +100,8 @@ Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loa
             !confirm("Untick this scenario and forget the sets recorded for it?")) { i.checked = true; return; }
         delete b[n]; if (editing === n) editing = null;
       }
+      const got = grantBoxBonuses(state.players, list);
+      if (got.length) alert(`Campaign box beaten: ${got.join(", ")}! Every player gets ${BOX_BONUS * got.length} more hero points.`);
       commit();
     });
     document.querySelectorAll("[data-edit]").forEach(btn => btn.onclick = () => { editing = +btn.dataset.edit; render(); });

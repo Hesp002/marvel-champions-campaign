@@ -30,6 +30,30 @@ const SCORE_TABLE = [  // [lowest score, highest score, points]
 ];
 const pointsForScore = score => SCORE_TABLE.find(([lo, hi]) => score >= lo && score <= hi)[2];
 
+// Campaign boxes: beating every scenario in one gives each player BOX_BONUS extra hero points, once.
+// Names match the product names in data/scenarios.json ("Core Set 2.0" counts once its scenarios are listed).
+const BOX_BONUS = 5;
+const CAMPAIGN_BOXES = ["Core Set", "The Rise of Red Skull", "The Galaxy's Most Wanted", "The Mad Titan's Shadow",
+  "Sinister Motives", "Mutant Genesis", "NeXt Evolution", "Age of Apocalypse", "Agents of S.H.I.E.L.D.",
+  "Civil War", "Fear No Evil", "Core Set 2.0"];
+function boxProgress(data, list) {  // [{box, beaten, total, awarded}] for boxes that have scenarios listed
+  const beaten = data.beaten || {}, awards = data.awards || [];
+  return CAMPAIGN_BOXES.map(box => {
+    const rows = list.filter(s => s.product === box);
+    return { box, total: rows.length, beaten: rows.filter(s => beaten[s.n]).length, awarded: awards.find(a => a.box === box) };
+  }).filter(b => b.total);
+}
+// Award the bonus for every box that is now fully beaten and hasn't had it yet. Returns the boxes awarded.
+function grantBoxBonuses(data, list) {
+  const due = boxProgress(data, list).filter(b => b.beaten === b.total && !b.awarded).map(b => b.box);
+  const date = new Date().toISOString().slice(0, 10);
+  for (const box of due) {
+    data.players.forEach(p => p.heroPoints = (p.heroPoints || 0) + BOX_BONUS);
+    (data.awards ||= []).push({ date, points: BOX_BONUS, box, note: `Campaign box beaten: ${box}` });
+  }
+  return due;
+}
+
 // Game score parts from data/scores.csv: villain (single/multiplayer), modular sets, difficulty options.
 async function loadScores() {
   const text = await fetch("data/scores.csv", { cache: "no-cache" }).then(r => r.text());
