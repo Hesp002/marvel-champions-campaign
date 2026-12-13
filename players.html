@@ -232,6 +232,12 @@ function render() {
       <div><b>${poolCount}</b><span>cards in pool</span></div>
     </div>
     ${problems.length ? `<ul class="problems">${problems.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="ok">Deck is legal.</p>`}
+    ${inDeck.length ? `<details data-sec="decklist" ${openSecs.has("decklist") ? "open" : ""}><summary>Cards in deck (${deckCards}${sig ? ` + ${sig} signature` : ""})</summary>${
+      [...TYPE_ORDER, ...new Set(inDeck.map(c => c.type))].filter((t, i, a) => a.indexOf(t) === i && inDeck.some(c => c.type === t)).map(t => {
+        const cs = inDeck.filter(c => c.type === t).sort((a, b) => (a.cost ?? -1) - (b.cost ?? -1) || a.name.localeCompare(b.name));
+        return `<h4>${esc(t)} (${cs.reduce((n, c) => n + c.d, 0)})</h4><ul class="history">${cs.map(c =>
+          `<li>${c.d}× <a href="${esc(c.url)}">${c.unique ? "★ " : ""}${esc(c.name)}</a> <span class="chip ${c.pool}">${esc(c.poolName)}</span>${c.cost != null ? ` <span class="note">cost ${c.cost}</span>` : ""}</li>`).join("")}</ul>`;
+      }).join("")}</details>` : ""}
     <h3>Starting deck rules</h3>
     <ul class="checklist">${start.map(([ok, label, v]) => `<li class="${ok ? "pass" : "fail"}">${ok ? "✓" : "✗"} ${esc(label)} <span class="note">(${esc(v)})</span></li>`).join("")}</ul>
     <p class="note">Any deck can also hold at most 1 campaign reward card (${campaignInDeck} now). These starting rules only apply to the deck you start the campaign with. See <a href="rules.html#starting-deck">Campaign Rules</a>.</p>
