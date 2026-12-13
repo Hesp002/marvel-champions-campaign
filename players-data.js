@@ -14,7 +14,10 @@ function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
 // Limited (rules 2.0): Energy, Genius and Strength. Max 3 Limited cards per deck in any mix
 // (3 Strength, or 1 of each...), so each one's own deck limit is 3, not the printed 1.
 const LIMITED_CARDS = new Set(["01088", "01089", "01090"]);
-const deckLimit = c => LIMITED_CARDS.has(c.code) ? 3 : c.limit;
+// "Max 2 per deck" (The Power of Aggression) is a deck limit. "Max 1 per player" (Combat Training,
+// Avengers Mansion...) only limits copies in play, so it doesn't change the deck limit.
+const textLimit = c => { const m = /Max (\d+) per deck/.exec(c.text || ""); return m ? +m[1] : Infinity; };
+const deckLimit = c => LIMITED_CARDS.has(c.code) ? 3 : Math.min(c.limit ?? 3, textLimit(c));
 
 // Linked cards carry the Linked keyword ("Linked (Captain America upgrade)."): they are set aside
 // and fetched by the card they name. Never drawn from packs; the card that fetches them still is.
