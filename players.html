@@ -169,10 +169,10 @@ function render() {
     [!notW1.length, `Wave 1 cards only`, notW1.length ? notW1.map(c => c.name).join(", ") : "yes"],
   ];
 
-  const options = Object.entries(wave.pools).map(([pool, list]) => `<optgroup label="${esc(cap(pool))}">` +
-    [...list].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)}, wave ${c.wave})</option>`).join("") + "</optgroup>").join("") +
-    [...new Set(campaignCards.map(c => c.box))].map(box => `<optgroup label="Campaign rewards: ${esc(box)}">` +
-      campaignCards.filter(c => c.box === box).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)}${/campaign$/i.test(c.set) ? "" : ", " + esc(c.set)})</option>`).join("") + "</optgroup>").join("");
+  const options = [...new Set(campaignCards.map(c => c.box))].map(box => `<optgroup label="Campaign rewards: ${esc(box)}">` +
+      campaignCards.filter(c => c.box === box).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)}${/campaign$/i.test(c.set) ? "" : ", " + esc(c.set)})</option>`).join("") + "</optgroup>").join("") +
+    Object.entries(wave.pools).map(([pool, list]) => `<optgroup label="${esc(aspectName(pool))}">` +
+    [...list].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.code}">${esc(c.name)} (${esc(c.type)}, wave ${c.wave})</option>`).join("") + "</optgroup>").join("");
 
   document.getElementById("player").innerHTML = `
   <section class="panel hero ${asp}">
