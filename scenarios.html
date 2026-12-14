@@ -40,7 +40,7 @@
 const esc = _esc, fmt = signed;
 Promise.all([fetch("data/scenarios.json").then(r => r.json()), loadScores(), loadPlayers(), fetch("data/announced.json").then(r => r.json())]).then(([list, sc, state, ann]) => {
   const score = Object.fromEntries(sc.filter(x => x.kind === "villain").map(x => [x.name, x]));
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => localDate();
   const commit = () => { saveDraft(state.players); state.isDraft = true; render(); };
   let editing = null;
 

@@ -2,6 +2,8 @@
 // data/players.json in the repo is the shared record; edits made on the Players
 // page are kept as a draft in this browser until someone commits a new players.json.
 const DRAFT_KEY = "mc-campaign-players-draft";
+// Today's date as YYYY-MM-DD in the browser's own time zone (toISOString would give UTC, a day ahead in the evening).
+const localDate = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 async function loadPlayers() {
   const saved = await fetch("data/players.json", { cache: "no-cache" }).then(r => r.json());
   let draft = null;
@@ -46,7 +48,7 @@ function boxProgress(data, list) {  // [{box, beaten, total, awarded}] for boxes
 // Award the bonus for every box that is now fully beaten and hasn't had it yet. Returns the boxes awarded.
 function grantBoxBonuses(data, list) {
   const due = boxProgress(data, list).filter(b => b.beaten === b.total && !b.awarded).map(b => b.box);
-  const date = new Date().toISOString().slice(0, 10);
+  const date = localDate();
   for (const box of due) {
     data.players.forEach(p => p.heroPoints = (p.heroPoints || 0) + BOX_BONUS);
     (data.awards ||= []).push({ date, points: BOX_BONUS, box, note: `Campaign box beaten: ${box}` });

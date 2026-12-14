@@ -392,7 +392,7 @@ function render() {
     if ((p.heroPoints || 0) < HERO_COST) { st.textContent = `A hero costs ${HERO_COST} points; ${p.name} has ${p.heroPoints || 0}.`; return; }
     if (!confirm(`Spend ${HERO_COST} hero points to buy ${heroLabel(h)} for ${p.name}?`)) return;
     p.heroPoints -= HERO_COST;
-    (p.heroesBought ||= []).push({ code: h.code, date: new Date().toISOString().slice(0, 10), cost: HERO_COST });
+    (p.heroesBought ||= []).push({ code: h.code, date: localDate(), cost: HERO_COST });
     changed();
   };
   document.getElementById("pk-buy").onclick = () => {
@@ -404,7 +404,7 @@ function render() {
     const got = drawPack(p, a, pack);
     p.heroPoints -= pack.cost;
     got.forEach(c => p.pool[c] = (p.pool[c] || 0) + 1);
-    (p.packs ||= []).push({ date: new Date().toISOString().slice(0, 10), label, cost: pack.cost, cards: got });
+    (p.packs ||= []).push({ date: localDate(), label, cost: pack.cost, cards: got });
     lastOpened = { player: cur, label, cards: got };
     changed();
   };
@@ -429,7 +429,7 @@ function render() {
         if ((p.deck[c] || 0) > (p.pool[c] || 0)) { if (p.pool[c]) p.deck[c] = p.pool[c]; else delete p.deck[c]; }
       });
       p.pool[got] = (p.pool[got] || 0) + 1;
-      (p.trades ||= []).push({ date: new Date().toISOString().slice(0, 10), key: tradeSel.key, gave, got });
+      (p.trades ||= []).push({ date: localDate(), key: tradeSel.key, gave, got });
       Object.assign(tradeSel, { picks: {}, target: "" });
       changed();
     };
@@ -504,7 +504,7 @@ document.getElementById("aw-go").onclick = () => {
   const score = Math.round(+awScore.value), pts = pointsForScore(score), note = document.getElementById("aw-note").value.trim();
   if (!confirm(`Give every player ${pts} hero point${pts === 1 ? "" : "s"} for a score of ${score}?`)) return;
   state.players.players.forEach(p => p.heroPoints = (p.heroPoints || 0) + pts);
-  const today = new Date().toISOString().slice(0, 10), rec = calcWidget.get();
+  const today = localDate(), rec = calcWidget.get();
   (state.players.awards ||= []).push({ date: today, score, points: pts, note, ...(rec.scenario ? { scenario: rec.scenario } : {}) });
   if (rec.scenario) (state.players.beaten ||= {})[rec.scenario] = { date: today, ...rec };
   const boxes = grantBoxBonuses(state.players, scenarioList);
