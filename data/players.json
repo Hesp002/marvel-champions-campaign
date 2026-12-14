@@ -155,7 +155,7 @@
     "05024": 3
    },
    "notes": "",
-   "heroPoints": 0,
+   "heroPoints": 4,
    "packs": [
     {
      "date": "2026-12-05",
@@ -770,7 +770,7 @@
     "01090": 1
    },
    "notes": "",
-   "heroPoints": 0,
+   "heroPoints": 4,
    "packs": [
     {
      "date": "2026-12-05",
@@ -1376,7 +1376,7 @@
     "08033": 1
    },
    "notes": "",
-   "heroPoints": 0,
+   "heroPoints": 4,
    "packs": [
     {
      "date": "2026-12-05",
@@ -1963,7 +1963,7 @@
    },
    "deck": {},
    "notes": "",
-   "heroPoints": 0,
+   "heroPoints": 4,
    "packs": [
     {
      "date": "2026-12-05",
@@ -2420,6 +2420,13 @@
    "points": 4,
    "note": "Crossbones, Legions of Hydra, Weapon Master, Hydra Assault",
    "scenario": 7
+  },
+  {
+   "date": "2026-12-14",
+   "score": 6,
+   "points": 4,
+   "note": "Absorbing Man, Hydra Patrol",
+   "scenario": 8
   }
  ],
  "beaten": {
@@ -2433,6 +2440,17 @@
     "Hydra Assault"
    ],
    "difficulty": {}
+  },
+  "8": {
+   "date": "2026-12-14",
+   "mode": "multi",
+   "scenario": 8,
+   "modulars": [
+    "Hydra Patrol"
+   ],
+   "difficulty": {
+    "Standard II": 1
+   }
   }
  }
 }
